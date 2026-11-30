@@ -255,6 +255,7 @@ h3 { font-size: 22px; font-weight: 700; }
 
 .lead { color: var(--dim); font-size: 19px; margin: 0 0 30px; max-width: 34em; }
 .lead strong { color: var(--ink); }
+.lead-top { margin-bottom: 12px; }
 
 .actions { display: flex; gap: 12px; flex-wrap: wrap; }
 

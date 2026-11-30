@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>retsurf - gamepad-first web browser beyond the desktop</title>
-  <meta name="description" content="retsurf is a gamepad-first web browser built on Servo, an independent web engine written in Rust. It turns websites into full-screen apps and games, controlled with a gamepad, keyboard or touchscreen, and works on retro handhelds with as little as 128 MB of RAM (PortMaster, OnionOS, Allium, spruceOS, CrossMix-OS, NextUI, NX Redux), Android, Kindle e-readers, Linux, Windows and macOS.">
+  <meta name="description" content="retsurf is a free and open-source, gamepad-first web browser built on Servo, an independent web engine written in Rust. It turns websites into full-screen apps and games, controlled with a gamepad, keyboard or touchscreen, and works on retro handhelds with as little as 128 MB of RAM (PortMaster, OnionOS, Allium, spruceOS, CrossMix-OS, NextUI, NX Redux), Android, Kindle e-readers, Linux, Windows and macOS.">
   <meta name="author" content="Maxim Gorin">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://retsurf.app/">
   <meta property="og:title" content="retsurf - gamepad-first web browser beyond the desktop">
-  <meta property="og:description" content="A gamepad-first web browser on Servo, the independent Rust engine. Runs on a 128 MB Miyoo Mini with no GPU, on Kindles, phones and desktops; websites become full-screen apps and games, controlled with a gamepad, keyboard or touchscreen.">
+  <meta property="og:description" content="A free and open-source, gamepad-first web browser on Servo, the independent Rust engine. Runs on a 128 MB Miyoo Mini with no GPU, on Kindles, phones and desktops; websites become full-screen apps and games, controlled with a gamepad, keyboard or touchscreen.">
   <meta property="og:image" content="https://retsurf.app/images/retsurf-og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -63,7 +63,8 @@
       <div class="wrap hero-grid">
         <div class="hero-text">
           <h1>A <span class="accent">gamepad-first</span> web browser</h1>
-          <p class="lead">Take the web beyond the desktop. Turn websites into full-screen apps and games, controlled with a gamepad, keyboard or touchscreen. Built on <strong><a href="https://servo.org/">Servo</a></strong>, an independent web engine written in Rust, it runs even on a 128 MB Miyoo Mini with no GPU.</p>
+          <p class="lead lead-top">Take the web beyond the desktop. Navigate with a gamepad, keyboard or touchscreen, and turn websites into full-screen apps and web games into console-like experiences.</p>
+          <p class="lead">Built on <strong><a href="https://servo.org/">Servo</a></strong>, an independent web engine written in Rust, retsurf is free and open source, blocks ads and trackers, and sends no telemetry. It runs even on a 128 MB Miyoo Mini with no GPU.</p>
           <div class="actions">
             <a class="button primary" href="#install" data-pad="a"><kbd>A</kbd>Download</a>
             <a class="button" href="https://github.com/mxmgorin/retsurf" data-pad="y"><kbd>Y</kbd>View on GitHub</a>
@@ -211,8 +212,8 @@
       <h3 class="also-title" id="limitations">Limitations</h3>
       <ul class="also">
         <li><strong>Site compatibility</strong><span>Servo does not support every web feature yet: some sites render incorrectly or break.</span><code>Servo</code></li>
-        <li><strong>Streaming video</strong><span>No Media Source Extensions: YouTube, Twitch and similar players do not play.</span><code>no MSE</code></li>
-        <li><strong>Media formats</strong><span>Video: H.264 in MP4 only, no WebM, VP9, AV1 or HEVC. Audio: MP3, AAC, FLAC, Vorbis and WAV, no Opus.</span><code>H.264 MP4</code></li>
+        <li><strong>Streaming video</strong><span>No Media Source Extensions: Twitch and similar streaming players do not play.</span><code>no MSE</code></li>
+        <li><strong>Media formats</strong><span>No WebM, VP9, AV1 or HEVC video. No Opus audio.</span><code>no WebM</code></li>
         <li><strong>DRM</strong><span>No Encrypted Media Extensions: Netflix, Spotify and other DRM services do not play.</span><code>no EME</code></li>
         <li><strong>Video calls</strong><span>No WebRTC.</span><code>no WebRTC</code></li>
         <li><strong>Extensions</strong><span>Browser extensions are not supported.</span><code>none</code></li>
