@@ -13,6 +13,9 @@ app's default, is also the bare `:root`, and Sand stands in for it when the syst
 for light. The colors come from the app's theme files, with the roles a scheme leaves out
 worked out by the same rules the app uses.
 
+A Retro theme also gets the app's block logo and its pixel waves, drawn from the app's
+patterns in each scheme's own colors, for the hero to show in place of the sea.
+
 Each sea layer is one tile wide and scrolls right by exactly one tile per cycle, so it
 loops without a seam. The surfer stays put and rides the front wave: its keyframes sample
 that wave's height and slope under it over one cycle. Tiles are anchored to the page
@@ -35,7 +38,11 @@ CSS = os.path.join(SITE, "brand.css")
 
 # The site's themes: the app's color schemes, as the theme file and scheme id the app
 # spells in its config.
-THEMES = {"night": "modern", "dusk": "modern", "sand": "modern", "woodgrain": "modern"}
+THEMES = {"night": "modern", "dusk": "modern", "sand": "modern", "woodgrain": "modern",
+          "surf": "retro", "dos": "retro", "amber": "retro", "green": "retro"}
+# The theme whose schemes wear the block logo.
+RETRO = "retro"
+BLOCK_LOGO = os.path.join("src", "ui", "block_logo.rs")
 # The art is drawn in SOURCE's colors and lives at images/brand/ itself, as the app's
 # brand SVGs are drawn in Night's; DEFAULT is the page without a picked theme.
 SOURCE, DEFAULT, AUTO_LIGHT = "night", "night", "sand"
@@ -50,6 +57,9 @@ PALETTE = {
     "dim": "muted",
     "teal": "accent",
     "coral": "brand.warm",
+    "frame": "frame",
+    "heading": "heading",
+    "on-accent": "on_accent",
 }
 # The sand band's colors: CSS property to the field of the Sand palette under a dark
 # theme; a light theme draws the band in its own colors, from LIGHT_BAND.
@@ -127,6 +137,11 @@ WIPEOUT_GAP = 60
 LEGS_UP = "translate(0 -17.5) rotate(180) rotate(-12 0 -12.7)"
 
 SEAM_PERIOD, SEAM_HEIGHT, SEAM_AMP = 96, 10, 2.5
+
+# Block logo: CSS px per wave pixel, wide and narrow; a mark pixel is two. The pixel sea
+# steps one wave pixel at a time, a period per cycle.
+PIXEL, PIXEL_NARROW = 4, 2
+PIXEL_SEA_SECONDS = 11
 
 # Shoreline tile: its width, height, and the sines of its edge; the sea's foam on the top one.
 SHORE_TILE, SHORE_HEIGHT = 240, 20
@@ -326,6 +341,97 @@ def palettes(app):
     return {scheme: resolve(*scheme_entries(files, theme, scheme)) for scheme, theme in THEMES.items()}
 
 
+def block_logo(source):
+    """The app's block logo patterns and spacings from its source, as a dict."""
+    def rows(name):
+        body = re.search(rf"const {name}: \[&str; \d+\] = \[(.*?)\];", source, re.S).group(1)
+        return re.findall(r'"([.#a-z]+)"', body)
+
+    def number(name):
+        return int(re.search(rf"const {name}: usize = (\d+);", source).group(1))
+
+    letters_body = re.search(r"const LETTERS: \[\[&str; \d+\]; \d+\] = \[(.*?)\n\];", source, re.S).group(1)
+    r = rows("R")
+    letters = [r if token == "R" else re.findall(r'"([.#]+)"', token)
+               for token in re.findall(r"\bR\b|\[[^\]]*\]", letters_body)]
+    bands = re.findall(r"Ink::(\w+)", re.search(r"const SUN_BANDS: [^=]+= \[(.*?)\];", source, re.S).group(1))
+    out = {"sun": rows("SUN"), "bands": bands, "letters": letters, "waves": rows("WAVES")}
+    for name in ["SUN_STRIPE_ROW", "SUN_THIN_ROWS", "SUN_FOOT", "RET", "WARM_ROWS", "SHADOW", "SUN_GAP", "WAVE_GAP"]:
+        out[name.lower()] = number(name)
+    return out
+
+
+def runs(cells):
+    """Horizontal runs of `cells`, {(x, y): color}, as SVG rects in wave pixels."""
+    out = []
+    for (x, y), color in sorted(cells.items(), key=lambda c: (c[0][1], c[0][0])):
+        last = out[-1] if out else None
+        if last and last[1] == y and last[0] + last[2] == x and last[4] == color and last[3] == 1:
+            last[2] += 1
+        else:
+            out.append([x, y, 1, 1, color])
+    return out
+
+
+def rect(x, y, w, h, color):
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{color}"/>'
+
+
+def logo_svg(b, p):
+    """The block mark, sun and `retsurf`, in wave pixels (a mark pixel is two), in palette
+    `p`'s colors; returns the SVG, its size and where the waves start under it."""
+    unit = 2
+    ink = {"SunTop": "brand.sun_top", "Warm": "brand.warm", "SunBottom": "brand.sun_bottom",
+           "Accent": "accent", "Text": "ink", "FarWave": "brand.far_wave"}
+    color = lambda name: hex_color(p[ink[name]])
+    letter_w = len(b["letters"][0][0])
+    letters_at = len(b["sun"][0]) + b["sun_gap"]
+    width = letters_at + letter_w * len(b["letters"])
+    height = len(b["letters"][0]) + b["shadow"]
+    foot = unit * height + b["sun_foot"]
+    thin = b["sun_thin_rows"]
+    shapes = []
+    top = foot - (unit * (len(b["sun"]) - thin) + thin)
+    for y, (row, band) in enumerate(zip(b["sun"], b["bands"])):
+        step = unit if y < len(b["sun"]) - thin else 1
+        h = step - 1 if y == b["sun_stripe_row"] else step
+        lit = [x for x, c in enumerate(row) if c == "#"]
+        shapes.append(rect(lit[0] * unit, top, (lit[-1] - lit[0] + 1) * unit, h, color(band)))
+        top += step
+    cells = {}
+    for shadow in (True, False):
+        fall = b["shadow"] if shadow else 0
+        for i, letter in enumerate(b["letters"]):
+            left = letters_at + i * letter_w
+            for y, row in enumerate(letter):
+                for x in (x for x, c in enumerate(row) if c == "#"):
+                    if shadow:
+                        name = "FarWave"
+                    elif i < b["ret"]:
+                        name = "Text"
+                    elif y < b["warm_rows"] or (y == b["warm_rows"] and (left + x + y) % 2 == 0):
+                        name = "Warm"
+                    else:
+                        name = "Accent"
+                    cells[(left + x + fall, y + fall)] = color(name)
+    shapes += [rect(x * unit, y * unit, w * unit, h * unit, c) for x, y, w, h, c in runs(cells)]
+    w, h = width * unit, max(foot, height * unit)
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" '
+           f'shape-rendering="crispEdges">{"".join(shapes)}</svg>\n')
+    return svg, (w, h), height * unit + b["wave_gap"]
+
+
+def pixel_sea_svg(b, p):
+    """One period of the block logo's waves in the accent, in wave pixels; returns the SVG
+    and its size."""
+    cells = {(x, y): hex_color(p["accent"]) for y, row in enumerate(b["waves"]) for x, c in enumerate(row) if c != "."}
+    w, h = len(b["waves"][0]), len(b["waves"])
+    shapes = "".join(rect(*r) for r in runs(cells))
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" '
+           f'shape-rendering="crispEdges">{shapes}</svg>\n')
+    return svg, (w, h)
+
+
 def recolor(svg, swaps):
     """`svg` with each `#rrggbb` in `swaps` replaced, in one pass."""
     return re.sub(r"#[0-9a-f]{6}", lambda m: swaps.get(m.group(0), m.group(0)), svg)
@@ -372,6 +478,7 @@ def main():
     app = sys.argv[1] if len(sys.argv) > 1 else APP
     banner = open(os.path.join(app, BANNER)).read()
     pals = palettes(app)
+    blocks = block_logo(open(os.path.join(app, BLOCK_LOGO)).read())
     night, sand = pals[SOURCE], pals["sand"]
     TEAL, CORAL, LINE, SAND = (hex_color(c) for c in (night["accent"], night["brand.warm"], night["border"], sand["background"]))
 
@@ -505,12 +612,53 @@ def main():
         props += [f"--sand-{prop}: {hex_color(rgb)}" for prop, rgb in band_colors.items()]
         props += [f"--sun-y: {SUN_Y + p['sun_drop'] * 2 * R:g}px", f"--sun-top: {sun_top:.2f}px", f"--sun-h: {sun_h:.1f}px"]
         props += [f'--art-{key}: url("images/brand/{folder}{key}.svg")' for key in ["sun", *art]]
+        if THEMES[name] == RETRO:
+            logo, logo_size, sea_top = logo_svg(blocks, p)
+            sea, sea_size = pixel_sea_svg(blocks, p)
+            write(os.path.join(ART, folder, "logo.svg"), logo)
+            write(os.path.join(ART, folder, "pixel-sea.svg"), sea)
+            props += [f'--art-{key}: url("images/brand/{folder}{key}.svg")' for key in ["logo", "pixel-sea"]]
         body = "".join(f"  {line};\n" for line in props)
         selector = f':root,\n[data-theme="{theme_id}"]' if name == DEFAULT else f'[data-theme="{theme_id}"]'
         css.append(f"\n/* The app's `{theme_id}` theme. */\n{selector} {{\n{body}}}\n")
         if name == AUTO_LIGHT:
             nested = "".join(f"    {line};\n" for line in props)
             css.append(f"@media (prefers-color-scheme: light) {{\n  :root:not([data-theme]) {{\n{nested}  }}\n}}\n")
+    logo_w, logo_h = logo_size
+    tile, sea_h = sea_size
+    pixel_css = []
+    for px, at in [(PIXEL, ".hero"), (PIXEL_NARROW, None)]:
+        rules = f'''{at or "  .hero"} {{
+{"  " if not at else ""}  --pixel-h: {(sea_top + sea_h) * px}px;
+{"  " if not at else ""}  --logo-w: {logo_w * px}px;
+{"  " if not at else ""}  --logo-h: {logo_h * px}px;
+{"  " if not at else ""}  --pixel-sea-top: {sea_top * px}px;
+{"  " if not at else ""}  --pixel-sea-h: {sea_h * px}px;
+{"  " if not at else ""}  --pixel-tile: {tile * px}px;
+{"  " if not at else ""}}}
+'''
+        narrow = "  .pixel-sea { animation-name: pixel-sea-narrow; }\n"
+        pixel_css.append(rules if at else f"@media (max-width: 640px) {{\n{rules}{narrow}}}\n")
+    css.append(f'''
+/* Retro: the app's block logo over its pixel waves, which step a period per cycle. */
+{pixel_css[0]}.block-logo {{
+  top: 0;
+  width: var(--logo-w);
+  height: var(--logo-h);
+  margin-left: calc(var(--logo-w) / -2);
+  background: var(--art-logo) 0 0 / 100% 100% no-repeat;
+}}
+.pixel-sea {{
+  top: var(--pixel-sea-top);
+  height: var(--pixel-sea-h);
+  left: calc(-1 * var(--pixel-tile));
+  right: 0;
+  background: var(--art-pixel-sea) 0 0 / var(--pixel-tile) 100% repeat-x;
+  animation: pixel-sea {PIXEL_SEA_SECONDS}s steps({tile}) infinite;
+}}
+{pixel_css[1]}@keyframes pixel-sea {{ to {{ transform: translateX({tile * PIXEL}px); }} }}
+@keyframes pixel-sea-narrow {{ to {{ transform: translateX({tile * PIXEL_NARROW}px); }} }}
+''')
     write(CSS, "".join(css))
 
 

@@ -1,7 +1,9 @@
-// The site's theme, one of the app's: a picked one is kept in this browser, and without
-// one the system's light or dark decides. The head picks it up before the page paints.
+// The site's theme, one of the app's color schemes: a picked one is kept in this browser,
+// and without one the page opens in Retro's Surf; Auto lets the system's light or dark
+// decide. A scheme of the Retro group also brings its look. The head picks both up before
 
 const KEY = "theme";
+const LOOK = "look";
 const root = document.documentElement;
 const menu = document.querySelector(".theme-menu");
 const label = menu.querySelector(".theme-name");
@@ -19,15 +21,25 @@ const show = () => {
   if (themeColor) themeColor.content = getComputedStyle(root).getPropertyValue("--bg").trim();
 };
 
+const remember = (key, value) => {
+  try {
+    if (value) localStorage.setItem(key, value);
+    else localStorage.removeItem(key);
+  } catch {}
+};
+
 for (const pick of picks) {
   pick.addEventListener("click", () => {
     const theme = pick.dataset.themePick;
+    const look = pick.closest(".theme-group")?.dataset.look;
+    // Auto is kept as an empty pick, apart from none at all, which opens the default.
     try {
-      if (theme) localStorage.setItem(KEY, theme);
-      else localStorage.removeItem(KEY);
-    } catch {}
+      localStorage.setItem(KEY, theme);
+    remember(LOOK, look);
     if (theme) root.dataset.theme = theme;
     else delete root.dataset.theme;
+    if (look) root.dataset.look = look;
+    else delete root.dataset.look;
     show();
   });
 }

@@ -120,6 +120,9 @@
   --dim: #879195;
   --teal: #20ccb1;
   --coral: #f48135;
+  --frame: #20ccb1;
+  --heading: #20ccb1;
+  --on-accent: #061116;
   --bg-rgb: 13, 25, 30;
   --teal-rgb: 32, 204, 177;
   --coral-rgb: 244, 129, 53;
@@ -159,6 +162,9 @@
   --dim: #8e8d9a;
   --teal: #99adf7;
   --coral: #fea47c;
+  --frame: #99adf7;
+  --heading: #99adf7;
+  --on-accent: #0f0d1c;
   --bg-rgb: 23, 21, 36;
   --teal-rgb: 153, 173, 247;
   --coral-rgb: 254, 164, 124;
@@ -198,6 +204,9 @@
   --dim: #5c5f66;
   --teal: #056a5d;
   --coral: #d06217;
+  --frame: #056a5d;
+  --heading: #056a5d;
+  --on-accent: #f4efe6;
   --bg-rgb: 230, 220, 203;
   --teal-rgb: 5, 106, 93;
   --coral-rgb: 208, 98, 23;
@@ -236,6 +245,9 @@
     --dim: #5c5f66;
     --teal: #056a5d;
     --coral: #d06217;
+    --frame: #056a5d;
+    --heading: #056a5d;
+    --on-accent: #f4efe6;
     --bg-rgb: 230, 220, 203;
     --teal-rgb: 5, 106, 93;
     --coral-rgb: 208, 98, 23;
@@ -276,6 +288,9 @@
   --dim: #958d88;
   --teal: #49b1b2;
   --coral: #f07d31;
+  --frame: #49b1b2;
+  --heading: #49b1b2;
+  --on-accent: #160d08;
   --bg-rgb: 31, 22, 16;
   --teal-rgb: 73, 177, 178;
   --coral-rgb: 240, 125, 49;
@@ -303,3 +318,217 @@
   --art-board: url("images/brand/woodgrain/board.svg");
   --art-legs: url("images/brand/woodgrain/legs.svg");
 }
+
+/* The app's `surf` theme. */
+[data-theme="surf"] {
+  color-scheme: dark;
+  --bg: #0d191e;
+  --surface: #162227;
+  --line: #015b57;
+  --keycap: #015b57;
+  --ink: #f0ece5;
+  --dim: #879195;
+  --teal: #20ccb1;
+  --coral: #f48135;
+  --frame: #0b8f80;
+  --heading: #f9c647;
+  --on-accent: #051116;
+  --bg-rgb: 13, 25, 30;
+  --teal-rgb: 32, 204, 177;
+  --coral-rgb: 244, 129, 53;
+  --teal-hover: #3bd2ba;
+  --band: #111d22;
+  --sand: #e7d3bc;
+  --sand-bg: #f1e0ce;
+  --sand-surface: #dfcab0;
+  --sand-line: #d3bc9f;
+  --sand-ink: #16171a;
+  --sand-dim: #5c5f66;
+  --sand-teal: #056a5d;
+  --sand-coral: #d06217;
+  --sun-y: 96px;
+  --sun-top: 2.25px;
+  --sun-h: 133.9px;
+  --art-sun: url("images/brand/surf/sun.svg");
+  --art-seam: url("images/brand/surf/seam.svg");
+  --art-shore-top: url("images/brand/surf/shore-top.svg");
+  --art-shore-bottom: url("images/brand/surf/shore-bottom.svg");
+  --art-sea-back: url("images/brand/surf/sea-back.svg");
+  --art-sea-mid: url("images/brand/surf/sea-mid.svg");
+  --art-sea-front: url("images/brand/surf/sea-front.svg");
+  --art-surfer: url("images/brand/surf/surfer.svg");
+  --art-board: url("images/brand/surf/board.svg");
+  --art-legs: url("images/brand/surf/legs.svg");
+  --art-logo: url("images/brand/surf/logo.svg");
+  --art-pixel-sea: url("images/brand/surf/pixel-sea.svg");
+}
+
+/* The app's `dos` theme. */
+[data-theme="dos"] {
+  color-scheme: dark;
+  --bg: #0000aa;
+  --surface: #0000aa;
+  --line: #00aaaa;
+  --keycap: #00aaaa;
+  --ink: #ffff55;
+  --dim: #00aaaa;
+  --teal: #00aaaa;
+  --coral: #ff5555;
+  --frame: #55ffff;
+  --heading: #ffff55;
+  --on-accent: #000000;
+  --bg-rgb: 0, 0, 170;
+  --teal-rgb: 0, 170, 170;
+  --coral-rgb: 255, 85, 85;
+  --teal-hover: #1fb4b4;
+  --band: #0000aa;
+  --sand: #e8cebf;
+  --sand-bg: #f2dbd1;
+  --sand-surface: #e0c6b4;
+  --sand-line: #d4b7a2;
+  --sand-ink: #16171a;
+  --sand-dim: #5c5f66;
+  --sand-teal: #056a5d;
+  --sand-coral: #d06217;
+  --sun-y: 96px;
+  --sun-top: 2.25px;
+  --sun-h: 133.9px;
+  --art-sun: url("images/brand/dos/sun.svg");
+  --art-seam: url("images/brand/dos/seam.svg");
+  --art-shore-top: url("images/brand/dos/shore-top.svg");
+  --art-shore-bottom: url("images/brand/dos/shore-bottom.svg");
+  --art-sea-back: url("images/brand/dos/sea-back.svg");
+  --art-sea-mid: url("images/brand/dos/sea-mid.svg");
+  --art-sea-front: url("images/brand/dos/sea-front.svg");
+  --art-surfer: url("images/brand/dos/surfer.svg");
+  --art-board: url("images/brand/dos/board.svg");
+  --art-legs: url("images/brand/dos/legs.svg");
+  --art-logo: url("images/brand/dos/logo.svg");
+  --art-pixel-sea: url("images/brand/dos/pixel-sea.svg");
+}
+
+/* The app's `amber` theme. */
+[data-theme="amber"] {
+  color-scheme: dark;
+  --bg: #140c00;
+  --surface: #261800;
+  --line: #664600;
+  --keycap: #664600;
+  --ink: #ffdc8a;
+  --dim: #b37b00;
+  --teal: #ffb000;
+  --coral: #ffdc8a;
+  --frame: #ffb000;
+  --heading: #ffdc8a;
+  --on-accent: #140c00;
+  --bg-rgb: 20, 12, 0;
+  --teal-rgb: 255, 176, 0;
+  --coral-rgb: 255, 220, 138;
+  --teal-hover: #ffb91f;
+  --band: #1d1200;
+  --sand: #e8dcc4;
+  --sand-bg: #f2e9d6;
+  --sand-surface: #e0d3b9;
+  --sand-line: #d4c5a8;
+  --sand-ink: #16171a;
+  --sand-dim: #5c5f66;
+  --sand-teal: #056a5d;
+  --sand-coral: #d06217;
+  --sun-y: 110.4px;
+  --sun-top: 16.65px;
+  --sun-h: 119.5px;
+  --art-sun: url("images/brand/amber/sun.svg");
+  --art-seam: url("images/brand/amber/seam.svg");
+  --art-shore-top: url("images/brand/amber/shore-top.svg");
+  --art-shore-bottom: url("images/brand/amber/shore-bottom.svg");
+  --art-sea-back: url("images/brand/amber/sea-back.svg");
+  --art-sea-mid: url("images/brand/amber/sea-mid.svg");
+  --art-sea-front: url("images/brand/amber/sea-front.svg");
+  --art-surfer: url("images/brand/amber/surfer.svg");
+  --art-board: url("images/brand/amber/board.svg");
+  --art-legs: url("images/brand/amber/legs.svg");
+  --art-logo: url("images/brand/amber/logo.svg");
+  --art-pixel-sea: url("images/brand/amber/pixel-sea.svg");
+}
+
+/* The app's `green` theme. */
+[data-theme="green"] {
+  color-scheme: dark;
+  --bg: #031203;
+  --surface: #062406;
+  --line: #1a661a;
+  --keycap: #1a661a;
+  --ink: #b3ffb3;
+  --dim: #1f991f;
+  --teal: #33ff33;
+  --coral: #b3ffb3;
+  --frame: #33ff33;
+  --heading: #b3ffb3;
+  --on-accent: #031203;
+  --bg-rgb: 3, 18, 3;
+  --teal-rgb: 51, 255, 51;
+  --coral-rgb: 179, 255, 179;
+  --teal-hover: #4bff4b;
+  --band: #041b04;
+  --sand: #e1e0c9;
+  --sand-bg: #ebecdb;
+  --sand-surface: #d9d6bd;
+  --sand-line: #ccc8ac;
+  --sand-ink: #16171a;
+  --sand-dim: #5c5f66;
+  --sand-teal: #056a5d;
+  --sand-coral: #d06217;
+  --sun-y: 110.4px;
+  --sun-top: 16.65px;
+  --sun-h: 119.5px;
+  --art-sun: url("images/brand/green/sun.svg");
+  --art-seam: url("images/brand/green/seam.svg");
+  --art-shore-top: url("images/brand/green/shore-top.svg");
+  --art-shore-bottom: url("images/brand/green/shore-bottom.svg");
+  --art-sea-back: url("images/brand/green/sea-back.svg");
+  --art-sea-mid: url("images/brand/green/sea-mid.svg");
+  --art-sea-front: url("images/brand/green/sea-front.svg");
+  --art-surfer: url("images/brand/green/surfer.svg");
+  --art-board: url("images/brand/green/board.svg");
+  --art-legs: url("images/brand/green/legs.svg");
+  --art-logo: url("images/brand/green/logo.svg");
+  --art-pixel-sea: url("images/brand/green/pixel-sea.svg");
+}
+
+/* Retro: the app's block logo over its pixel waves, which step a period per cycle. */
+.hero {
+  --pixel-h: 136px;
+  --logo-w: 568px;
+  --logo-h: 96px;
+  --pixel-sea-top: 92px;
+  --pixel-sea-h: 44px;
+  --pixel-tile: 176px;
+}
+.block-logo {
+  top: 0;
+  width: var(--logo-w);
+  height: var(--logo-h);
+  margin-left: calc(var(--logo-w) / -2);
+  background: var(--art-logo) 0 0 / 100% 100% no-repeat;
+}
+.pixel-sea {
+  top: var(--pixel-sea-top);
+  height: var(--pixel-sea-h);
+  left: calc(-1 * var(--pixel-tile));
+  right: 0;
+  background: var(--art-pixel-sea) 0 0 / var(--pixel-tile) 100% repeat-x;
+  animation: pixel-sea 11s steps(44) infinite;
+}
+@media (max-width: 640px) {
+  .hero {
+    --pixel-h: 68px;
+    --logo-w: 284px;
+    --logo-h: 48px;
+    --pixel-sea-top: 46px;
+    --pixel-sea-h: 22px;
+    --pixel-tile: 88px;
+  }
+  .pixel-sea { animation-name: pixel-sea-narrow; }
+}
+@keyframes pixel-sea { to { transform: translateX(176px); } }
+@keyframes pixel-sea-narrow { to { transform: translateX(88px); } }

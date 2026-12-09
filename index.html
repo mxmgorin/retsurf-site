@@ -19,8 +19,9 @@
   <link rel="icon" href="retsurf.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/IBMPlexSans-Regular-Latin1.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/hack-bold.woff2" as="font" type="font/woff2" crossorigin>
-  <!-- Before the styles: a theme picked on an earlier visit paints from the first frame. -->
-  <script>try { const theme = localStorage.getItem("theme"); if (theme) document.documentElement.dataset.theme = theme; } catch {}</script>
+  <!-- Before the styles: a theme picked on an earlier visit, or Retro's Surf on a first one,
+       paints from the first frame. -->
+  <script>try { const picked = localStorage.getItem("theme"), theme = picked ?? "surf", look = picked === null ? "retro" : localStorage.getItem("look"); if (theme) document.documentElement.dataset.theme = theme; if (theme && look) document.documentElement.dataset.look = look; } catch {}</script>
   <link rel="stylesheet" href="brand.css">
   <link rel="stylesheet" href="style.css">
   <script src="badges.js" defer></script>
@@ -48,10 +49,20 @@
         <button type="button" class="menu-toggle" aria-haspopup="true" aria-expanded="false"><span class="theme-icon" aria-hidden="true"></span><span class="theme-name">Theme</span></button>
         <div class="themes" role="menu">
           <button type="button" role="menuitemradio" data-theme-pick="">Auto</button>
-          <button type="button" role="menuitemradio" data-theme-pick="night">Night</button>
-          <button type="button" role="menuitemradio" data-theme-pick="dusk">Dusk</button>
-          <button type="button" role="menuitemradio" data-theme-pick="sand">Sand</button>
-          <button type="button" role="menuitemradio" data-theme-pick="woodgrain">Woodgrain</button>
+          <div class="theme-group" role="group" aria-label="Modern">
+            <span class="theme-group-name" aria-hidden="true">Modern</span>
+            <button type="button" role="menuitemradio" data-theme-pick="night">Night</button>
+            <button type="button" role="menuitemradio" data-theme-pick="dusk">Dusk</button>
+            <button type="button" role="menuitemradio" data-theme-pick="sand">Sand</button>
+            <button type="button" role="menuitemradio" data-theme-pick="woodgrain">Woodgrain</button>
+          </div>
+          <div class="theme-group" role="group" aria-label="Retro" data-look="retro">
+            <span class="theme-group-name" aria-hidden="true">Retro</span>
+            <button type="button" role="menuitemradio" data-theme-pick="surf">Surf</button>
+            <button type="button" role="menuitemradio" data-theme-pick="dos">DOS</button>
+            <button type="button" role="menuitemradio" data-theme-pick="amber">Amber</button>
+            <button type="button" role="menuitemradio" data-theme-pick="green">Green</button>
+          </div>
         </div>
       </div>
     </div>
@@ -80,6 +91,8 @@
         <img class="hero-photo" src="images/retsurf-rg35xx-sp.webp" alt="retsurf on an Anbernic RG35XX SP, the on-screen keyboard raised under the address field" width="800" height="800">
       </div>
       <div class="horizon" aria-hidden="true">
+        <div class="block-logo"></div>
+        <div class="pixel-sea"></div>
         <div class="sun"></div>
         <div class="sea sea-back"></div>
         <div class="sea sea-mid"></div>

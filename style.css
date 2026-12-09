@@ -22,12 +22,18 @@
   font-weight: 700;
   font-display: swap;
 }
+@font-face {
+  font-family: "PxPlus IBM VGA 8x16";
+  src: url("fonts/PxPlus_IBM_VGA_8x16-Latin1.woff2") format("woff2");
+  font-display: swap;
+}
 
 /* Colors, color-scheme and the brand art come from brand.css, per theme. */
 :root {
   --header-h: 64px;
   --gutter: 16px;
   --max: 1080px;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
   --mono: "Hack", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --display: var(--mono);
   /* Hard offset shadows take the hairline color: lighter than the page on dark themes,
@@ -45,7 +51,7 @@ body {
   overflow-x: hidden;
   background: var(--bg);
   color: var(--ink);
-  font: 16px/1.6 "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  font: 16px/1.6 var(--body);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -191,6 +197,9 @@ h3 { font-size: 22px; font-weight: 700; }
 .themes button:hover { background: rgba(var(--teal-rgb), 0.12); }
 /* The theme in force, as the app marks its selected row. */
 .themes button.current { background: rgba(var(--teal-rgb), 0.18); border-color: var(--teal); }
+/* The app's themes, each over its color schemes. */
+.theme-group { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); }
+.theme-group-name { display: block; padding: 2px 12px 4px; color: var(--dim); font: 12px var(--mono); }
 
 /* Hero */
 
@@ -645,3 +654,60 @@ footer p { margin: 0 0 6px; }
   .devices, .shots, .shots.two, .clips, .links, .also li { grid-template-columns: minmax(0, 1fr); }
   .also code { grid-column: 1; grid-row: auto; margin-top: 4px; }
 }
+
+/* Retro: the app's text mode. Every face is the VGA one in whole cells, boxes take the
+   frame color and the app's hard shadow, and the selection is a solid bar. */
+
+.block-logo, .pixel-sea { display: none; }
+.block-logo { left: 50%; }
+
+html[data-look="retro"] {
+  --body: "PxPlus IBM VGA 8x16", ui-monospace, monospace;
+  --mono: var(--body);
+  --display: var(--body);
+  --drop: rgba(0, 0, 0, 0.43);
+  font-synthesis: none;
+}
+html[data-look="retro"] body { line-height: 1.5; -webkit-font-smoothing: none; text-shadow: 0 0 2px; }
+/* A light CRT over the page: scanlines and a darkened tube edge, under the link hints. */
+html[data-look="retro"] body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 15;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(rgba(0, 0, 0, 0.05) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at center, transparent 60%, rgba(0, 0, 0, 0.14));
+}
+/* The face has one weight, and blurs between its cell's multiples. */
+html[data-look="retro"] body * { font-size: 16px; font-weight: 400; }
+html[data-look="retro"] h1, html[data-look="retro"] .lost .code { font-size: 48px; }
+html[data-look="retro"] h2, html[data-look="retro"] .brand { font-size: 32px; }
+html[data-look="retro"] h3, html[data-look="retro"] .more strong, html[data-look="retro"] .also-title { color: var(--heading); }
+html[data-look="retro"] h1 *, html[data-look="retro"] h2 *, html[data-look="retro"] .brand * { font-size: inherit; }
+
+html[data-look="retro"] .menu-toggle,
+html[data-look="retro"] .themes,
+html[data-look="retro"] .button,
+html[data-look="retro"] .badge,
+html[data-look="retro"] .more,
+html[data-look="retro"] .table-wrap,
+html[data-look="retro"] .shots img,
+html[data-look="retro"] .clips video { border-color: var(--frame); }
+
+html[data-look="retro"] .themes button:hover,
+html[data-look="retro"] .themes button.current,
+html[data-look="retro"] .button:hover { background: var(--teal); border-color: var(--teal); color: var(--on-accent); }
+html[data-look="retro"] .theme-group-name { color: var(--heading); }
+html[data-look="retro"] .button.primary,
+html[data-look="retro"] .sand .table-wrap { box-shadow: 4px 4px 0 var(--drop); }
+
+/* The block logo over pixel waves in place of the sea, and no sunset light. */
+html[data-look="retro"] .hero::before { display: none; }
+html[data-look="retro"] .horizon { height: var(--pixel-h); background: none; }
+html[data-look="retro"] .sun, html[data-look="retro"] .sea, html[data-look="retro"] .surfer { display: none; }
+html[data-look="retro"] .block-logo, html[data-look="retro"] .pixel-sea { display: block; }
