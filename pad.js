@@ -1,14 +1,28 @@
-// Gamepad face buttons press the page's buttons that show them, while a pad is connected.
+// Gamepad buttons, as in the app: a face button presses the link that shows it, Y labels
+// the links in view with pad buttons, which then type a label, and B cancels.
 
 import { SPARE_FRAMES } from "./engine.js";
+import { hideHints, hinting, pushLabel, showHints } from "./hints.js";
+import { use } from "./input.js";
 
-// The standard mapping's face buttons, labelled the Xbox way.
-const FACE = { a: 0, b: 1, x: 2, y: 3 };
+// The standard mapping's buttons, the face ones labelled the Xbox way.
+const BUTTONS = { a: 0, b: 1, x: 2, y: 3, l1: 4, r1: 5, up: 12, down: 13, left: 14, right: 15 };
 
-const targets = [...document.querySelectorAll("[data-pad]")].map((el) => ({ el, button: FACE[el.dataset.pad] }));
 const held = new Set();
 
 let polling = false;
+
+const press = (name) => {
+  use("pad");
+  if (hinting()) {
+    if (name === "b") hideHints();
+    else pushLabel(name);
+  } else if (name === "y") {
+    showHints(true);
+  } else {
+    document.querySelector(`a[data-pad="${name}"]`)?.click();
+  }
+};
 
 // The Gamepad API has no button events: polls once a frame until no pad is left.
 const poll = () => {
@@ -17,17 +31,18 @@ const poll = () => {
     polling = false;
     return;
   }
-  for (const { el, button } of targets) {
+  for (const [name, button] of Object.entries(BUTTONS)) {
     const down = pads.some((p) => p.buttons[button]?.pressed);
-    if (down && !held.has(button)) el.click();
-    if (down) held.add(button);
-    else held.delete(button);
+    if (down && !held.has(name)) press(name);
+    if (down) held.add(name);
+    else held.delete(name);
   }
   requestAnimationFrame(poll);
 };
 
 if (!SPARE_FRAMES) {
   addEventListener("gamepadconnected", () => {
+    use("pad");
     if (!polling) {
       polling = true;
       requestAnimationFrame(poll);

@@ -284,9 +284,10 @@ h3 { font-size: 22px; font-weight: 700; }
 .button.primary { background: var(--teal); border-color: var(--teal); color: var(--bg); box-shadow: 4px 4px 0 rgba(var(--coral-rgb), 0.65); }
 .button.primary:hover { background: var(--teal-hover); }
 .button:active { transform: translate(4px, 4px); box-shadow: none; }
-/* The pad button that presses it, labelled as the app labels its actions. */
+/* The key or pad button that presses it, labelled as the app labels its actions. */
 .button kbd { margin-right: 10px; }
 .button.primary kbd { background: var(--bg); color: var(--teal); }
+.button.primary kbd.key { background: none; border-color: var(--bg); color: var(--bg); }
 
 .trust {
   display: flex;
@@ -318,21 +319,16 @@ h3 { font-size: 22px; font-weight: 700; }
 
 .platforms { color: var(--dim); font-size: 14px; margin: 12px 0 0; }
 
-/* The app's hint bar: key and action, dot-separated; link hints need a keyboard. */
+/* The app's hint bar: key or button and action, dot-separated. */
 .hint-bar { color: var(--dim); font-size: 14px; margin: 12px 0 0; }
 .hint-bar span + span::before { content: "\00B7"; margin: 0 12px; }
-/* Keyboard keys as keycaps, apart from the pad's filled buttons. */
-.hint-bar kbd {
-  display: inline-block;
-  min-width: 20px;
-  margin-right: 6px;
-  border: 1px solid var(--keycap);
-  border-bottom-width: 2px;
-  background: none;
-  color: var(--ink);
-  text-align: center;
+.hint-bar kbd { margin-right: 6px; }
+/* Each label is both a key and a pad button: the input in use shows its own, and a touch
+   screen neither until a key or a button is pressed. */
+html[data-input="pad"] kbd.key, html:not([data-input="pad"]) kbd.pad { display: none; }
+@media (pointer: coarse) {
+  html:not([data-input]) kbd.key, html:not([data-input]) .hint-bar { display: none; }
 }
-@media (pointer: coarse) { .hint-bar { display: none; } }
 
 /* Link hints, drawn like the app's. */
 kbd, .hint-label {
@@ -345,6 +341,18 @@ kbd, .hint-label {
 .hint-box { position: fixed; border: 1px solid var(--teal); }
 .hint-label { position: fixed; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5); }
 .hint-label i { font-style: normal; opacity: 0.45; }
+.hint-label b { font-weight: inherit; }
+.hint-label b + b { margin-left: 4px; }
+/* Keyboard keys as keycaps, apart from the pad's filled buttons. */
+kbd.key {
+  display: inline-block;
+  min-width: 20px;
+  border: 1px solid var(--keycap);
+  border-bottom-width: 2px;
+  background: none;
+  color: var(--ink);
+  text-align: center;
+}
 
 .hero-photo { box-shadow: 10px 10px 0 var(--drop); }
 
