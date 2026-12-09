@@ -10,7 +10,8 @@ Each theme is a block of custom properties on `[data-theme]`: its colors, the sa
 the sun's height and its own copy of the art, recolored the way the app recolors its
 banner (Night's colors swapped for the theme's) under images/brand/<theme>/. Dusk, the
 app's default, is also the bare `:root`, and Sand stands in for it when the system asks
-for light.
+for light. The colors come from the app's theme files, with the roles a scheme leaves out
+worked out by the same rules the app uses.
 
 Each sea layer is one tile wide and scrolls right by exactly one tile per cycle, so it
 loops without a seam. The surfer stays put and rides the front wave: its keyframes sample
@@ -23,31 +24,32 @@ import math
 import os
 import re
 import sys
+import tomllib
 
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APP = os.path.join(SITE, "..", "retsurf")
 BANNER = os.path.join("resources", "retsurf-banner-bare.svg")
-THEME = os.path.join("src", "ui", "theme.rs")
+THEMES_DIR = os.path.join("resources", "themes")
 ART = os.path.join(SITE, "images", "brand")
 CSS = os.path.join(SITE, "brand.css")
 
-# The app's palettes, by their constants in its theme; the lowercase name is the
-# theme's id, as the app spells it in its config.
-THEMES = ["NIGHT", "OLED", "DUSK", "SAND", "DMG"]
+# The site's themes: the app's color schemes, as the theme file and scheme id the app
+# spells in its config.
+THEMES = {"night": "modern", "dusk": "modern", "sand": "modern", "woodgrain": "modern"}
 # The art is drawn in SOURCE's colors and lives at images/brand/ itself, as the app's
 # brand SVGs are drawn in Night's; DEFAULT is the page without a picked theme.
-SOURCE, DEFAULT, AUTO_LIGHT = "NIGHT", "DUSK", "SAND"
+SOURCE, DEFAULT, AUTO_LIGHT = "night", "night", "sand"
 
 # The app's colors the site shares: CSS property to the field of a palette.
 PALETTE = {
-    "bg": "bg",
+    "bg": "background",
     "surface": "surface",
     "line": "border",
     "keycap": "hairline",
     "ink": "ink",
     "dim": "muted",
     "teal": "accent",
-    "coral": "surf_warm",
+    "coral": "brand.warm",
 }
 # The sand band's colors: CSS property to the field of the Sand palette under a dark
 # theme; a light theme draws the band in its own colors, from LIGHT_BAND.
@@ -58,7 +60,7 @@ SAND_PALETTE = {
     "ink": "ink",
     "dim": "muted",
     "teal": "accent",
-    "coral": "surf_warm",
+    "coral": "brand.warm",
 }
 LIGHT_BAND = {
     "bg": "field",
@@ -67,14 +69,15 @@ LIGHT_BAND = {
     "ink": "ink",
     "dim": "muted",
     "teal": "accent",
-    "coral": "surf_warm",
+    "coral": "brand.warm",
 }
 # Sand under a dark theme, in its sunset: the band and these of its colors mixed this far
 # toward the theme's coral; text and accents keep their contrast.
 SUNSET_TINT = 0.1
 SUNSET_LIT = ["bg", "surface", "line"]
 # Swapped for the theme's own in every SVG, as the app does in its banner.
-RECOLORED = ["bg", "ink", "accent", "surf_warm", "deep_teal", "sun_top", "wave_mid", "border"]
+RECOLORED = ["background", "ink", "accent", "brand.warm", "brand.far_wave", "brand.sun_top",
+             "brand.mid_wave", "brand.sun_bottom", "border"]
 # Those the site also draws translucent: they get an `-rgb` property of bare channels.
 TRANSLUCENT = ["bg", "teal", "coral"]
 # The primary button's hover: the accent mixed this far toward white.
@@ -143,25 +146,184 @@ def polyline(f, x0, x1, step):
     return "M" + " L".join(f"{x} {f(x):.2f}" for x in range(x0, x1 + 1, step))
 
 
-def palettes(theme):
-    """Reads the theme's palettes; returns each one's opaque colors as (r, g, b), its
-    `sun_drop` and `light`, by field, under the palette's constant."""
+# The app's role rules in its dependency order: a role a scheme leaves out is another's
+# color, a step from the background toward the text (dark, light), or worked out; the
+# last field is the role it is read over and the contrast it needs there.
+TEXT_CONTRAST, CONTROL_CONTRAST = 4.5, 3.0
+WARN_DARK, WARN_LIGHT = (0xe8, 0x73, 0x5a), (0xb4, 0x43, 0x2a)
+BUTTON_STEP, HOVER_STEP = (0.20, 0.04), (0.05, 0.06)
+SEA_TINT, SUN_TOP_LIFT = 0.3, 0.08
+LIGHT_FROM = 0.6
+LIFT_STEP = 0.01
+
+
+def on_accent(r, light):
+    accent, background = r["accent"], r["background"]
+    if contrast(background, accent) >= TEXT_CONTRAST:
+        return background
+    white, black = (255, 255, 255), (0, 0, 0)
+    return white if contrast(white, accent) >= contrast(black, accent) else black
+
+
+ROLES = [
+    ("background", None, None),
+    ("text", None, ("panel", TEXT_CONTRAST)),
+    ("accent", None, ("background", CONTROL_CONTRAST)),
+    ("panel", "background", None),
+    ("window", "panel", None),
+    ("surface", (0.05, -0.06), None),
+    ("field", (-0.08, -0.11), None),
+    ("border", (0.12, 0.11), None),
+    ("button", BUTTON_STEP, None),
+    ("button_hover", lambda r, light: oklab_mix(r["background"], r["text"], BUTTON_STEP[light] + HOVER_STEP[light]), None),
+    ("key", "button", None),
+    ("spent", "button", None),
+    ("hairline", (0.30, 0.20), None),
+    ("control_line", "hairline", None),
+    ("disabled", (0.38, 0.30), None),
+    ("muted", (0.60, 0.60), ("panel", CONTROL_CONTRAST)),
+    ("dim", "muted", None),
+    ("cap", "muted", None),
+    ("spent_ink", "muted", None),
+    ("ink", "text", ("background", TEXT_CONTRAST)),
+    ("control_ink", "text", None),
+    ("icon", (0.70, 0.83), ("panel", CONTROL_CONTRAST)),
+    ("frame", "accent", ("panel", CONTROL_CONTRAST)),
+    ("heading", "accent", None),
+    ("on_accent", on_accent, ("accent", CONTROL_CONTRAST)),
+    ("warn", lambda r, light: WARN_LIGHT if light else WARN_DARK, ("panel", CONTROL_CONTRAST)),
+    ("brand.warm", "warn", None),
+    ("brand.far_wave", lambda r, light: oklab_mix(r["accent"], r["background"], 0.5), None),
+    ("brand.mid_wave", lambda r, light: oklab_mix(r["accent"], r["background"], 0.25), None),
+    ("brand.sea", lambda r, light: tint(r["surface"], r["accent"], SEA_TINT), None),
+    ("brand.sun_top", lambda r, light: lighten(r["brand.warm"], SUN_TOP_LIFT), None),
+    ("brand.sun_bottom", "accent", None),
+]
+
+
+def linear(c):
+    c /= 255
+    return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+
+
+def gamma(x):
+    c = x * 12.92 if x <= 0.0031308 else 1.055 * max(x, 0) ** (1 / 2.4) - 0.055
+    return round(min(max(c, 0), 1) * 255)
+
+
+def to_lab(rgb):
+    r, g, b = map(linear, rgb)
+    l = (0.41222147 * r + 0.53633255 * g + 0.051445995 * b) ** (1 / 3)
+    m = (0.2119035 * r + 0.6806995 * g + 0.10739696 * b) ** (1 / 3)
+    s = (0.08830246 * r + 0.28171885 * g + 0.6299787 * b) ** (1 / 3)
+    return (0.21045426 * l + 0.7936178 * m - 0.004072047 * s,
+            1.9779985 * l - 2.4285922 * m + 0.4505937 * s,
+            0.025904037 * l + 0.78277177 * m - 0.80867577 * s)
+
+
+def from_lab(lab):
+    l, a, b = lab
+    l_ = (l + 0.39633778 * a + 0.21580376 * b) ** 3
+    m_ = (l - 0.105561346 * a - 0.06385417 * b) ** 3
+    s_ = (l - 0.08948418 * a - 1.2914855 * b) ** 3
+    return (gamma(4.0767417 * l_ - 3.3077116 * m_ + 0.23096994 * s_),
+            gamma(-1.268438 * l_ + 2.6097574 * m_ - 0.34131938 * s_),
+            gamma(-0.0041960863 * l_ - 0.7034186 * m_ + 1.7076147 * s_))
+
+
+def oklab_mix(a, b, t):
+    """`a` moved toward `b` by `t` in OKLab, as the app mixes roles."""
+    la, lb = to_lab(a), to_lab(b)
+    return from_lab([x + (y - x) * t for x, y in zip(la, lb)])
+
+
+def tint(color, hue, t):
+    c, h = to_lab(color), to_lab(hue)
+    return from_lab((c[0], c[1] + (h[1] - c[1]) * t, c[2] + (h[2] - c[2]) * t))
+
+
+def lighten(color, dl):
+    l, a, b = to_lab(color)
+    return from_lab((min(max(l + dl, 0), 1), a, b))
+
+
+def contrast(a, b):
+    la, lb = (0.2126 * linear(c[0]) + 0.7152 * linear(c[1]) + 0.0722 * linear(c[2]) for c in (a, b))
+    return (max(la, lb) + 0.05) / (min(la, lb) + 0.05)
+
+
+def lift(color, over, floor):
+    """`color` moved in lightness away from `over` until their contrast reaches `floor`."""
+    dl = LIFT_STEP if to_lab(over)[0] < to_lab(color)[0] else -LIFT_STEP
+    while contrast(color, over) < floor:
+        nxt = lighten(color, dl)
+        if nxt == color:
+            break
+        color = nxt
+    return color
+
+
+def parse_color(text):
+    return tuple(int(text[i:i + 2], 16) for i in (1, 3, 5))
+
+
+def scheme_entries(files, theme, scheme_id):
+    """The scheme's roles by key, its palette and its non-color values, its bases' merged
+    under its own, as the app merges a scheme over the one it names as `base`."""
+    table = files[theme]["schemes"][scheme_id]
+    base = table.get("base")
+    roles, named, values = {}, {}, {}
+    if base:
+        base_theme, base_id = base.split("/") if "/" in base else (theme, base)
+        roles, named, values = scheme_entries(files, base_theme, base_id)
+    for key, value in table.items():
+        if key in ("brand", "wheel"):
+            for sub, v in value.items():
+                if sub == "sun_drop":
+                    values[sub] = v
+                else:
+                    roles[f"{key}.{sub}"] = v
+        elif key == "palette":
+            named = {**named, **value}
+        elif key == "light":
+            values[key] = value
+        elif key not in ("name", "base"):
+            roles[key] = value
+    return roles, named, values
+
+
+def resolve(roles, named, values):
+    """Every role's opaque color, the ones left out worked out as the app does, plus
+    `light` and `sun_drop`."""
+    given = {k: parse_color(named[v[1:]] if v.startswith("$") else v) for k, v in roles.items()}
+    light = values.get("light", to_lab(given["background"])[0] >= LIGHT_FROM)
     out = {}
-    for name in THEMES:
-        body = re.search(rf"const {name}: Palette = Palette \{{(.*?)\n\}};", theme, re.S).group(1)
-        base = re.search(r"\.\.(\w+)\s*$", body)
-        fields = dict(out[base.group(1)]) if base else {}
-        for field, args in re.findall(r"(\w+): (?:egui::Color32::from_)?(?:rgb|gray)\(([^)]*)\),", body):
-            channels = [int(x, 16) for x in re.findall(r"0x([0-9a-fA-F]{2})", args)]
-            fields[field] = tuple(channels * 3 if len(channels) == 1 else channels)
-        for field, named in re.findall(r"(\w+): egui::Color32::(BLACK|WHITE),", body):
-            fields[field] = (0, 0, 0) if named == "BLACK" else (255, 255, 255)
-        for field, value in re.findall(r"(sun_drop): (-?[\d.]+),", body):
-            fields[field] = float(value)
-        for field, value in re.findall(r"(light): (true|false),", body):
-            fields[field] = value == "true"
-        out[name] = fields
+    for key, rule, over in ROLES:
+        if key in given:
+            out[key] = given[key]
+            continue
+        if isinstance(rule, str):
+            color = out[rule]
+        elif isinstance(rule, tuple):
+            color = oklab_mix(out["background"], out["text"], rule[light])
+        else:
+            color = rule(out, light)
+        if over and over[0] in out:
+            color = lift(color, out[over[0]], over[1])
+        out[key] = color
+    out["light"] = light
+    out["sun_drop"] = values.get("sun_drop", 0.0)
     return out
+
+
+def palettes(app):
+    """Reads the site's themes from the app's theme files; returns each one's roles as
+    (r, g, b) by key, with its `sun_drop` and `light`, under the scheme's id."""
+    files = {}
+    for theme in set(THEMES.values()):
+        with open(os.path.join(app, THEMES_DIR, f"{theme}.toml"), "rb") as f:
+            files[theme] = tomllib.load(f)
+    return {scheme: resolve(*scheme_entries(files, theme, scheme)) for scheme, theme in THEMES.items()}
 
 
 def recolor(svg, swaps):
@@ -178,10 +340,10 @@ def sun_svg(drop, colors):
     stripes = "".join(
         f'<rect y="{c + (y - ICON_SUN_Y) / ICON_SUN_R * R:.2f}" width="{2 * c}" height="{h / ICON_SUN_R * R:.2f}"/>'
         for y, h in ICON_STRIPES)
-    teal, coral, top = colors
+    bottom, coral, top = colors
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{2 * c:g}" height="{cut:.1f}">
   <defs>
-    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{top}"/><stop offset="0.3" stop-color="{coral}"/><stop offset="1" stop-color="{teal}"/></linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{top}"/><stop offset="0.3" stop-color="{coral}"/><stop offset="1" stop-color="{bottom}"/></linearGradient>
     <radialGradient id="halo"><stop offset="0.62" stop-color="{coral}" stop-opacity="0.22"/><stop offset="1" stop-color="{coral}" stop-opacity="0"/></radialGradient>
     <mask id="stripes"><rect width="{2 * c}" height="{2 * c}" fill="#fff"/><g fill="#000">{stripes}</g></mask>
   </defs>
@@ -209,9 +371,9 @@ def write(name, text):
 def main():
     app = sys.argv[1] if len(sys.argv) > 1 else APP
     banner = open(os.path.join(app, BANNER)).read()
-    pals = palettes(open(os.path.join(app, THEME)).read())
-    night, sand = pals[SOURCE], pals["SAND"]
-    TEAL, CORAL, LINE, SAND = (hex_color(c) for c in (night["accent"], night["surf_warm"], night["border"], sand["bg"]))
+    pals = palettes(app)
+    night, sand = pals[SOURCE], pals["sand"]
+    TEAL, CORAL, LINE, SAND = (hex_color(c) for c in (night["accent"], night["brand.warm"], night["border"], sand["background"]))
 
     # Night's art, in Night's colors; every other theme recolors it.
     art = {}
@@ -318,24 +480,24 @@ def main():
     # The default first: its `:root` would outweigh a picked theme's block coming before it.
     for name in [DEFAULT, *(t for t in THEMES if t != DEFAULT)]:
         p = pals[name]
-        theme_id = name.lower()
+        theme_id = name
         folder = "" if name == SOURCE else f"{theme_id}/"
         os.makedirs(os.path.join(ART, folder), exist_ok=True)
         band_from, band_map = (p, LIGHT_BAND) if p["light"] else (sand, SAND_PALETTE)
         tint = 0 if p["light"] else SUNSET_TINT
-        band_color = mix(p["surface"] if p["light"] else sand["bg"], p["surf_warm"], tint)
+        band_color = mix(p["surface"] if p["light"] else sand["background"], p["brand.warm"], tint)
         band_colors = {prop: band_from[field] for prop, field in band_map.items()}
-        band_colors.update({prop: mix(band_colors[prop], p["surf_warm"], tint) for prop in SUNSET_LIT})
+        band_colors.update({prop: mix(band_colors[prop], p["brand.warm"], tint) for prop in SUNSET_LIT})
         swaps = {hex_color(night[f]): hex_color(p[f]) for f in RECOLORED}
         swaps[SAND] = hex_color(band_color)
-        sun, sun_top, sun_h = sun_svg(p["sun_drop"], (TEAL, CORAL, hex_color(night["sun_top"])))
+        sun, sun_top, sun_h = sun_svg(p["sun_drop"], (hex_color(night["brand.sun_bottom"]), CORAL, hex_color(night["brand.sun_top"])))
         for key, svg in {**art, "sun": sun}.items():
             write(os.path.join(ART, folder, f"{key}.svg"), recolor(svg, swaps))
 
         shared = {prop: p[field] for prop, field in PALETTE.items()}
         hover = mix(shared["teal"], (255, 255, 255), HOVER_LIGHTEN)
         # The alternating band: halfway from the page to its surfaces.
-        band = tuple((a + b) // 2 for a, b in zip(p["bg"], p["surface"]))
+        band = tuple((a + b) // 2 for a, b in zip(p["background"], p["surface"]))
         props = [f"color-scheme: {'light' if p['light'] else 'dark'}"]
         props += [f"--{prop}: {hex_color(rgb)}" for prop, rgb in shared.items()]
         props += [f"--{prop}-rgb: {', '.join(map(str, shared[prop]))}" for prop in TRANSLUCENT]

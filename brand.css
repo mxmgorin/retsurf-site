@@ -108,70 +108,31 @@
   animation-delay: -2.512s;
 }
 
-/* The app's `dusk` theme. */
-:root,
-[data-theme="dusk"] {
-  color-scheme: dark;
-  --bg: #1c161f;
-  --surface: #261e29;
-  --line: #362c3a;
-  --keycap: #5a4c58;
-  --ink: #f0e6e2;
-  --dim: #9e8f98;
-  --teal: #3fb8a0;
-  --coral: #ff8c69;
-  --bg-rgb: 28, 22, 31;
-  --teal-rgb: 63, 184, 160;
-  --coral-rgb: 255, 140, 105;
-  --teal-hover: #56c1ab;
-  --band: #211a24;
-  --sand: #e8d4c1;
-  --sand-bg: #f2e1d3;
-  --sand-surface: #e0cbb6;
-  --sand-line: #d4bda4;
-  --sand-ink: #16171a;
-  --sand-dim: #5c5f66;
-  --sand-teal: #196657;
-  --sand-coral: #d96645;
-  --sun-y: 110.4px;
-  --sun-top: 16.65px;
-  --sun-h: 119.5px;
-  --art-sun: url("images/brand/dusk/sun.svg");
-  --art-seam: url("images/brand/dusk/seam.svg");
-  --art-shore-top: url("images/brand/dusk/shore-top.svg");
-  --art-shore-bottom: url("images/brand/dusk/shore-bottom.svg");
-  --art-sea-back: url("images/brand/dusk/sea-back.svg");
-  --art-sea-mid: url("images/brand/dusk/sea-mid.svg");
-  --art-sea-front: url("images/brand/dusk/sea-front.svg");
-  --art-surfer: url("images/brand/dusk/surfer.svg");
-  --art-board: url("images/brand/dusk/board.svg");
-  --art-legs: url("images/brand/dusk/legs.svg");
-}
-
 /* The app's `night` theme. */
+:root,
 [data-theme="night"] {
   color-scheme: dark;
-  --bg: #16171a;
-  --surface: #1e2024;
-  --line: #2a2d33;
-  --keycap: #555555;
-  --ink: #ececea;
-  --dim: #8a8f98;
-  --teal: #3fb8a0;
-  --coral: #ff8c69;
-  --bg-rgb: 22, 23, 26;
-  --teal-rgb: 63, 184, 160;
-  --coral-rgb: 255, 140, 105;
-  --teal-hover: #56c1ab;
-  --band: #1a1b1f;
-  --sand: #e8d4c1;
-  --sand-bg: #f2e1d3;
-  --sand-surface: #e0cbb6;
-  --sand-line: #d4bda4;
+  --bg: #0d191e;
+  --surface: #162227;
+  --line: #222f35;
+  --keycap: #4a585e;
+  --ink: #f0ece5;
+  --dim: #879195;
+  --teal: #20ccb1;
+  --coral: #f48135;
+  --bg-rgb: 13, 25, 30;
+  --teal-rgb: 32, 204, 177;
+  --coral-rgb: 244, 129, 53;
+  --teal-hover: #3bd2ba;
+  --band: #111d22;
+  --sand: #e7d3bc;
+  --sand-bg: #f1e0ce;
+  --sand-surface: #dfcab0;
+  --sand-line: #d3bc9f;
   --sand-ink: #16171a;
   --sand-dim: #5c5f66;
-  --sand-teal: #196657;
-  --sand-coral: #d96645;
+  --sand-teal: #056a5d;
+  --sand-coral: #d06217;
   --sun-y: 96px;
   --sun-top: 2.25px;
   --sun-h: 133.9px;
@@ -187,43 +148,43 @@
   --art-legs: url("images/brand/legs.svg");
 }
 
-/* The app's `oled` theme. */
-[data-theme="oled"] {
+/* The app's `dusk` theme. */
+[data-theme="dusk"] {
   color-scheme: dark;
-  --bg: #000000;
-  --surface: #101113;
-  --line: #222428;
-  --keycap: #555555;
-  --ink: #ececea;
-  --dim: #8a8f98;
-  --teal: #3fb8a0;
-  --coral: #ff8c69;
-  --bg-rgb: 0, 0, 0;
-  --teal-rgb: 63, 184, 160;
-  --coral-rgb: 255, 140, 105;
-  --teal-hover: #56c1ab;
-  --band: #080809;
-  --sand: #e8d4c1;
-  --sand-bg: #f2e1d3;
-  --sand-surface: #e0cbb6;
-  --sand-line: #d4bda4;
+  --bg: #171524;
+  --surface: #201e2d;
+  --line: #2d2b3b;
+  --keycap: #555365;
+  --ink: #f5ebf3;
+  --dim: #8e8d9a;
+  --teal: #99adf7;
+  --coral: #fea47c;
+  --bg-rgb: 23, 21, 36;
+  --teal-rgb: 153, 173, 247;
+  --coral-rgb: 254, 164, 124;
+  --teal-hover: #a5b7f8;
+  --band: #1b1928;
+  --sand: #e8d6c3;
+  --sand-bg: #f2e3d5;
+  --sand-surface: #e0cdb7;
+  --sand-line: #d4bfa6;
   --sand-ink: #16171a;
   --sand-dim: #5c5f66;
-  --sand-teal: #196657;
-  --sand-coral: #d96645;
-  --sun-y: 126px;
-  --sun-top: 32.25px;
-  --sun-h: 103.9px;
-  --art-sun: url("images/brand/oled/sun.svg");
-  --art-seam: url("images/brand/oled/seam.svg");
-  --art-shore-top: url("images/brand/oled/shore-top.svg");
-  --art-shore-bottom: url("images/brand/oled/shore-bottom.svg");
-  --art-sea-back: url("images/brand/oled/sea-back.svg");
-  --art-sea-mid: url("images/brand/oled/sea-mid.svg");
-  --art-sea-front: url("images/brand/oled/sea-front.svg");
-  --art-surfer: url("images/brand/oled/surfer.svg");
-  --art-board: url("images/brand/oled/board.svg");
-  --art-legs: url("images/brand/oled/legs.svg");
+  --sand-teal: #056a5d;
+  --sand-coral: #d06217;
+  --sun-y: 110.4px;
+  --sun-top: 16.65px;
+  --sun-h: 119.5px;
+  --art-sun: url("images/brand/dusk/sun.svg");
+  --art-seam: url("images/brand/dusk/seam.svg");
+  --art-shore-top: url("images/brand/dusk/shore-top.svg");
+  --art-shore-bottom: url("images/brand/dusk/shore-bottom.svg");
+  --art-sea-back: url("images/brand/dusk/sea-back.svg");
+  --art-sea-mid: url("images/brand/dusk/sea-mid.svg");
+  --art-sea-front: url("images/brand/dusk/sea-front.svg");
+  --art-surfer: url("images/brand/dusk/surfer.svg");
+  --art-board: url("images/brand/dusk/board.svg");
+  --art-legs: url("images/brand/dusk/legs.svg");
 }
 
 /* The app's `sand` theme. */
@@ -235,12 +196,12 @@
   --keycap: #bdb098;
   --ink: #16171a;
   --dim: #5c5f66;
-  --teal: #196657;
-  --coral: #d96645;
+  --teal: #056a5d;
+  --coral: #d06217;
   --bg-rgb: 230, 220, 203;
-  --teal-rgb: 25, 102, 87;
-  --coral-rgb: 217, 102, 69;
-  --teal-hover: #35786b;
+  --teal-rgb: 5, 106, 93;
+  --coral-rgb: 208, 98, 23;
+  --teal-hover: #237c70;
   --band: #ebe3d5;
   --sand: #f1eadf;
   --sand-bg: #fbf7f0;
@@ -248,8 +209,8 @@
   --sand-line: #cfc2ab;
   --sand-ink: #16171a;
   --sand-dim: #5c5f66;
-  --sand-teal: #196657;
-  --sand-coral: #d96645;
+  --sand-teal: #056a5d;
+  --sand-coral: #d06217;
   --sun-y: 42px;
   --sun-top: -51.75px;
   --sun-h: 187.5px;
@@ -273,12 +234,12 @@
     --keycap: #bdb098;
     --ink: #16171a;
     --dim: #5c5f66;
-    --teal: #196657;
-    --coral: #d96645;
+    --teal: #056a5d;
+    --coral: #d06217;
     --bg-rgb: 230, 220, 203;
-    --teal-rgb: 25, 102, 87;
-    --coral-rgb: 217, 102, 69;
-    --teal-hover: #35786b;
+    --teal-rgb: 5, 106, 93;
+    --coral-rgb: 208, 98, 23;
+    --teal-hover: #237c70;
     --band: #ebe3d5;
     --sand: #f1eadf;
     --sand-bg: #fbf7f0;
@@ -286,8 +247,8 @@
     --sand-line: #cfc2ab;
     --sand-ink: #16171a;
     --sand-dim: #5c5f66;
-    --sand-teal: #196657;
-    --sand-coral: #d96645;
+    --sand-teal: #056a5d;
+    --sand-coral: #d06217;
     --sun-y: 42px;
     --sun-top: -51.75px;
     --sun-h: 187.5px;
@@ -304,41 +265,41 @@
   }
 }
 
-/* The app's `dmg` theme. */
-[data-theme="dmg"] {
-  color-scheme: light;
-  --bg: #9bbc0f;
-  --surface: #8bac0f;
-  --line: #306230;
-  --keycap: #306230;
-  --ink: #0f380f;
-  --dim: #306230;
-  --teal: #306230;
-  --coral: #0f380f;
-  --bg-rgb: 155, 188, 15;
-  --teal-rgb: 48, 98, 48;
-  --coral-rgb: 15, 56, 15;
-  --teal-hover: #497549;
-  --band: #93b40f;
-  --sand: #8bac0f;
-  --sand-bg: #8bac0f;
-  --sand-surface: #8bac0f;
-  --sand-line: #306230;
-  --sand-ink: #0f380f;
-  --sand-dim: #306230;
-  --sand-teal: #306230;
-  --sand-coral: #0f380f;
+/* The app's `woodgrain` theme. */
+[data-theme="woodgrain"] {
+  color-scheme: dark;
+  --bg: #1f1610;
+  --surface: #271e18;
+  --line: #342b24;
+  --keycap: #5d534c;
+  --ink: #f4e8d0;
+  --dim: #958d88;
+  --teal: #49b1b2;
+  --coral: #f07d31;
+  --bg-rgb: 31, 22, 16;
+  --teal-rgb: 73, 177, 178;
+  --coral-rgb: 240, 125, 49;
+  --teal-hover: #5fbabb;
+  --band: #231a14;
+  --sand: #e7d2bc;
+  --sand-bg: #f1dfce;
+  --sand-surface: #dfcab0;
+  --sand-line: #d2bb9f;
+  --sand-ink: #16171a;
+  --sand-dim: #5c5f66;
+  --sand-teal: #056a5d;
+  --sand-coral: #d06217;
   --sun-y: 96px;
   --sun-top: 2.25px;
   --sun-h: 133.9px;
-  --art-sun: url("images/brand/dmg/sun.svg");
-  --art-seam: url("images/brand/dmg/seam.svg");
-  --art-shore-top: url("images/brand/dmg/shore-top.svg");
-  --art-shore-bottom: url("images/brand/dmg/shore-bottom.svg");
-  --art-sea-back: url("images/brand/dmg/sea-back.svg");
-  --art-sea-mid: url("images/brand/dmg/sea-mid.svg");
-  --art-sea-front: url("images/brand/dmg/sea-front.svg");
-  --art-surfer: url("images/brand/dmg/surfer.svg");
-  --art-board: url("images/brand/dmg/board.svg");
-  --art-legs: url("images/brand/dmg/legs.svg");
+  --art-sun: url("images/brand/woodgrain/sun.svg");
+  --art-seam: url("images/brand/woodgrain/seam.svg");
+  --art-shore-top: url("images/brand/woodgrain/shore-top.svg");
+  --art-shore-bottom: url("images/brand/woodgrain/shore-bottom.svg");
+  --art-sea-back: url("images/brand/woodgrain/sea-back.svg");
+  --art-sea-mid: url("images/brand/woodgrain/sea-mid.svg");
+  --art-sea-front: url("images/brand/woodgrain/sea-front.svg");
+  --art-surfer: url("images/brand/woodgrain/surfer.svg");
+  --art-board: url("images/brand/woodgrain/board.svg");
+  --art-legs: url("images/brand/woodgrain/legs.svg");
 }
