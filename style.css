@@ -165,7 +165,7 @@ h3 { font-size: 22px; font-weight: 700; }
 }
 
 /* Theme menu: a toggle naming the theme in force, over a list in the app's menu style. */
-.theme-menu { margin-left: 22px; }
+.top .theme-menu { margin-left: 22px; }
 /* Half lit, half dark: the usual mark for a light or dark choice. */
 .theme-icon {
   width: 14px;
@@ -319,8 +319,6 @@ h3 { font-size: 22px; font-weight: 700; }
   font-weight: 600;
 }
 
-.platforms { color: var(--dim); font-size: 14px; margin: 12px 0 0; }
-
 /* The app's hint bar: key or button and action, dot-separated. */
 .hint-bar { color: var(--dim); font-size: 14px; margin: 12px 0 0; }
 .hint-bar span + span::before { content: "\00B7"; margin: 0 12px; }
@@ -356,14 +354,113 @@ kbd.key {
   text-align: center;
 }
 
-.hero-photo { box-shadow: 10px 10px 0 var(--drop); }
-
 /* Not found: the hero alone, its horizon at the bottom of the screen. */
 .lost { display: flex; flex-direction: column; min-height: calc(100vh - var(--header-h)); }
 .lost .wrap { width: 100%; }
 .lost .horizon { margin-top: auto; }
 .lost .code { margin: 0 0 4px; font: 700 clamp(64px, 12vw, 120px)/1 var(--mono); }
 .lost .lead { margin-top: 12px; }
+
+.support-actions { display: flex; flex-direction: column; gap: 12px; }
+.support-actions .button { text-align: center; }
+button.button { cursor: pointer; line-height: inherit; }
+.share[hidden] { display: none; }
+
+/* One cell of --cell, repeated by its shadows into a heart of 7 by 6 cells. */
+.heart {
+  --cell: 4px;
+  position: relative;
+  width: calc(7 * var(--cell));
+  height: calc(6 * var(--cell));
+  color: var(--coral);
+}
+.heart::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1em;
+  height: 1em;
+  font-size: var(--cell);
+  box-shadow:
+    1em 0, 2em 0, 4em 0, 5em 0,
+    0 1em, 1em 1em, 2em 1em, 3em 1em, 4em 1em, 5em 1em, 6em 1em,
+    0 2em, 1em 2em, 2em 2em, 3em 2em, 4em 2em, 5em 2em, 6em 2em,
+    1em 3em, 2em 3em, 3em 3em, 4em 3em, 5em 3em,
+    2em 4em, 3em 4em, 4em 4em,
+    3em 5em;
+}
+
+/* Platforms: cells between hairlines, each a device glyph by its name and builds. */
+.platforms {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--line);
+  border-bottom: 2px solid var(--line);
+}
+.platforms li { display: flex; align-items: center; gap: 14px; padding: 18px 20px; }
+.platforms li:first-child { padding-left: 0; }
+.platforms li + li { border-left: 1px solid var(--line); }
+.platforms strong { display: block; font-weight: 600; }
+.platforms small { display: block; color: var(--dim); font: 12px/1.5 var(--mono); }
+
+/* Device glyphs, drawn in strokes and fills of the accent. */
+.device { position: relative; flex: none; width: 28px; height: 28px; color: var(--teal); }
+/* Pseudo-elements escape the universal border-box rule. */
+.device::before, .device::after { content: ""; position: absolute; box-sizing: border-box; border: 2px solid; }
+.device::after { display: none; }
+/* A handheld with its corner rounded off: a screen over a D-pad and a button. */
+.handheld::before {
+  left: 5px;
+  top: 1px;
+  width: 18px;
+  height: 26px;
+  border-radius: 2px 2px 7px 2px;
+  background:
+    linear-gradient(rgba(var(--teal-rgb), 0.4), rgba(var(--teal-rgb), 0.4)) 2px 2px / 10px 8px no-repeat,
+    linear-gradient(currentColor, currentColor) 2px 15px / 6px 2px no-repeat,
+    linear-gradient(currentColor, currentColor) 4px 13px / 2px 6px no-repeat,
+    linear-gradient(currentColor, currentColor) 10px 15px / 2px 2px no-repeat;
+}
+/* A phone: a tall screen over a home bar. */
+.phone::before {
+  left: 6px;
+  top: 1px;
+  width: 16px;
+  height: 26px;
+  border-radius: 3px;
+  background:
+    linear-gradient(rgba(var(--teal-rgb), 0.4), rgba(var(--teal-rgb), 0.4)) 1px 1px / 10px 16px no-repeat,
+    linear-gradient(currentColor, currentColor) 50% calc(100% - 1px) / 4px 2px no-repeat;
+}
+/* An e-reader: a paragraph on a screen over a wide bottom bezel. */
+.reader::before {
+  left: 4px;
+  top: 1px;
+  width: 20px;
+  height: 26px;
+  border-radius: 2px;
+  background:
+    repeating-linear-gradient(currentColor 0 2px, transparent 2px 4px) 4px 4px / 8px 6px no-repeat,
+    linear-gradient(currentColor, currentColor) 4px 12px / 5px 2px no-repeat,
+    linear-gradient(rgba(var(--teal-rgb), 0.4), rgba(var(--teal-rgb), 0.4)) 2px 2px / 12px 14px no-repeat;
+}
+/* A monitor on its stand. */
+.desktop::before { left: 1px; top: 3px; width: 26px; height: 17px; border-radius: 2px; }
+.desktop::after {
+  display: block;
+  left: 9px;
+  top: 20px;
+  width: 10px;
+  height: 5px;
+  border: 0;
+  background:
+    linear-gradient(currentColor, currentColor) 50% 0 / 2px 3px no-repeat,
+    linear-gradient(currentColor, currentColor) 50% 100% / 10px 2px no-repeat;
+}
 
 /* Device photos */
 
@@ -483,14 +580,12 @@ figcaption { color: var(--dim); font: 13px/1.6 var(--mono); margin-top: 10px; }
 .scheme[data-look="retro"] { font: 16px "PxPlus IBM VGA 8x16", ui-monospace, monospace; }
 .shots + .spot { border-top: 2px dashed var(--line); margin-top: 24px; }
 .shots.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.sub-title { margin-top: 48px; }
 /* Two plain sections in a row: a seam keeps them apart. */
 section.wrap + section.wrap { background: var(--art-seam) top center repeat-x; }
 .section-lead { color: var(--dim); max-width: 46em; margin: -12px 0 28px; }
 
 /* Like the app's Controls screen: a teal section label over rows, each a name with its
    value in teal on the right. */
-.also-title { margin: 48px 0 10px; font: 400 15px var(--mono); color: var(--teal); }
 .also {
   list-style: none;
   margin: 0;
@@ -580,56 +675,12 @@ section.wrap + section.wrap { background: var(--art-seam) top center repeat-x; }
 }
 .compare:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
 
-/* Install */
-
-/* The beach: sand between two shorelines; brand.css gives it the app's Sand palette. */
-.band.sand {
-  position: relative;
-  color: var(--ink);
-  background: var(--sand);
-}
-.sand::before, .sand::after { content: ""; position: absolute; left: 0; right: 0; height: var(--shore-h); }
-.sand::before { bottom: 100%; }
-.sand::after { top: 100%; }
-.sand h2::before { color: var(--sand-coral); }
-.sand .table-wrap { box-shadow: 5px 5px 0 rgba(var(--coral-rgb), 0.65); }
-
-.table-wrap {
-  overflow-x: auto;
-  border: 2px solid var(--line);
-  box-shadow: 5px 5px 0 var(--drop);
-  background: var(--bg);
-}
-
-table { width: 100%; border-collapse: collapse; font-size: 15px; }
-th, td { text-align: left; padding: 14px 16px; vertical-align: top; }
-th { color: var(--dim); font-weight: 500; background: var(--surface); }
-tbody tr { border-top: 1px solid var(--line); }
-td .sub { display: block; color: var(--dim); font-size: 13px; }
-
 .note { color: var(--dim); font-size: 15px; margin: 20px 0 0; }
 .note strong { color: var(--ink); }
 
-/* Community */
-
-.links {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-}
-.links a {
-  background: var(--surface);
-  border: 2px solid var(--line);
-  box-shadow: 5px 5px 0 var(--drop);
-  padding: 18px 20px;
-  color: var(--ink);
-}
-.links a:hover { text-decoration: none; border-color: var(--teal); }
 /* Cards lift on hover. */
-.more, .links a { transition: transform 0.08s steps(2), box-shadow 0.08s steps(2); }
-.more:hover, .links a:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--drop); }
-.links strong { display: block; font-family: var(--display); }
-.links span { color: var(--dim); font-size: 14px; }
+.more { transition: transform 0.08s steps(2), box-shadow 0.08s steps(2); }
+.more:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--drop); }
 
 /* Footer */
 
@@ -646,22 +697,24 @@ footer p { margin: 0 0 6px; }
 
 @media (max-width: 860px) {
   .top nav { gap: 16px; }
-  .theme-menu { margin-left: 16px; }
-  .theme-name { display: none; }
+  .top .theme-menu { margin-left: 16px; }
+  .top .theme-name { display: none; }
   .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .hero { --sun-dx: var(--sun-narrow); --surfer-dx: var(--surfer-narrow); }
   .spot { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .spot:nth-of-type(even) .spot-media { order: 0; }
   .schemes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .scheme-group { grid-column: 1 / -1; }
-  .links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .shots, .clips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .platforms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .platforms li:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .platforms li:nth-child(n + 3) { border-top: 1px solid var(--line); }
 }
 
 /* Narrower than the header's full row of tabs and theme toggle, scrollbar included. */
 @media (max-width: 680px) {
   .top .wrap { gap: 8px; }
-  .theme-menu { margin-left: auto; }
+  .top .theme-menu { margin-left: auto; }
   .tabs-menu { order: 1; align-self: center; }
   .tabs-menu .menu-toggle:not([hidden]) { display: flex; }
   /* The tabs drop down under their toggle, as the theme list does. */
@@ -692,7 +745,7 @@ footer p { margin: 0 0 6px; }
 @media (max-width: 560px) {
   section, section.wrap { padding-top: 44px; padding-bottom: 44px; }
   .hero { padding-top: 16px; }
-  .devices, .shots, .shots.two, .clips, .links, .also li { grid-template-columns: minmax(0, 1fr); }
+  .devices, .shots, .shots.two, .clips, .also li { grid-template-columns: minmax(0, 1fr); }
   .also code { grid-column: 1; grid-row: auto; margin-top: 4px; }
 }
 
@@ -728,7 +781,7 @@ html[data-look="retro"] body::after {
 html[data-look="retro"] body * { font-size: 16px; font-weight: 400; }
 html[data-look="retro"] h1, html[data-look="retro"] .lost .code { font-size: 48px; }
 html[data-look="retro"] h2, html[data-look="retro"] .brand { font-size: 32px; }
-html[data-look="retro"] h3, html[data-look="retro"] .more strong, html[data-look="retro"] .also-title { color: var(--heading); }
+html[data-look="retro"] h3, html[data-look="retro"] .more strong { color: var(--heading); }
 html[data-look="retro"] h1 *, html[data-look="retro"] h2 *, html[data-look="retro"] .brand * { font-size: inherit; }
 
 html[data-look="retro"] .menu-toggle,
@@ -736,7 +789,6 @@ html[data-look="retro"] .themes,
 html[data-look="retro"] .button,
 html[data-look="retro"] .badge,
 html[data-look="retro"] .more,
-html[data-look="retro"] .table-wrap,
 html[data-look="retro"] .shots img,
 html[data-look="retro"] .clips video { border-color: var(--frame); }
 
@@ -744,8 +796,7 @@ html[data-look="retro"] .themes button:hover,
 html[data-look="retro"] .themes button.current,
 html[data-look="retro"] .button:hover { background: var(--teal); border-color: var(--teal); color: var(--on-accent); }
 html[data-look="retro"] .theme-group-name { color: var(--heading); }
-html[data-look="retro"] .button.primary,
-html[data-look="retro"] .sand .table-wrap { box-shadow: 4px 4px 0 var(--drop); }
+html[data-look="retro"] .button.primary { box-shadow: 4px 4px 0 var(--drop); }
 
 /* The block logo over pixel waves in place of the sea, and no sunset light. */
 html[data-look="retro"] .hero::before { display: none; }

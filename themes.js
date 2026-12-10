@@ -1,6 +1,7 @@
 // The site's theme, one of the app's color schemes: a picked one is kept in this browser,
 // and without one the page opens in Retro's Surf; Auto lets the system's light or dark
 // decide. A scheme of the Retro group also brings its look. The head picks both up before
+// the page paints.
 
 const KEY = "theme";
 const LOOK = "look";
@@ -44,6 +45,7 @@ for (const pick of picks) {
     // Auto is kept as an empty pick, apart from none at all, which opens the default.
     try {
       localStorage.setItem(KEY, theme);
+    } catch {}
     remember(LOOK, look);
     if (theme) root.dataset.theme = theme;
     else delete root.dataset.theme;

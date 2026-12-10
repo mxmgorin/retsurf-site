@@ -23,13 +23,18 @@ const show = (symbols, pad) => symbols.map((s) => (pad ? `<b>${PAD_LABELS[s]}</b
 const inView = (r) =>
   r.width > 0 && r.height > 0 && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth;
 
+// The page's zoom: rects come in viewport pixels, while the labels sit inside the zoom.
+const pageZoom = () => parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+
 // Labels every link in view, from the pad's buttons when `pad`, else from the keys.
 export const showHints = (pad = false) => {
+  const zoom = pageZoom();
   const links = [...document.querySelectorAll("a[href]")].filter((a) => inView(a.getBoundingClientRect()));
   const layer = document.createElement("div");
   layer.className = "hints";
   const entries = labelsFor(links.length, pad ? PAD : KEYS).map((label, i) => {
-    const r = links[i].getBoundingClientRect();
+    const rect = links[i].getBoundingClientRect();
+    const r = { left: rect.left / zoom, top: rect.top / zoom, width: rect.width / zoom, height: rect.height / zoom };
     const box = document.createElement("div");
     box.className = "hint-box";
     Object.assign(box.style, { left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px" });

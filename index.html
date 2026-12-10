@@ -26,57 +26,45 @@
   <script>try { const picked = localStorage.getItem("theme"), theme = picked ?? "surf", look = picked === null ? "retro" : localStorage.getItem("look"); if (theme) document.documentElement.dataset.theme = theme; if (theme && look) document.documentElement.dataset.look = look; } catch {}</script>
   <link rel="stylesheet" href="brand.css">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="box.css">
   <script src="badges.js" defer></script>
   <script type="module" src="hints.js"></script>
   <script type="module" src="scroll.js"></script>
   <script type="module" src="pad.js"></script>
+  <script type="module" src="console.js"></script>
   <script type="module" src="compare.js"></script>
   <script type="module" src="menu.js"></script>
   <script type="module" src="themes.js"></script>
+  <script type="module" src="share.js"></script>
 </head>
 <body>
   <header class="top">
     <div class="wrap">
-      <a class="brand" href="#"><img class="brand-icon" src="retsurf.svg" alt="" width="34" height="34">ret<span class="accent">surf</span></a>
       <div class="menu tabs-menu">
         <button type="button" class="menu-toggle" aria-label="Menu" aria-expanded="false" hidden><span class="tabs-icon" aria-hidden="true"></span></button>
         <nav>
-          <a href="#devices">Devices</a>
-          <a href="#apps">Apps and games</a>
-          <a href="#buttons">Controls</a>
-          <a href="#install">Install</a>
+          <a href="#box" style="--len:3"><span>Box</span></a>
+          <a href="#manual" style="--len:6"><span>Manual</span></a>
+          <a href="#install" style="--len:7"><span>Install</span></a>
+          <a href="#club" style="--len:9"><span>Community</span></a>
         </nav>
-      </div>
-      <div class="menu theme-menu" hidden>
-        <button type="button" class="menu-toggle" aria-haspopup="true" aria-expanded="false"><span class="theme-icon" aria-hidden="true"></span><span class="theme-name">Theme</span></button>
-        <div class="themes" role="menu">
-          <button type="button" role="menuitemradio" data-theme-pick="">Auto</button>
-          <div class="theme-group" role="group" aria-label="Modern">
-            <span class="theme-group-name" aria-hidden="true">Modern</span>
-            <button type="button" role="menuitemradio" data-theme-pick="night">Night</button>
-            <button type="button" role="menuitemradio" data-theme-pick="dusk">Dusk</button>
-            <button type="button" role="menuitemradio" data-theme-pick="sand">Sand</button>
-            <button type="button" role="menuitemradio" data-theme-pick="woodgrain">Woodgrain</button>
-          </div>
-          <div class="theme-group" role="group" aria-label="Retro" data-look="retro">
-            <span class="theme-group-name" aria-hidden="true">Retro</span>
-            <button type="button" role="menuitemradio" data-theme-pick="surf">Surf</button>
-            <button type="button" role="menuitemradio" data-theme-pick="dos">DOS</button>
-            <button type="button" role="menuitemradio" data-theme-pick="amber">Amber</button>
-            <button type="button" role="menuitemradio" data-theme-pick="green">Green</button>
-          </div>
-        </div>
       </div>
     </div>
   </header>
 
   <main>
-    <section class="hero">
+    <section id="box" class="box-sec">
+      <div class="wrap">
+        <div class="box front">
+          <div class="box-spine" aria-hidden="true"><img src="retsurf.svg" alt="" width="30" height="30"><span>retsurf &middot; gamepad-first web browser</span></div>
+          <div class="box-face">
+          <div class="box-band"><span>Gamepad-first web browser</span><span>Handhelds &middot; phones &middot; e-readers &middot; desktops</span></div>
+          <div class="hero box-art">
       <div class="wrap hero-grid">
         <div class="hero-text">
           <h1>A <span class="accent">gamepad-first</span> web browser</h1>
           <p class="lead lead-top">Take the web beyond the desktop. Navigate with a gamepad, keyboard or touchscreen, and turn websites into full-screen apps and web games into console-like experiences.</p>
-          <p class="lead">Built on <strong><a href="https://servo.org/">Servo</a></strong>, an independent web engine written in Rust, retsurf is free and open source, blocks ads and trackers, and sends no telemetry. It runs even on a 128 MB Miyoo Mini with no GPU.</p>
+          <p class="lead">Built on <strong><a href="https://servo.org/">Servo</a></strong>, an independent web engine written in Rust.</p>
           <div class="actions">
             <a class="button primary" href="#install" data-key="d" data-pad="a"><kbd class="key">D</kbd><kbd class="pad">A</kbd>Download</a>
             <a class="button" href="https://github.com/mxmgorin/retsurf" data-key="g" data-pad="x"><kbd class="key">G</kbd><kbd class="pad">X</kbd>View on GitHub</a>
@@ -87,10 +75,39 @@
             <a class="badge" href="https://github.com/mxmgorin/retsurf">stars<b data-badge="stars"></b></a>
             <a class="badge" href="https://github.com/mxmgorin/retsurf/releases">downloads<b data-badge="downloads"></b></a>
           </div>
-          <p class="platforms">Handhelds &middot; Android &middot; Kindle &middot; Windows &middot; macOS &middot; Linux</p>
           <p class="hint-bar"><span><kbd class="key">F</kbd><kbd class="pad">Y</kbd>link hints</span><span><kbd class="key">Esc</kbd><kbd class="pad">B</kbd>cancel</span></p>
         </div>
-        <img class="hero-photo" src="images/retsurf-rg35xx-sp.webp" alt="retsurf on an Anbernic RG35XX SP, the on-screen keyboard raised under the address field" width="800" height="800">
+        <div class="console-wrap">
+          <div class="console" tabindex="0" data-takes-pad aria-label="A handheld running retsurf: press its buttons">
+            <button type="button" class="shoulder" data-btn="l1" style="--x:40;--y:0;--w:100;--h:24" aria-label="L1"><span>L1</span></button>
+            <button type="button" class="shoulder" data-btn="r1" style="--x:260;--y:0;--w:100;--h:24" aria-label="R1"><span>R1</span></button>
+            <div class="slot-cart" style="--x:150;--y:-6;--w:100;--h:40" aria-hidden="true"></div>
+            <div class="shell" style="--x:0;--y:14;--w:400;--h:492"></div>
+            <div class="bezel" style="--x:20;--y:36;--w:360;--h:248"></div>
+            <div class="screen" style="--x:56;--y:52;--w:288;--h:216">
+              <img src="images/shots/night/start-page.png" alt="retsurf on the handheld's screen" width="640" height="480">
+              <div class="cursor"></div>
+              <div class="toast" role="status"><b class="btn">A</b><span></span></div>
+              <div class="boot" aria-hidden="true"><div class="boot-logo"><img src="retsurf.svg" alt="" width="34" height="34"><span>ret<b>surf</b></span></div></div>
+            </div>
+            <div class="led" style="--x:35;--y:100;--w:8;--h:8"></div>
+            <svg class="dpad" style="--x:42;--y:300;--w:112;--h:112" viewBox="-8 -8 112 112" width="112" height="112" aria-hidden="true"><circle cx="48" cy="48" r="55" fill="#000" fill-opacity="0.08"/><path d="M33,5 Q33,3 35,3 H61 Q63,3 63,5 V33 H91 Q93,33 93,35 V61 Q93,63 91,63 H63 V91 Q63,93 61,93 H35 Q33,93 33,91 V63 H5 Q3,63 3,61 V35 Q3,33 5,33 H33 Z" transform="translate(3 3)" fill="currentColor"/><path d="M33,5 Q33,3 35,3 H61 Q63,3 63,5 V33 H91 Q93,33 93,35 V61 Q93,63 91,63 H63 V91 Q63,93 61,93 H35 Q33,93 33,91 V63 H5 Q3,63 3,61 V35 Q3,33 5,33 H33 Z" fill="#2e3036" stroke="#8c877b" stroke-width="3"/><circle cx="48" cy="48" r="8" fill="#25272c"/><path d="M48,11 L42.5,19 H53.5 Z M48,85 L42.5,77 H53.5 Z M11,48 L19,42.5 V53.5 Z M85,48 L77,42.5 V53.5 Z" fill="#5a5e68"/></svg>
+            <button type="button" class="arrow" data-btn="up" style="--x:82;--y:308;--w:32;--h:32" aria-label="Up"></button>
+            <button type="button" class="arrow" data-btn="down" style="--x:82;--y:372;--w:32;--h:32" aria-label="Down"></button>
+            <button type="button" class="arrow" data-btn="left" style="--x:50;--y:340;--w:32;--h:32" aria-label="Left"></button>
+            <button type="button" class="arrow" data-btn="right" style="--x:114;--y:340;--w:32;--h:32" aria-label="Right"></button>
+            <button type="button" class="face xy" data-btn="x" style="--x:280;--y:296;--w:40;--h:40">X</button>
+            <button type="button" class="face xy" data-btn="y" style="--x:240;--y:336;--w:40;--h:40">Y</button>
+            <button type="button" class="face ab" data-btn="a" style="--x:320;--y:336;--w:40;--h:40">A</button>
+            <button type="button" class="face ab" data-btn="b" style="--x:280;--y:376;--w:40;--h:40">B</button>
+            <button type="button" class="pill" data-btn="select" style="--x:130;--y:436;--w:48;--h:16" aria-label="Select"></button>
+            <button type="button" class="pill" data-btn="start" style="--x:200;--y:436;--w:48;--h:16" aria-label="Start"></button>
+            <div class="pill-label" style="--x:124;--y:462;--w:60;--h:12">SELECT</div>
+            <div class="pill-label" style="--x:194;--y:462;--w:60;--h:12">START</div>
+            <div class="grill" style="--x:292;--y:422;--w:60;--h:56"><i style="left:0"></i><i style="left:12px"></i><i style="left:24px"></i><i style="left:36px"></i><i style="left:48px"></i></div>
+          </div>
+          <p class="console-hint">Press its buttons, or click it and use your keys or gamepad</p>
+        </div>
       </div>
       <div class="horizon" aria-hidden="true">
         <div class="block-logo"></div>
@@ -101,12 +118,286 @@
         <div class="sea sea-front"></div>
         <div class="surfer"></div>
       </div>
-    </section>
 
-    <section id="themes" class="band">
+          </div>
+          <div class="box-foot">
+            <span class="runs-on">Runs on</span>
+            <ul class="systems"><li>PortMaster</li><li>OnionOS</li><li>spruceOS</li><li>NextUI</li><li>Android</li><li>Kindle</li><li>Linux</li><li>Windows</li><li>macOS</li></ul>
+            <a class="sticker" href="https://github.com/mxmgorin/retsurf/releases/latest"><span>NEW</span><b data-badge="release">RELEASE</b></a>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="back" class="box-sec">
       <div class="wrap">
-        <p class="section-label">Themes</p>
-        <h2>Two looks, ten color schemes</h2>
+        <div class="box">
+          <div class="box-face">
+          <div class="box-band coral"><span>Back of the box</span><span>Free and open source</span></div>
+          <div class="back-grid">
+            <div class="back-shots">
+              <figure><img src="images/shots/night/start-page.png" alt="The start page with bookmarks as tiles" width="640" height="480"><figcaption>Your start page is a launcher</figcaption></figure>
+              <figure><img src="images/shots/night/game-mode.png" alt="HexGL in game mode through a CRT shader" width="640" height="480"><figcaption>Web games, with shaders</figcaption></figure>
+              <figure><img src="images/shots/night/hints.png" alt="Link hints over a Wikipedia article" width="640" height="480"><figcaption>Every link a button away</figcaption></figure>
+              <figure><img src="images/miyoo-mini-flip-wikipedia.jpg" alt="retsurf showing Wikipedia on a Miyoo Mini Flip" width="1200" height="900"><figcaption>Runs on 128 MB handhelds</figcaption></figure>
+            </div>
+            <div>
+              <h2 class="back-title">Take the web beyond the desktop!</h2>
+              <ul class="points">
+                <li>Sites as apps and games<span>Launch a bookmark as a site, as an app without the browser, or as a game.</span></li>
+                <li>Game mode<span>WebGL 2, gamepad and audio, input maps, pixel-perfect fit, CRT and LCD shaders.</span></li>
+                <li>Made for buttons<span>A virtual cursor, link hints and two on-screen keyboards.</span></li>
+                <li>Read in comfort<span>Reader view, forced dark and zoom that reflows the page.</span></li>
+                <li>Two looks, ten color schemes<span>Or a theme file of your own.</span></li>
+                <li>Blocks ads and trackers<span>And sends no telemetry.</span></li>
+              </ul>
+              <ul class="platforms">
+        <li><span class="device handheld" aria-hidden="true"></span><span><strong>Handhelds</strong><small>PortMaster &middot; OnionOS &middot; more</small></span></li>
+        <li><span class="device phone" aria-hidden="true"></span><span><strong>Android</strong><small>APK &middot; arm64</small></span></li>
+        <li><span class="device reader" aria-hidden="true"></span><span><strong>Kindle</strong><small>jailbroken &middot; KUAL</small></span></li>
+        <li><span class="device desktop" aria-hidden="true"></span><span><strong>Desktop</strong><small>Linux &middot; Windows &middot; macOS</small></span></li>
+      </ul>
+            </div>
+          </div>
+          <div class="specs">
+            <p class="specs-title">System<br>requirements</p>
+            <dl>
+              <div><dt>Memory</dt><dd>128 MB or more</dd></div>
+              <div><dt>Processor</dt><dd>ARM or x86-64</dd></div>
+              <div><dt>Graphics</dt><dd>No GPU needed</dd></div>
+              <div><dt>Input</dt><dd>Gamepad, keys or touch</dd></div>
+            </dl>
+          </div>
+          <p class="fine-print">Built on <a href="https://servo.org/">Servo</a>, an independent web engine written in Rust. Free software under GPL-3.0-or-later. retsurf is in early development: expect bugs and sites that do not render yet.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="manual" class="band">
+      <div class="wrap">
+        <p class="section-label">Inside the box</p>
+        <h2>Instruction booklet</h2>
+        <div class="booklet">
+        <div class="spread">
+          <article class="page left cover-page">
+            <img src="retsurf.svg" alt="" width="96" height="96">
+            <p class="cover-title">ret<span>surf</span></p>
+            <p class="cover-sub">Instruction booklet</p>
+            <span class="cover-band"></span>
+          </article>
+          <article class="page right">
+            <div class="page-head"><span>retsurf</span><span>Contents</span></div>
+            <h2>Contents</h2>
+            <ul class="toc"><li><a href="#devices"><b>On many devices</b><span class="dots"></span><b>3</b></a></li><li><a href="#clips"><b>See it in action</b><span class="dots"></span><b>4</b></a></li><li><a href="#buttons"><b>Names of the controller parts</b><span class="dots"></span><b>5</b></a></li><li><a href="#input"><b>Gamepad, keyboard and touch</b><span class="dots"></span><b>6</b></a></li><li><a href="#apps"><b>Your start page is a launcher</b><span class="dots"></span><b>7</b></a></li><li><a href="#launch"><b>Launch it your way</b><span class="dots"></span><b>8</b></a></li><li><a href="#game"><b>Game mode</b><span class="dots"></span><b>9</b></a></li><li><a href="#shaders"><b>Shaders and input maps</b><span class="dots"></span><b>10</b></a></li><li><a href="#reading"><b>Read in comfort</b><span class="dots"></span><b>11</b></a></li><li><a href="#dark"><b>Dark, or as the site draws it</b><span class="dots"></span><b>12</b></a></li><li><a href="#themes"><b>Two looks, ten color schemes</b><span class="dots"></span><b>13</b></a></li><li><a href="#also"><b>Also in the box</b><span class="dots"></span><b>14</b></a></li><li><a href="#limitations"><b>Limitations</b><span class="dots"></span><b>15</b></a></li></ul>
+            <span class="page-no">2</span>
+          </article>
+        </div>
+        <div class="spread">
+          <article class="page left" id="devices">
+            <div class="page-head"><span>retsurf</span><span>Getting started</span></div>
+            <h2>On many devices</h2>
+<p class="section-lead">From a Miyoo Mini with 128 MB of RAM and no GPU to Android phones, Kindle e-readers and desktops. Packages for PortMaster, OnionOS, spruceOS, NextUI and more.</p><div class="devices">
+        <figure>
+          <img src="images/retsurf-rgb30.webp" alt="retsurf start page on a Powkiddy RGB30" width="660" height="660">
+          <figcaption>Powkiddy RGB30, ROCKNIX</figcaption>
+        </figure>
+        <figure>
+          <img src="images/retsurf-trimui-smart-pro.webp" alt="retsurf start page on a TrimUI Smart Pro S" width="700" height="700">
+          <figcaption>TrimUI Smart Pro S, Knulli</figcaption>
+        </figure>
+        <a class="more" href="https://github.com/mxmgorin/retsurf/discussions/78">
+          <strong>And more</strong>
+          <span>Also tested on Anbernic RG35XX SP, Miyoo Mini Flip, Retroid Pocket Flip 2, the Unihertz Titan 2 phone and a Kindle Paperwhite.</span>
+          <span class="go">See tested devices</span>
+        </a>
+      </div>
+      
+            <span class="page-no">3</span>
+          </article>
+          <article class="page right" id="clips">
+            <div class="page-head"><span>retsurf</span><span>Getting started</span></div>
+            <h2>See it in action</h2>
+<div class="clips">
+        <figure>
+          <video src="videos/miyoo-mini-flip.mp4" poster="videos/miyoo-mini-flip.jpg" autoplay muted loop playsinline preload="metadata"></video>
+          <figcaption>Browsing on a Miyoo Mini Flip: 128 MB of RAM, no GPU</figcaption>
+        </figure>
+        <figure>
+          <video src="videos/rgb30-browsing.mp4" poster="videos/rgb30-browsing.jpg" autoplay muted loop playsinline preload="metadata"></video>
+          <figcaption>Browsing on a Powkiddy RGB30</figcaption>
+        </figure>
+        <figure>
+          <video src="videos/rg-cube-horizon-drive.mp4" poster="videos/rg-cube-horizon-drive.jpg" autoplay muted loop playsinline preload="metadata"></video>
+          <figcaption>Playing Horizon Drive on an Anbernic RG Cube</figcaption>
+        </figure>
+      </div>
+
+            <span class="page-no">4</span>
+          </article>
+        </div>
+        <div class="spread">
+          <article class="page left" id="buttons">
+            <div class="page-head"><span>retsurf</span><span>Controls</span></div>
+            <h2>Names of the controller parts</h2>
+<div class="pad-parts">
+          <svg class="pad-diagram" viewBox="220 80 580 320" width="580" height="320" role="img" aria-label="A gamepad with its parts numbered">
+            <rect fill="currentColor" stroke="#24262b" stroke-width="2.5" stroke-linejoin="round" x="315" y="132" width="85" height="30" rx="8"/>
+            <rect fill="currentColor" stroke="#24262b" stroke-width="2.5" stroke-linejoin="round" x="600" y="132" width="85" height="30" rx="8"/>
+            <rect fill="currentColor" stroke="#24262b" stroke-width="2.5" stroke-linejoin="round" x="300" y="146" width="120" height="30" rx="8"/>
+            <rect fill="currentColor" stroke="#24262b" stroke-width="2.5" stroke-linejoin="round" x="580" y="146" width="120" height="30" rx="8"/>
+            <text fill="#6e6a63" font-family="Hack, ui-monospace, monospace" font-size="9" text-anchor="middle" letter-spacing="0.7" x="357" y="143">L2</text><text fill="#6e6a63" font-family="Hack, ui-monospace, monospace" font-size="9" text-anchor="middle" letter-spacing="0.7" x="643" y="143">R2</text>
+            <rect fill="#000" fill-opacity="0.16" x="288" y="168" width="440" height="170" rx="85"/>
+            <rect fill="currentColor" stroke="#24262b" stroke-width="2.5" stroke-linejoin="round" x="280" y="160" width="440" height="170" rx="85"/>
+            <text fill="#6e6a63" font-family="Hack, ui-monospace, monospace" font-size="9" text-anchor="middle" letter-spacing="0.7" x="322" y="166">L1</text><text fill="#6e6a63" font-family="Hack, ui-monospace, monospace" font-size="9" text-anchor="middle" letter-spacing="0.7" x="678" y="166">R1</text>
+            <path fill="currentColor" stroke="#24262b" stroke-width="2.5" stroke-linejoin="round" d="M353,199 h24 v24 h24 v24 h-24 v24 h-24 v-24 h-24 v-24 h24 z"/>
+            <rect fill="currentColor" stroke="#24262b" stroke-width="2.5" stroke-linejoin="round" x="457" y="206" width="26" height="11" rx="5.5"/><rect fill="currentColor" stroke="#24262b" stroke-width="2.5" stroke-linejoin="round" x="517" y="206" width="26" height="11" rx="5.5"/>
+            <text fill="#6e6a63" font-family="Hack, ui-monospace, monospace" font-size="9" text-anchor="middle" letter-spacing="0.7" x="470" y="233">SELECT</text><text fill="#6e6a63" font-family="Hack, ui-monospace, monospace" font-size="9" text-anchor="middle" letter-spacing="0.7" x="530" y="233">START</text>
+            <circle fill="currentColor" stroke="#24262b" stroke-width="2.5" stroke-linejoin="round" cx="440" cy="288" r="24"/><circle fill="currentColor" stroke="#24262b" stroke-width="2.5" stroke-linejoin="round" cx="440" cy="288" r="14"/>
+            <circle fill="currentColor" stroke="#24262b" stroke-width="2.5" stroke-linejoin="round" cx="560" cy="288" r="24"/><circle fill="currentColor" stroke="#24262b" stroke-width="2.5" stroke-linejoin="round" cx="560" cy="288" r="14"/>
+            <circle fill="#13a38d" stroke="#24262b" stroke-width="2.5" stroke-linejoin="round" cx="635" cy="205" r="14"/><text fill="#fff" font-family="Hack, ui-monospace, monospace" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central" x="635" y="205">X</text>
+            <circle fill="#13a38d" stroke="#24262b" stroke-width="2.5" stroke-linejoin="round" cx="605" cy="235" r="14"/><text fill="#fff" font-family="Hack, ui-monospace, monospace" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central" x="605" y="235">Y</text>
+            <circle fill="#e5672e" stroke="#24262b" stroke-width="2.5" stroke-linejoin="round" cx="665" cy="235" r="14"/><text fill="#fff" font-family="Hack, ui-monospace, monospace" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central" x="665" y="235">A</text>
+            <circle fill="#e5672e" stroke="#24262b" stroke-width="2.5" stroke-linejoin="round" cx="635" cy="265" r="14"/><text fill="#fff" font-family="Hack, ui-monospace, monospace" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central" x="635" y="265">B</text>
+            <line stroke="#6e6a63" stroke-width="1.5" x1="329" y1="235" x2="258" y2="235"/><g><circle cx="245" cy="235" r="13" fill="#24262b"/><text x="245" y="235" fill="#fff" font-family="Hack, ui-monospace, monospace" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">1</text></g>
+            <line stroke="#6e6a63" stroke-width="1.5" x1="423" y1="305" x2="340" y2="357"/><g><circle cx="330" cy="365" r="13" fill="#24262b"/><text x="330" y="365" fill="#fff" font-family="Hack, ui-monospace, monospace" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">2</text></g>
+            <line stroke="#6e6a63" stroke-width="1.5" x1="302" y1="160" x2="274" y2="153"/><g><circle cx="262" cy="150" r="13" fill="#24262b"/><text x="262" y="150" fill="#fff" font-family="Hack, ui-monospace, monospace" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">3</text></g>
+            <line stroke="#6e6a63" stroke-width="1.5" x1="345" y1="133" x2="334" y2="112"/><g><circle cx="330" cy="100" r="13" fill="#24262b"/><text x="330" y="100" fill="#fff" font-family="Hack, ui-monospace, monospace" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">4</text></g>
+            <line stroke="#6e6a63" stroke-width="1.5" x1="470" y1="218" x2="470" y2="367"/><g><circle cx="470" cy="380" r="13" fill="#24262b"/><text x="470" y="380" fill="#fff" font-family="Hack, ui-monospace, monospace" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">5</text></g>
+            <line stroke="#6e6a63" stroke-width="1.5" x1="530" y1="218" x2="530" y2="367"/><g><circle cx="530" cy="380" r="13" fill="#24262b"/><text x="530" y="380" fill="#fff" font-family="Hack, ui-monospace, monospace" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">6</text></g>
+            <line stroke="#6e6a63" stroke-width="1.5" x1="577" y1="305" x2="660" y2="357"/><g><circle cx="670" cy="365" r="13" fill="#24262b"/><text x="670" y="365" fill="#fff" font-family="Hack, ui-monospace, monospace" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">7</text></g>
+            <line stroke="#6e6a63" stroke-width="1.5" x1="598" y1="224" x2="541" y2="122"/><g><circle cx="535" cy="110" r="13" fill="#24262b"/><text x="535" y="110" fill="#fff" font-family="Hack, ui-monospace, monospace" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">8</text></g>
+            <line stroke="#6e6a63" stroke-width="1.5" x1="649" y1="203" x2="762" y2="187"/><g><circle cx="775" cy="185" r="13" fill="#24262b"/><text x="775" y="185" fill="#fff" font-family="Hack, ui-monospace, monospace" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">9</text></g>
+            <line stroke="#6e6a63" stroke-width="1.5" x1="679" y1="235" x2="762" y2="235"/><g><circle cx="775" cy="235" r="13" fill="#24262b"/><text x="775" y="235" fill="#fff" font-family="Hack, ui-monospace, monospace" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">10</text></g>
+            <line stroke="#6e6a63" stroke-width="1.5" x1="648" y1="272" x2="762" y2="284"/><g><circle cx="775" cy="285" r="13" fill="#24262b"/><text x="775" y="285" fill="#fff" font-family="Hack, ui-monospace, monospace" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">11</text></g>
+            <line stroke="#6e6a63" stroke-width="1.5" x1="700" y1="160" x2="726" y2="153"/><g><circle cx="738" cy="150" r="13" fill="#24262b"/><text x="738" y="150" fill="#fff" font-family="Hack, ui-monospace, monospace" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">12</text></g>
+            <line stroke="#6e6a63" stroke-width="1.5" x1="655" y1="133" x2="666" y2="112"/><g><circle cx="670" cy="100" r="13" fill="#24262b"/><text x="670" y="100" fill="#fff" font-family="Hack, ui-monospace, monospace" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">13</text></g>
+          </svg>
+          <ol class="legend">
+            <li><span class="no">1</span><span class="part">D-pad</span><span class="dots"></span><span class="act">Move the cursor</span></li>
+            <li><span class="no">2</span><span class="part">Left stick</span><span class="dots"></span><span class="act">Move the cursor</span></li>
+            <li><span class="no">3</span><span class="part">L1</span><span class="dots"></span><span class="act">Back<small>hold: Home</small></span></li>
+            <li><span class="no">4</span><span class="part">L2</span><span class="dots"></span><span class="act">Zoom out</span></li>
+            <li><span class="no">5</span><span class="part">Select</span><span class="dots"></span><span class="act">Quick Tabs</span></li>
+            <li><span class="no">6</span><span class="part">Start</span><span class="dots"></span><span class="act">Quick Access</span></li>
+            <li><span class="no">7</span><span class="part">Right stick</span><span class="dots"></span><span class="act">Scroll</span></li>
+            <li><span class="no">8</span><span class="part">Y</span><span class="dots"></span><span class="act">Link hints<small>hold: bookmark</small></span></li>
+            <li><span class="no">9</span><span class="part">X</span><span class="dots"></span><span class="act">Keyboard<small>hold: address bar</small></span></li>
+            <li><span class="no">10</span><span class="part">A</span><span class="dots"></span><span class="act">Click</span></li>
+            <li><span class="no">11</span><span class="part">B</span><span class="dots"></span><span class="act">Back</span></li>
+            <li><span class="no">12</span><span class="part">R1</span><span class="dots"></span><span class="act">Forward<small>hold: reload</small></span></li>
+            <li><span class="no">13</span><span class="part">R2</span><span class="dots"></span><span class="act">Zoom in</span></li>
+          </ol>
+        </div>
+        <p class="note">Select + L1 / R1 switch tabs &middot; Start + L1 / R1 close or open a tab &middot; L2 + R2 reset zoom &middot; Select + Start quit. Every button can be rebound.</p>
+            <span class="page-no">5</span>
+          </article>
+          <article class="page right" id="input">
+            <div class="page-head"><span>retsurf</span><span>Controls</span></div>
+            <h2>Gamepad, keyboard and touch</h2>
+
+          
+          <p>A virtual cursor on the stick or D-pad, Vimium-style link hints that label every link with the buttons or keys that open it, and an on-screen keyboard as a grid or a wheel.</p>
+          <p>Every browser action can be bound to a gamepad gesture or a keyboard shortcut, in the app, with tap, hold and chord. On phones and e-readers, touch taps and scrolls the page.</p>
+        <div class="shots">
+        <figure><img src="images/shots/night/keyboard.png" alt="The on-screen keyboard under the search field" width="640" height="480"><figcaption>On-screen keyboard</figcaption></figure>
+        <figure><img src="images/shots/night/osk-wheel.png" alt="The wheel keyboard: letters in groups around a center, picked with the stick and typed with the face buttons" width="640" height="480"><figcaption>Wheel keyboard</figcaption></figure>
+        <figure><img src="images/shots/night/controls.png" alt="The button bindings: each browser action with its gamepad and keyboard gestures" width="640" height="480"><figcaption>Button bindings</figcaption></figure>
+      </div>
+
+            <span class="page-no">6</span>
+          </article>
+        </div>
+        <div class="spread">
+          <article class="page left" id="apps">
+            <div class="page-head"><span>retsurf</span><span>Start page</span></div>
+            <h2>Your start page is a launcher</h2>
+<article class="spot">
+          <div class="spot-text">
+            
+            <p>Every bookmark is a tile on the start page. Open it as a site, as an app without the browser around it, or as a game in game mode.</p>
+            <p>Filter by sites, apps, games or your own tags, sort by hand, by name or by last opened, and lay it out as a grid or a list in three sizes.</p>
+            <p>Every bookmark keeps its own settings, from the user agent and dark mode to game mode, and closing an app or a game takes you back to the start page.</p>
+          </div>
+          <img class="spot-media" src="images/shots/night/start-page.png" alt="The start page: bookmarks as site, app and game tiles under filter tabs, the search field at the bottom" width="640" height="480">
+        </article>
+            <span class="page-no">7</span>
+          </article>
+          <article class="page right" id="launch">
+            <div class="page-head"><span>retsurf</span><span>Start page</span></div>
+            <h2>Launch it your way</h2>
+<div class="shots">
+          <figure><img src="images/retsurf-app-mode.webp" alt="itch.io's HTML5 games opened as an app, with no browser toolbar" width="640" height="480"><figcaption>itch.io as an app</figcaption></figure>
+          <figure><img src="images/shots/night/bookmark-options.png" alt="A bookmark's options in Quick Access: launch as game, rename, tags, move, remove" width="640" height="480"><figcaption>Launch as site, app or game</figcaption></figure>
+          <figure><img src="images/shots/night/home-list.png" alt="The start page as a list: each bookmark with its site, launch badge and tags" width="640" height="480"><figcaption>List layout with tags</figcaption></figure>
+        </div>
+
+        
+            <span class="page-no">8</span>
+          </article>
+        </div>
+        <div class="spread">
+          <article class="page left" id="game">
+            <div class="page-head"><span>retsurf</span><span>Game mode</span></div>
+            <h2>Game mode</h2>
+<article class="spot">
+          <div class="spot-text">
+            
+            <p>Play browser games from itch.io and similar sites, with WebGL 2, gamepad and audio.</p>
+            <p>Game mode hides the browser and routes input directly to the page. Input maps let you map controls to keyboard keys, mouse or gamepad input, with an editor built in.</p>
+            <p>It can also cut the game out of the page, fit it pixel-perfectly to the screen and apply CRT, LCD or upscaling shaders.</p>
+            <p>It is also a runner: <code>--kiosk</code> starts a local game folder or a bookmark alone, with no browser UI, so a web game can ship as a port of its own.</p>
+          </div>
+          <img class="spot-media" src="images/shots/night/game-mode.png" alt="Quick Access over the WebGL racer HexGL in game mode, drawn through a CRT shader" width="640" height="480">
+        </article>
+            <span class="page-no">9</span>
+          </article>
+          <article class="page right" id="shaders">
+            <div class="page-head"><span>retsurf</span><span>Game mode</span></div>
+            <h2>Shaders and input maps</h2>
+<div class="shots two">
+          <figure>
+            <div class="compare" tabindex="0" role="slider" aria-label="Shader comparison: share of the frame drawn without a shader" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+              <img src="images/retsurf-shader-crt-lottes.jpg" alt="The HexGL menu through the crt-lottes shader: a curved screen with scanlines" width="640" height="480">
+              <div class="compare-before"><img src="images/retsurf-shader-none.webp" alt="The HexGL menu as drawn, without a shader" width="640" height="480"></div>
+              <span class="compare-handle"></span>
+            </div>
+            <figcaption>Shaders: none and crt-lottes, drag to compare</figcaption>
+          </figure>
+          <figure><img src="images/shots/night/input-map.png" alt="The input map editor" width="640" height="480"><figcaption>Input map editor</figcaption></figure>
+        </div>
+            <span class="page-no">10</span>
+          </article>
+        </div>
+        <div class="spread">
+          <article class="page left" id="reading">
+            <div class="page-head"><span>retsurf</span><span>Reading</span></div>
+            <h2>Read in comfort</h2>
+<article class="spot">
+        <div class="spot-text">
+          
+          <p>Reader view strips pages down to their articles, even logged-in and dynamic ones.</p>
+          <p>Dark pages use sites' own dark themes, or force dark on sites that have none. Page zoom from 50% to 300% reflows the layout, per tab.</p>
+          <p>Ads and trackers are blocked at the network level with Brave's adblock-rust, EasyList and EasyPrivacy.</p>
+        </div>
+        <img class="spot-media" src="images/shots/night/reader.png" alt="A Wikipedia article in reader view" width="640" height="480">
+      </article>
+            <span class="page-no">11</span>
+          </article>
+          <article class="page right" id="dark">
+            <div class="page-head"><span>retsurf</span><span>Reading</span></div>
+            <h2>Dark, or as the site draws it</h2>
+<div class="shots two">
+        <figure><img src="images/shots/night/forced-dark.png" alt="lobste.rs forced dark" width="640" height="480"><figcaption>Forced dark</figcaption></figure>
+        <figure><img src="images/shots/night/page.png" alt="Hacker News as the site draws it" width="640" height="480"><figcaption>As the site draws it</figcaption></figure>
+      </div>
+            <span class="page-no">12</span>
+          </article>
+        </div>
+        <div class="spread">
+          <article class="page left" id="themes">
+            <div class="page-head"><span>retsurf</span><span>Themes</span></div>
+            <h2>Two looks, ten color schemes</h2>
+
         <article class="spot">
           <div class="spot-text">
             <h3>Or your own theme file</h3>
@@ -125,127 +416,15 @@
               <button type="button" class="scheme" data-theme="green" data-look="retro" data-theme-pick="green">Green</button>
             </div>
           </div>
-          <img class="spot-media" src="images/shots/night/start-page.png" alt="The start page in the color scheme picked" width="640" height="480" loading="lazy">
+          <img class="spot-media" src="images/shots/night/start-page.png" alt="The start page in the color scheme picked" width="640" height="480">
         </article>
-      </div>
-    </section>
 
-    <section id="devices" class="wrap">
-      <p class="section-label">Devices</p>
-      <h2>On many devices</h2>
-      <p class="section-lead">From a Miyoo Mini with 128 MB of RAM and no GPU to Android phones, Kindle e-readers and desktops. Packages for PortMaster, OnionOS, spruceOS, NextUI and more.</p>
-      <div class="devices">
-        <figure>
-          <img src="images/retsurf-rgb30.webp" alt="retsurf start page on a Powkiddy RGB30" width="660" height="660" loading="lazy">
-          <figcaption>Powkiddy RGB30, ROCKNIX</figcaption>
-        </figure>
-        <figure>
-          <img src="images/retsurf-trimui-smart-pro.webp" alt="retsurf start page on a TrimUI Smart Pro S" width="700" height="700" loading="lazy">
-          <figcaption>TrimUI Smart Pro S, Knulli</figcaption>
-        </figure>
-        <a class="more" href="https://github.com/mxmgorin/retsurf/discussions/78">
-          <strong>And more</strong>
-          <span>Also tested on Anbernic RG35XX SP, Miyoo Mini Flip, Retroid Pocket Flip 2, the Unihertz Titan 2 phone and a Kindle Paperwhite.</span>
-          <span class="go">See tested devices</span>
-        </a>
-      </div>
-      <h3 class="sub-title">See it in action</h3>
-      <div class="clips">
-        <figure>
-          <video src="videos/miyoo-mini-flip.mp4" poster="videos/miyoo-mini-flip.jpg" autoplay muted loop playsinline preload="metadata"></video>
-          <figcaption>Browsing on a Miyoo Mini Flip: 128 MB of RAM, no GPU</figcaption>
-        </figure>
-        <figure>
-          <video src="videos/rgb30-browsing.mp4" poster="videos/rgb30-browsing.jpg" autoplay muted loop playsinline preload="metadata"></video>
-          <figcaption>Browsing on a Powkiddy RGB30</figcaption>
-        </figure>
-        <figure>
-          <video src="videos/rg-cube-horizon-drive.mp4" poster="videos/rg-cube-horizon-drive.jpg" autoplay muted loop playsinline preload="metadata"></video>
-          <figcaption>Playing Horizon Drive on an Anbernic RG Cube</figcaption>
-        </figure>
-      </div>
-    </section>
+            <span class="page-no">13</span>
+          </article>
+          <article class="page right" id="also">
+            <div class="page-head"><span>retsurf</span><span>Features</span></div>
+            <h2>Also in the box</h2>
 
-    <section id="apps" class="band">
-      <div class="wrap">
-        <p class="section-label">Apps and games</p>
-        <h2>Sites as apps and games</h2>
-
-        <article class="spot">
-          <div class="spot-text">
-            <h3>Your start page is a launcher</h3>
-            <p>Every bookmark is a tile on the start page. Open it as a site, as an app without the browser around it, or as a game in game mode.</p>
-            <p>Filter by sites, apps, games or your own tags, sort by hand, by name or by last opened, and lay it out as a grid or a list in three sizes.</p>
-            <p>Every bookmark keeps its own settings, from the user agent and dark mode to game mode, and closing an app or a game takes you back to the start page.</p>
-          </div>
-          <img class="spot-media" src="images/shots/night/start-page.png" alt="The start page: bookmarks as site, app and game tiles under filter tabs, the search field at the bottom" width="640" height="480" loading="lazy">
-        </article>
-        <div class="shots">
-          <figure><img src="images/retsurf-app-mode.webp" alt="itch.io's HTML5 games opened as an app, with no browser toolbar" width="640" height="480" loading="lazy"><figcaption>itch.io as an app</figcaption></figure>
-          <figure><img src="images/shots/night/bookmark-options.png" alt="A bookmark's options in Quick Access: launch as game, rename, tags, move, remove" width="640" height="480" loading="lazy"><figcaption>Launch as site, app or game</figcaption></figure>
-          <figure><img src="images/shots/night/home-list.png" alt="The start page as a list: each bookmark with its site, launch badge and tags" width="640" height="480" loading="lazy"><figcaption>List layout with tags</figcaption></figure>
-        </div>
-
-        <article class="spot">
-          <div class="spot-text">
-            <h3>Game mode</h3>
-            <p>Play browser games from itch.io and similar sites, with WebGL 2, gamepad and audio.</p>
-            <p>Game mode hides the browser and routes input directly to the page. Input maps let you map controls to keyboard keys, mouse or gamepad input, with an editor built in.</p>
-            <p>It can also cut the game out of the page, fit it pixel-perfectly to the screen and apply CRT, LCD or upscaling shaders.</p>
-            <p>It is also a runner: <code>--kiosk</code> starts a local game folder or a bookmark alone, with no browser UI, so a web game can ship as a port of its own.</p>
-          </div>
-          <img class="spot-media" src="images/shots/night/game-mode.png" alt="Quick Access over the WebGL racer HexGL in game mode, drawn through a CRT shader" width="640" height="480" loading="lazy">
-        </article>
-        <div class="shots two">
-          <figure>
-            <div class="compare" tabindex="0" role="slider" aria-label="Shader comparison: share of the frame drawn without a shader" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
-              <img src="images/retsurf-shader-crt-lottes.jpg" alt="The HexGL menu through the crt-lottes shader: a curved screen with scanlines" width="640" height="480" loading="lazy">
-              <div class="compare-before"><img src="images/retsurf-shader-none.webp" alt="The HexGL menu as drawn, without a shader" width="640" height="480" loading="lazy"></div>
-              <span class="compare-handle"></span>
-            </div>
-            <figcaption>Shaders: none and crt-lottes, drag to compare</figcaption>
-          </figure>
-          <figure><img src="images/shots/night/input-map.png" alt="The input map editor" width="640" height="480" loading="lazy"><figcaption>Input map editor</figcaption></figure>
-        </div>
-      </div>
-    </section>
-
-    <section id="buttons" class="wrap">
-      <p class="section-label">Controls</p>
-      <h2>Built for any input</h2>
-      <article class="spot">
-        <div class="spot-text">
-          <h3>Gamepad, keyboard and touch</h3>
-          <p>A virtual cursor on the stick or D-pad, Vimium-style link hints that label every link with the buttons or keys that open it, and an on-screen keyboard as a grid or a wheel.</p>
-          <p>Every browser action can be bound to a gamepad gesture or a keyboard shortcut, in the app, with tap, hold and chord. On phones and e-readers, touch taps and scrolls the page.</p>
-        </div>
-        <img class="spot-media" src="images/shots/night/hints.png" alt="Link hints over a Wikipedia article, each labeled with gamepad buttons" width="640" height="480" loading="lazy">
-      </article>
-      <div class="shots">
-        <figure><img src="images/shots/night/keyboard.png" alt="The on-screen keyboard under the search field" width="640" height="480" loading="lazy"><figcaption>On-screen keyboard</figcaption></figure>
-        <figure><img src="images/shots/night/osk-wheel.png" alt="The wheel keyboard: letters in groups around a center, picked with the stick and typed with the face buttons" width="640" height="480" loading="lazy"><figcaption>Wheel keyboard</figcaption></figure>
-        <figure><img src="images/shots/night/controls.png" alt="The button bindings: each browser action with its gamepad and keyboard gestures" width="640" height="480" loading="lazy"><figcaption>Button bindings</figcaption></figure>
-      </div>
-    </section>
-
-    <section id="reading" class="wrap">
-      <p class="section-label">Reading</p>
-      <h2>Read in comfort</h2>
-      <article class="spot">
-        <div class="spot-text">
-          <h3>Made for small screens</h3>
-          <p>Reader view strips pages down to their articles, even logged-in and dynamic ones.</p>
-          <p>Dark pages use sites' own dark themes, or force dark on sites that have none. Page zoom from 50% to 300% reflows the layout, per tab.</p>
-          <p>Ads and trackers are blocked at the network level with Brave's adblock-rust, EasyList and EasyPrivacy.</p>
-        </div>
-        <img class="spot-media" src="images/shots/night/reader.png" alt="A Wikipedia article in reader view" width="640" height="480" loading="lazy">
-      </article>
-      <div class="shots two">
-        <figure><img src="images/shots/night/forced-dark.png" alt="lobste.rs forced dark" width="640" height="480" loading="lazy"><figcaption>Forced dark</figcaption></figure>
-        <figure><img src="images/shots/night/page.png" alt="Hacker News as the site draws it" width="640" height="480" loading="lazy"><figcaption>As the site draws it</figcaption></figure>
-      </div>
-
-      <h3 class="also-title">Also in the box</h3>
       <ul class="also">
         <li><strong>Tabs, bookmarks, history and downloads</strong><span>In one full-screen menu; downloads run in the background.</span><code>one menu</code></li>
         <li><strong>Audio and video</strong><span>For direct files and embedded players.</span><code>H.264 MP4</code></li>
@@ -254,7 +433,15 @@
         <li><strong>Built on Servo</strong><span>An independent web engine written in Rust; engine bugs found in retsurf are fixed upstream.</span><code>Servo &middot; SDL2 &middot; egui</code></li>
         <li><strong>No telemetry</strong><span>The only requests it makes on its own are the update check and the ad-block list refresh; both can be turned off in Settings.</span><code>update &middot; filter lists</code></li>
       </ul>
-      <h3 class="also-title" id="limitations">Limitations</h3>
+      
+            <span class="page-no">14</span>
+          </article>
+        </div>
+        <div class="spread">
+          <article class="page left" id="limitations">
+            <div class="page-head"><span>retsurf</span><span>Warning</span></div>
+            <h2>Limitations</h2>
+<p class="caution">Warning: please read before browsing</p>
       <ul class="also">
         <li><strong>Site compatibility</strong><span>Servo does not support every web feature yet: some sites render incorrectly or break.</span><code>Servo</code></li>
         <li><strong>Streaming video</strong><span>No Media Source Extensions: Twitch and similar streaming players do not play.</span><code>no MSE</code></li>
@@ -265,89 +452,64 @@
         <li><strong>Low-end devices</strong><span>Heavy sites load slowly and can run out of memory on 128 MB devices.</span><code>128 MB</code></li>
         <li><strong>Security</strong><span>All sites run in one process, with no site isolation.</span><code>one process</code></li>
       </ul>
-    </section>
 
-    <section id="install" class="band sand">
-      <div class="wrap">
-        <p class="section-label">Download</p>
-        <h2>Install</h2>
-        <p>Pick the package for your system. All builds, including nightlies, are on <a href="https://github.com/mxmgorin/retsurf/releases">GitHub Releases</a> and only there; <code>gh attestation verify FILE --repo mxmgorin/retsurf</code> confirms a file came from there.</p>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>OS</th><th>Package</th><th>Where it goes</th></tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><a href="https://portmaster.games/supported-devices.html">PortMaster</a><span class="sub">ArkOS, dArkOS, EmuELEC, Knulli, muOS, ROCKNIX</span></td>
-                <td><a href="https://github.com/mxmgorin/retsurf/releases/latest/download/retsurf-portmaster.zip">retsurf-portmaster.zip</a></td>
-                <td>ports folder, e.g. <code>/roms/ports/</code></td>
-              </tr>
-              <tr>
-                <td><a href="https://onionui.github.io/">OnionOS</a><span class="sub">Miyoo Mini Plus and Mini Flip</span></td>
-                <td><a href="https://github.com/mxmgorin/retsurf/releases/latest/download/retsurf-onionos.zip">retsurf-onionos.zip</a></td>
-                <td><code>App/Retsurf/</code> on the SD card</td>
-              </tr>
-              <tr>
-                <td><a href="https://github.com/goweiwen/Allium">Allium</a><span class="sub">Miyoo Mini Plus and Mini Flip</span></td>
-                <td><a href="https://github.com/mxmgorin/retsurf/releases/latest/download/retsurf-allium.zip">retsurf-allium.zip</a></td>
-                <td><code>Apps/Retsurf.pak/</code> on the SD card</td>
-              </tr>
-              <tr>
-                <td><a href="https://github.com/spruceUI/spruceOS">spruceOS</a><span class="sub">Miyoo, TrimUI and Anbernic handhelds</span></td>
-                <td><a href="https://github.com/mxmgorin/retsurf/releases/latest/download/retsurf-spruceos-aarch64.zip">aarch64</a>, <a href="https://github.com/mxmgorin/retsurf/releases/latest/download/retsurf-spruceos-armhf.zip">Miyoo Mini</a></td>
-                <td>root of the SD card</td>
-              </tr>
-              <tr>
-                <td><a href="https://github.com/LoveRetro/NextUI">NextUI</a>, <a href="https://github.com/mohammadsyuhada/nx-redux">NX Redux</a><span class="sub">TrimUI Smart Pro, Smart Pro S and Brick</span></td>
-                <td><a href="https://github.com/mxmgorin/retsurf/releases/latest/download/retsurf-nextui.zip">retsurf-nextui.zip</a></td>
-                <td>root of the SD card</td>
-              </tr>
-              <tr>
-                <td><a href="https://github.com/cizia64/CrossMix-OS">CrossMix-OS</a><span class="sub">TrimUI Smart Pro</span></td>
-                <td><a href="https://github.com/mxmgorin/retsurf/releases/latest/download/retsurf-crossmix.zip">retsurf-crossmix.zip</a></td>
-                <td>root of the SD card</td>
-              </tr>
-              <tr>
-                <td>Kindle<span class="sub">jailbroken, started from KUAL or KOReader</span></td>
-                <td><a href="https://github.com/mxmgorin/retsurf/releases/download/nightly/retsurf-kindle.zip">retsurf-kindle.zip</a><span class="sub">nightly build</span></td>
-                <td>root of the Kindle's USB storage</td>
-              </tr>
-              <tr>
-                <td>Android</td>
-                <td><a href="https://github.com/mxmgorin/retsurf/releases/latest/download/retsurf-android-arm64.apk">retsurf-android-arm64.apk</a></td>
-                <td>sideload it</td>
-              </tr>
-              <tr>
-                <td>Linux</td>
-                <td><a href="https://github.com/mxmgorin/retsurf/releases/latest/download/retsurf-linux-x86_64.zip">x86_64</a>, <a href="https://github.com/mxmgorin/retsurf/releases/latest/download/retsurf-linux-aarch64.zip">aarch64</a></td>
-                <td>unpack and run</td>
-              </tr>
-              <tr>
-                <td>Windows</td>
-                <td><a href="https://github.com/mxmgorin/retsurf/releases/latest/download/retsurf-windows-x86_64.zip">retsurf-windows-x86_64.zip</a></td>
-                <td>unpack and run</td>
-              </tr>
-              <tr>
-                <td>macOS</td>
-                <td><a href="https://github.com/mxmgorin/retsurf/releases/latest/download/retsurf-macos-aarch64.dmg">retsurf-macos-aarch64.dmg</a></td>
-                <td>open it and run <code>Retsurf.app</code></td>
-              </tr>
-            </tbody>
-          </table>
+            <span class="page-no">15</span>
+          </article>
+          <article class="page right" id="notes">
+            <div class="page-head"><span>retsurf</span><span>Notes</span></div>
+            <h2>Notes</h2>
+<div class="notes-lines"></div>
+            <span class="page-no">16</span>
+          </article>
         </div>
-        <p class="note"><strong>Early days.</strong> retsurf is in early development: expect bugs and sites that do not render yet; see <a href="#limitations">Limitations</a>. Not sure about your device? See how it runs for others in <a href="https://github.com/mxmgorin/retsurf/discussions/78">Tested devices</a>.</p>
+        </div>
       </div>
     </section>
+    <section id="install" class="wrap">
+      <p class="section-label">Download</p>
+      <h2>Pick your cartridge</h2>
 
-    <section class="community wrap">
+        <p>Pick the package for your system. All builds, including nightlies, are on <a href="https://github.com/mxmgorin/retsurf/releases">GitHub Releases</a> and only there; <code>gh attestation verify FILE --repo mxmgorin/retsurf</code> confirms a file came from there.</p>
+        
+      <ul class="carts">
+          <li class="cart"><div class="cart-shell"><div class="cart-body"><div class="cart-label"><strong>PortMaster</strong><div class="cart-info"><span class="sub">ArkOS, dArkOS, EmuELEC, Knulli, muOS, ROCKNIX</span><span class="dl"><a href="https://github.com/mxmgorin/retsurf/releases/latest/download/retsurf-portmaster.zip">retsurf-portmaster.zip</a></span><span class="where">ports folder, e.g. <code>/roms/ports/</code></span></div></div><div class="cart-ridges"></div><i class="cart-arrow"></i></div></div></li>
+          <li class="cart"><div class="cart-shell"><div class="cart-body"><div class="cart-label"><strong>OnionOS</strong><div class="cart-info"><span class="sub">Miyoo Mini Plus and Mini Flip</span><span class="dl"><a href="https://github.com/mxmgorin/retsurf/releases/latest/download/retsurf-onionos.zip">retsurf-onionos.zip</a></span><span class="where"><code>App/Retsurf/</code> on the SD card</span></div></div><div class="cart-ridges"></div><i class="cart-arrow"></i></div></div></li>
+          <li class="cart"><div class="cart-shell"><div class="cart-body"><div class="cart-label"><strong>Allium</strong><div class="cart-info"><span class="sub">Miyoo Mini Plus and Mini Flip</span><span class="dl"><a href="https://github.com/mxmgorin/retsurf/releases/latest/download/retsurf-allium.zip">retsurf-allium.zip</a></span><span class="where"><code>Apps/Retsurf.pak/</code> on the SD card</span></div></div><div class="cart-ridges"></div><i class="cart-arrow"></i></div></div></li>
+          <li class="cart"><div class="cart-shell"><div class="cart-body"><div class="cart-label"><strong>spruceOS</strong><div class="cart-info"><span class="sub">Miyoo, TrimUI and Anbernic handhelds</span><span class="dl"><a href="https://github.com/mxmgorin/retsurf/releases/latest/download/retsurf-spruceos-aarch64.zip">aarch64</a>, <a href="https://github.com/mxmgorin/retsurf/releases/latest/download/retsurf-spruceos-armhf.zip">Miyoo Mini</a></span><span class="where">root of the SD card</span></div></div><div class="cart-ridges"></div><i class="cart-arrow"></i></div></div></li>
+          <li class="cart"><div class="cart-shell"><div class="cart-body"><div class="cart-label"><strong>NextUI, NX Redux</strong><div class="cart-info"><span class="sub">TrimUI Smart Pro, Smart Pro S and Brick</span><span class="dl"><a href="https://github.com/mxmgorin/retsurf/releases/latest/download/retsurf-nextui.zip">retsurf-nextui.zip</a></span><span class="where">root of the SD card</span></div></div><div class="cart-ridges"></div><i class="cart-arrow"></i></div></div></li>
+          <li class="cart"><div class="cart-shell"><div class="cart-body"><div class="cart-label"><strong>CrossMix-OS</strong><div class="cart-info"><span class="sub">TrimUI Smart Pro</span><span class="dl"><a href="https://github.com/mxmgorin/retsurf/releases/latest/download/retsurf-crossmix.zip">retsurf-crossmix.zip</a></span><span class="where">root of the SD card</span></div></div><div class="cart-ridges"></div><i class="cart-arrow"></i></div></div></li>
+          <li class="cart mobile"><div class="cart-shell"><div class="cart-body"><div class="cart-label"><strong>Kindle</strong><div class="cart-info"><span class="sub">jailbroken, started from KUAL or KOReader</span><span class="dl"><a href="https://github.com/mxmgorin/retsurf/releases/download/nightly/retsurf-kindle.zip">retsurf-kindle.zip</a> <span class="where">nightly build</span></span><span class="where">root of the Kindle's USB storage</span></div></div><div class="cart-ridges"></div><i class="cart-arrow"></i></div></div></li>
+          <li class="cart mobile"><div class="cart-shell"><div class="cart-body"><div class="cart-label"><strong>Android</strong><div class="cart-info"><span class="dl"><a href="https://github.com/mxmgorin/retsurf/releases/latest/download/retsurf-android-arm64.apk">retsurf-android-arm64.apk</a></span><span class="where">sideload it</span></div></div><div class="cart-ridges"></div><i class="cart-arrow"></i></div></div></li>
+          <li class="cart desktop"><div class="cart-shell"><div class="cart-body"><div class="cart-label"><strong>Linux</strong><div class="cart-info"><span class="dl"><a href="https://github.com/mxmgorin/retsurf/releases/latest/download/retsurf-linux-x86_64.zip">x86_64</a>, <a href="https://github.com/mxmgorin/retsurf/releases/latest/download/retsurf-linux-aarch64.zip">aarch64</a></span><span class="where">unpack and run</span></div></div><div class="cart-ridges"></div><i class="cart-arrow"></i></div></div></li>
+          <li class="cart desktop"><div class="cart-shell"><div class="cart-body"><div class="cart-label"><strong>Windows</strong><div class="cart-info"><span class="dl"><a href="https://github.com/mxmgorin/retsurf/releases/latest/download/retsurf-windows-x86_64.zip">retsurf-windows-x86_64.zip</a></span><span class="where">unpack and run</span></div></div><div class="cart-ridges"></div><i class="cart-arrow"></i></div></div></li>
+          <li class="cart desktop"><div class="cart-shell"><div class="cart-body"><div class="cart-label"><strong>macOS</strong><div class="cart-info"><span class="dl"><a href="https://github.com/mxmgorin/retsurf/releases/latest/download/retsurf-macos-aarch64.dmg">retsurf-macos-aarch64.dmg</a></span><span class="where">open it and run <code>Retsurf.app</code></span></div></div><div class="cart-ridges"></div><i class="cart-arrow"></i></div></div></li>
+      </ul>
+      <p class="note"><strong>Early days.</strong> retsurf is in early development: expect bugs and sites that do not render yet; see <a href="#limitations">Limitations</a>. Not sure about your device? See how it runs for others in <a href="https://github.com/mxmgorin/retsurf/discussions/78">Tested devices</a>.</p>
+    </section>
+    <section id="club" class="wrap">
       <p class="section-label">Community</p>
-      <h2>Get involved</h2>
-      <div class="links">
-        <a href="https://github.com/mxmgorin/retsurf/discussions"><strong>Discussions</strong><span>Questions, ideas and device reports</span></a>
-        <a href="https://github.com/mxmgorin/retsurf/issues"><strong>Issues</strong><span>Report a bug</span></a>
-        <a href="https://github.com/mxmgorin/retsurf"><strong>Source</strong><span>Rust, GPL-3.0-or-later</span></a>
-        <a href="https://ko-fi.com/mxmgorin"><strong>Ko-fi</strong><span>Buy me a coffee</span></a>
+      <h2>Registration card</h2>
+      <div class="regcard">
+        <div class="reg-main">
+          <p class="reg-title">Owner's registration card</p>
+          <p class="reg-sub">Tick what you would like to do</p>
+          <ul class="reg-boxes">
+            <li><a href="https://github.com/mxmgorin/retsurf/discussions"><span class="tick"></span><b>Discussions</b><span>Questions, ideas and device reports</span></a></li>
+            <li><a href="https://github.com/mxmgorin/retsurf/issues"><span class="tick"></span><b>Issues</b><span>Report a bug</span></a></li>
+            <li><a href="https://github.com/mxmgorin/retsurf"><span class="tick"></span><b>Source</b><span>Rust, GPL-3.0-or-later</span></a></li>
+            <li><a href="https://github.com/mxmgorin/retsurf/discussions/78"><span class="tick"></span><b>Tested devices</b><span>How it runs on yours</span></a></li>
+          </ul>
+          <div class="reg-fields"><span>Device</span><i></i><span>Firmware</span><i></i></div>
+        </div>
+        <div class="reg-side">
+          <a class="stamp" href="https://ko-fi.com/mxmgorin"><span class="heart" aria-hidden="true"></span><b>Ko-fi</b><span>Support</span></a>
+          <div class="postmark" aria-hidden="true">RETSURF.APP<br>&middot; 2026 &middot;</div>
+          <p>retsurf has no ads, no paywall and no telemetry. If you enjoy it, a coffee on Ko-fi pays for the time to keep improving it. A star on GitHub or <a href="https://github.com/mxmgorin/retsurf/discussions/78">a report from your device</a> helps just as much.</p>
+          <div class="support-actions">
+            <a class="button" href="https://ko-fi.com/mxmgorin">Support on Ko-fi</a>
+            <button type="button" class="button share" hidden>Share retsurf</button>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -356,5 +518,13 @@
     <p>&copy; 2025-2026 <a href="https://github.com/mxmgorin">Maxim Gorin</a> &middot; retsurf is free software under <a href="https://github.com/mxmgorin/retsurf/blob/main/NOTICE">GPL-3.0-or-later</a> &middot; <a href="https://github.com/mxmgorin/retsurf/blob/main/TRADEMARKS.md">Trademarks</a> &middot; <a href="https://github.com/mxmgorin/retsurf/security/policy">Security</a></p>
     <p>Built with <a href="https://servo.org/">Servo</a> and <a href="https://libsdl.org/">SDL2</a></p>
   </footer>
+  <aside class="menu theme-menu dock" aria-label="Theme" hidden>
+    <button type="button" class="menu-toggle dock-toggle" aria-haspopup="true" aria-expanded="false"><span class="dock-swatch" aria-hidden="true"></span><span class="theme-name">Theme</span></button>
+    <div class="dock-panel">
+      <div class="dock-row"><span class="scheme-group">Modern</span><button type="button" class="scheme" data-theme="night" data-theme-pick="night">Night</button><button type="button" class="scheme" data-theme="dusk" data-theme-pick="dusk">Dusk</button><button type="button" class="scheme" data-theme="sand" data-theme-pick="sand">Sand</button><button type="button" class="scheme" data-theme="woodgrain" data-theme-pick="woodgrain">Woodgrain</button></div>
+      <div class="dock-row"><span class="scheme-group">Retro</span><button type="button" class="scheme" data-theme="surf" data-look="retro" data-theme-pick="surf">Surf</button><button type="button" class="scheme" data-theme="dos" data-look="retro" data-theme-pick="dos">DOS</button><button type="button" class="scheme" data-theme="amber" data-look="retro" data-theme-pick="amber">Amber</button><button type="button" class="scheme" data-theme="green" data-look="retro" data-theme-pick="green">Green</button></div>
+      <button type="button" class="dock-auto" data-theme-pick="">Auto</button>
+    </div>
+  </aside>
 </body>
 </html>

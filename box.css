@@ -1,0 +1,776 @@
+/* The page as a game's box: its front with a playable handheld, its back, the booklet
+   inside, the cartridges and the registration card. Builds on style.css; the booklet and the
+   card print on the sand palette in every scheme, the handheld and the carts keep their
+   plastics. */
+
+:root { --paper-grain: url("data:image/png;base64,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"); }
+/* Gray cartridge plastic and its paper label, shared by every cart on the page. */
+:root {
+  --gray-plastic: #bdb9b0;
+  --gray-plastic-line: #77736b;
+  --gray-groove: #8e8a82;
+  --label-paper: #f4f0e6;
+  --label-paper-line: #c9c3b6;
+  --label-teal: #13a38d;
+}
+.box-sec { padding: 40px 0; }
+/* A printed cardboard box: its right and bottom faces slant back from the front, shaded as
+   by a light from the top left. */
+.box {
+  --depth: 10px;
+  --rim: 3px;
+  position: relative;
+  margin-right: var(--depth);
+  border: var(--rim) solid var(--line);
+  background: var(--bg);
+}
+.box::before, .box::after { content: ""; position: absolute; transform-origin: left top; pointer-events: none; }
+.box::before {
+  top: calc(0px - var(--rim));
+  right: calc(0px - var(--rim) - var(--depth));
+  width: var(--depth);
+  height: calc(100% + 2 * var(--rim));
+  background: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), var(--line);
+  transform: skewY(45deg);
+}
+.box::after {
+  left: calc(0px - var(--rim));
+  bottom: calc(0px - var(--rim) - var(--depth));
+  width: calc(100% + 2 * var(--rim));
+  height: var(--depth);
+  background: linear-gradient(rgba(0, 0, 0, 0.38), rgba(0, 0, 0, 0.38)), var(--line);
+  transform: skewX(45deg);
+}
+/* The gloss of the print, a sheen across the face. */
+.box-face { position: relative; min-width: 0; }
+.box-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.07) 0 24%, transparent 24% 100%);
+  pointer-events: none;
+}
+.box.front { display: grid; grid-template-columns: 52px minmax(0, 1fr); }
+/* The spine stripe down the front's left edge, the title set along it. */
+.box-spine { position: relative; background: var(--teal); border-right: 3px solid var(--line); }
+.box-spine img { position: absolute; top: 14px; left: 50%; width: 30px; height: 30px; margin-left: -15px; }
+.box-spine span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-90deg);
+  white-space: nowrap;
+  color: var(--bg);
+  font: 700 15px var(--mono);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+/* The band printed across the box's top edge. */
+.box-band {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 24px;
+  padding: 8px 24px;
+  background: var(--teal);
+  color: var(--bg);
+  font: 700 13px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.box-band.coral { background: var(--coral); }
+
+/* The front: the hero as its art, the systems and the release sticker along the bottom. */
+.box-art { --art-pad: 28px; padding: 36px var(--art-pad) 0; }
+.box-art h1 { font-size: clamp(30px, 4vw, 44px); }
+.box-art .horizon { margin-left: calc(0px - var(--art-pad)); margin-right: calc(0px - var(--art-pad)); }
+.box-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 24px;
+  border-top: 3px solid var(--line);
+  background: var(--surface);
+}
+.runs-on { color: var(--dim); font: 700 11px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; }
+.systems { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; margin: 0; padding: 0; list-style: none; }
+.systems li {
+  padding: 2px 6px;
+  border: 2px solid var(--line);
+  color: var(--ink);
+  font: 700 11px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+/* The VGA face keeps its single cell, so its row saves the spacing instead. */
+html[data-look="retro"] .systems { gap: 4px; }
+html[data-look="retro"] .systems li { padding: 0 4px; letter-spacing: 0; }
+/* A starburst sticker on the cover's bottom strip, as a new release wears it, standing out
+   past the strip's edges; it names the latest release once the version is in. */
+.sticker {
+  flex: none;
+  display: grid;
+  place-content: center;
+  width: 84px;
+  height: 84px;
+  margin: -22px 0;
+  background: var(--coral);
+  color: var(--bg);
+  text-align: center;
+  font: 700 12px/1.1 var(--mono);
+  transform: rotate(12deg);
+  clip-path: polygon(50% 0, 61% 14%, 79% 9%, 81% 27%, 98% 33%, 89% 50%, 98% 67%, 81% 73%, 79% 91%, 61% 86%, 50% 100%, 39% 86%, 21% 91%, 19% 73%, 2% 67%, 11% 50%, 2% 33%, 19% 27%, 21% 9%, 39% 14%);
+}
+.sticker:hover { text-decoration: none; background: var(--teal); }
+.sticker b { display: block; font-size: 15px; }
+
+/* The back: framed shots tagged with callouts, the selling points, then specs and fine print. */
+.back-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 32px;
+  padding: 32px 28px;
+}
+.back-title { margin: 0 0 20px; font: 700 clamp(24px, 3vw, 32px)/1.15 var(--display); }
+.back-title::before { content: none; }
+.back-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 20px; align-items: start; align-content: center; }
+.back-shots figure { position: relative; margin: 0; transform: rotate(-1.5deg); }
+.back-shots figure:nth-child(even) { transform: rotate(1.5deg); margin-top: 18px; }
+.back-shots img { display: block; width: 100%; height: auto; border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--drop); }
+/* Each shot's callout: a tag stuck over its lower corner. */
+.back-shots figcaption {
+  position: absolute;
+  left: -8px;
+  bottom: -16px;
+  max-width: 85%;
+  padding: 4px 10px;
+  background: var(--coral);
+  color: var(--bg);
+  font: 700 13px/1.3 var(--mono);
+  box-shadow: 3px 3px 0 var(--drop);
+  transform: rotate(-3deg);
+}
+.back-shots figure:nth-child(even) figcaption { left: auto; right: -8px; background: var(--teal); transform: rotate(3deg); }
+.points { margin: 0 0 24px; padding: 0; list-style: none; display: grid; gap: 14px; }
+.points li { position: relative; padding-left: 26px; color: var(--ink); font-size: 17px; }
+.points li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0.5em;
+  width: 9px;
+  height: 9px;
+  background: var(--coral);
+  transform: rotate(45deg);
+}
+.points li span { display: block; color: var(--dim); font-size: 14px; }
+.back-grid .platforms { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 8px; }
+.back-grid .platforms li { padding: 12px 10px 12px 0; border-left: 0; }
+.back-grid .platforms li:nth-child(n + 3) { border-top: 1px solid var(--line); }
+.specs {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: stretch;
+  border-top: 3px solid var(--line);
+  background: var(--surface);
+}
+.specs-title {
+  margin: 0;
+  padding: 12px 18px;
+  border-right: 2px solid var(--line);
+  color: var(--coral);
+  font: 700 12px/1.3 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  align-self: center;
+}
+/* One even column per requirement, however many there are. */
+.specs dl { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin: 0; }
+.specs dl div { padding: 12px 16px; border-right: 2px solid var(--line); }
+.specs dl div:last-child { border-right: 0; }
+.specs dt { color: var(--dim); font: 700 10px var(--mono); letter-spacing: 0.1em; text-transform: uppercase; }
+.specs dd { margin: 2px 0 0; color: var(--ink); font: 700 14px var(--mono); }
+.fine-print { margin: 0; padding: 10px 24px 14px; color: var(--dim); font-size: 12px; }
+
+/* The booklet: printed on paper in every scheme, so it takes the sand palette. */
+.booklet {
+  --bg: var(--sand-bg);
+  --surface: var(--sand-surface);
+  --line: var(--sand-line);
+  --ink: var(--sand-ink);
+  --dim: var(--sand-dim);
+  --teal: var(--sand-teal);
+  --heading: var(--sand-teal);
+  --grain: var(--paper-grain);
+  color: var(--ink);
+}
+/* Two pages on a spine: each darkens toward it, two staples hold them, the sheets under
+   them show along the bottom edge. */
+.spread {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0 0 48px;
+  box-shadow:
+    0 3px 0 -1px var(--line),
+    0 6px 0 -2px var(--bg),
+    0 8px 0 -2px var(--line),
+    12px 16px 0 var(--drop);
+}
+.spread::before, .spread::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 2px);
+  z-index: 1;
+  width: 4px;
+  height: 30px;
+  border-radius: 1px;
+  background: linear-gradient(90deg, #8a8f94, #e4e7ea 45%, #7b8085);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
+}
+.spread::before { top: 18%; }
+.spread::after { bottom: 18%; }
+/* One page size through the booklet: every spread takes the tallest one's height. */
+#manual .booklet { display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; }
+.page {
+  position: relative;
+  padding: 26px 34px 58px;
+  background: var(--grain), var(--bg);
+}
+.page.left { background: linear-gradient(90deg, transparent 86%, rgba(0, 0, 0, 0.13)), var(--grain), var(--bg); }
+.page.right { background: linear-gradient(270deg, transparent 86%, rgba(0, 0, 0, 0.16)), var(--grain), var(--bg); }
+/* Running heads and folios mirror on a spread: outer edge out. */
+.page-head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+  color: var(--dim);
+  font: 11px var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.page.right .page-head { flex-direction: row-reverse; }
+.page-no { position: absolute; bottom: 20px; left: 34px; color: var(--ink); font: 700 13px var(--mono); }
+.page.right .page-no { left: auto; right: 34px; }
+.page h2 { font-size: clamp(20px, 2.4vw, 26px); margin-bottom: 14px; }
+.page h2::before { content: none; }
+.page p { color: var(--dim); }
+.page p.section-lead { margin-top: 0; }
+/* A half-page column: the site's wide grids fold to fit it. */
+.page .spot { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 0; border: 0; }
+.page .spot:nth-of-type(even) .spot-media { order: 0; }
+.page .devices, .page .clips, .page .shots, .page .shots.two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.page .devices .more { grid-column: 1 / -1; }
+.page img, .page video { box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.18); }
+.page .legend { font-size: 14px; gap: 5px; }
+.page .note { margin: 14px 0; font-size: 14px; }
+.page .also li { background: none; }
+.cover-page { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; min-height: 420px; }
+/* The mark prints on the cover itself, not pasted in as the shots are. */
+.cover-page img { width: 96px; height: 96px; box-shadow: none; }
+.cover-page .cover-title { margin: 0; color: var(--ink); font: 700 38px var(--display); }
+.cover-page .cover-title span { color: var(--teal); }
+/* In Retro every element takes the face's single cell; the name's halves share one multiple. */
+html[data-look="retro"] .cover-page .cover-title { font-size: 48px; }
+html[data-look="retro"] .cover-page .cover-title *, html[data-look="retro"] .console .boot-logo * { font-size: inherit; }
+html[data-look="retro"] .console .boot-logo { font-size: 32px; }
+.cover-page .cover-sub { margin: 0; color: var(--dim); font: 13px var(--mono); text-transform: uppercase; letter-spacing: 0.14em; }
+.cover-page .cover-band { position: absolute; left: 0; right: 0; bottom: 0; height: 18px; background: var(--teal); }
+.toc { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; font-size: 15px; }
+.toc a { display: flex; align-items: baseline; gap: 8px; color: var(--ink); }
+.toc a:hover { text-decoration: none; color: var(--teal); }
+.toc .dots { flex: 1; border-bottom: 2px dotted var(--line); transform: translateY(-4px); }
+.toc b { font-family: var(--mono); }
+/* A booklet's warning page: the caution box it opens with. */
+.caution {
+  margin: 0 0 18px;
+  padding: 10px 14px;
+  border: 3px solid var(--coral);
+  color: var(--ink);
+  font: 700 14px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+/* Printed straight on the paper: no cards inside a page. */
+.page .also, .page .more { padding: 0; background: none; border: 0; box-shadow: none; }
+.page .more { padding: 16px 0 0; border-top: 2px dotted var(--line); }
+.page .also li { padding-left: 24px; padding-right: 0; }
+.page .also li::before { left: 0; }
+.page .also li + li { border-top-style: dotted; }
+/* Balanced spreads: three shots lead with a wide one, two stack. */
+.page .shots:not(.two) figure:first-child, .page .clips figure:first-child { grid-column: 1 / -1; }
+.page .shots.two { grid-template-columns: minmax(0, 1fr); }
+/* The blank page at the back, ruled down to its folio for the owner's notes. */
+.notes-lines {
+  position: absolute;
+  top: 118px;
+  bottom: 56px;
+  left: 34px;
+  right: 34px;
+  background: repeating-linear-gradient(transparent 0 31px, var(--line) 31px 32px);
+}
+
+/* Cartridges: each package as a cart, notched at a top corner, a label and grips on it. */
+.carts { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 30px 26px; margin: 32px 0; padding: 0; list-style: none; }
+/* Gray plastic under paper labels, one color in every scheme; the label's band names the kind. */
+.cart {
+  --cart: var(--gray-plastic);
+  --cart-line: var(--gray-plastic-line);
+  --cart-groove: var(--gray-groove);
+  --paper: var(--label-paper);
+  --paper-ink: #1d1f24;
+  --paper-dim: #5b5d63;
+  --paper-link: #0b7d6c;
+  --paper-line: var(--label-paper-line);
+  --label: var(--label-teal);
+  --label-text: #fff;
+  display: flex;
+  flex-direction: column;
+  filter: drop-shadow(6px 6px 0 var(--drop));
+  transition: transform 0.12s steps(3);
+}
+.cart-shell { flex: 1; display: flex; }
+.cart-body { flex: 1; }
+.cart:hover { transform: translateY(-8px); }
+.cart.mobile { --label: #e5672e;; }
+.cart.desktop { --label: #2b3040;; }
+/* The outline is the shell showing around the body: both cut by one notch. */
+.cart-shell { padding: 3px; background: var(--cart-line); clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 0 100%); border-radius: 0 0 10px 10px; }
+.cart-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 26px 14px 0;
+  background: var(--cart);
+  clip-path: polygon(0 0, calc(100% - 27px) 0, 100% 27px, 100% 100%, 0 100%);
+  border-radius: 0 0 8px 8px;
+}
+/* The groove across the top, short of the notch. */
+.cart-body::before { content: ""; position: absolute; top: 12px; left: 12px; right: 40px; height: 3px; background: var(--cart-groove); }
+.cart-label { flex: 1; border: 2px solid var(--paper-line); border-radius: 4px 4px 0 0; background: var(--paper); color: var(--paper-ink); }
+.cart-label a { color: var(--paper-link); }
+.cart-label code { background: rgba(0, 0, 0, 0.07); color: var(--paper-ink); }
+.cart-label strong { display: block; padding: 8px 12px; background: var(--label); color: var(--label-text); font: 700 18px var(--mono); }
+.cart-label .cart-info { padding: 10px 12px 12px; }
+.cart-label .sub { display: block; color: var(--paper-dim); font-size: 13px; margin-bottom: 10px; }
+.cart-label .dl { display: block; font: 700 13px var(--mono); overflow-wrap: anywhere; }
+.cart-label .where { display: block; margin-top: 6px; color: var(--paper-dim); font-size: 13px; }
+.cart-ridges { height: 30px; margin: 12px 18px 0; background: repeating-linear-gradient(var(--cart-groove) 0 3px, transparent 3px 7px); }
+/* The arrow embossed under the grips: insert this way. */
+.cart-arrow { align-self: center; width: 0; height: 0; margin: 10px 0 12px; border: 10px solid transparent; border-top: 12px solid var(--cart-groove); border-bottom: 0; }
+
+/* The theme dock: the current scheme in a corner, opening onto every scheme as a chip. */
+.dock { position: fixed; left: 16px; bottom: 16px; z-index: 25; }
+.dock-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 2px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: 700 13px var(--mono);
+  box-shadow: 4px 4px 0 var(--drop);
+  cursor: pointer;
+}
+.dock-toggle:hover, .dock-toggle[aria-expanded="true"] { border-color: var(--teal); }
+.dock-swatch { width: 14px; height: 14px; background: linear-gradient(var(--coral) 55%, var(--teal) 55%); }
+.dock-panel {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 10px);
+  display: grid;
+  gap: 10px;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  padding: 14px;
+  background: var(--surface);
+  border: 2px solid var(--line);
+  box-shadow: 5px 5px 0 var(--drop);
+}
+.dock .menu-toggle[aria-expanded="false"] + .dock-panel { display: none; }
+.dock-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.dock-row .scheme-group { width: 64px; }
+.dock-auto { justify-self: start; padding: 0; border: 0; background: none; color: var(--dim); font: 12px var(--mono); cursor: pointer; }
+.dock-auto:hover, .dock-auto[aria-pressed="true"] { color: var(--teal); }
+
+/* The registration card: paper, punched along its left edge, a stamp in its corner. */
+#club { --hole: var(--bg); }
+.regcard {
+  --bg: var(--sand-bg);
+  --surface: var(--sand-surface);
+  --line: var(--sand-line);
+  --ink: var(--sand-ink);
+  --dim: var(--sand-dim);
+  --teal: var(--sand-teal);
+  --grain: var(--paper-grain);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 32px;
+  padding: 30px 34px 30px 58px;
+  color: var(--ink);
+  background: var(--grain), var(--bg);
+  box-shadow: 10px 12px 0 var(--drop);
+}
+.regcard::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 16px;
+  background: radial-gradient(circle at 8px 50%, var(--hole) 4.5px, transparent 5px) 0 0 / 16px 18px repeat-y;
+}
+.regcard::after { content: ""; position: absolute; top: 0; bottom: 0; left: 26px; border-left: 2px dashed var(--line); }
+.reg-title { margin: 0; font: 700 22px var(--display); color: var(--ink); }
+.reg-sub { margin: 4px 0 20px; color: var(--dim); font: 12px var(--mono); text-transform: uppercase; letter-spacing: 0.12em; }
+.reg-boxes { margin: 0 0 22px; padding: 0; list-style: none; display: grid; gap: 12px; }
+.reg-boxes a { display: flex; align-items: baseline; gap: 12px; color: var(--ink); }
+.reg-boxes a:hover { text-decoration: none; }
+.reg-boxes .tick { flex: none; width: 18px; height: 18px; border: 2px solid var(--ink); transform: translateY(3px); }
+.reg-boxes a:hover .tick { background: linear-gradient(45deg, transparent 42%, var(--teal) 42% 58%, transparent 58%), linear-gradient(-45deg, transparent 42%, var(--teal) 42% 58%, transparent 58%); }
+.reg-boxes b { font-family: var(--mono); }
+.reg-boxes span { color: var(--dim); }
+.reg-fields { display: grid; grid-template-columns: auto 1fr; gap: 14px 10px; align-items: end; color: var(--dim); font: 12px var(--mono); text-transform: uppercase; letter-spacing: 0.1em; }
+.reg-fields i { height: 1px; border-bottom: 1px solid var(--line); }
+.reg-side { position: relative; display: flex; flex-direction: column; align-items: flex-end; gap: 14px; text-align: right; }
+.reg-side p { margin: 0; color: var(--dim); font-size: 14px; max-width: 26em; }
+.regcard .button { background: none; border-color: var(--ink); color: var(--ink); box-shadow: 4px 4px 0 var(--line); }
+.regcard .button:hover { background: rgba(0, 0, 0, 0.06); }
+.reg-side .support-actions { flex-direction: row; flex-wrap: wrap; justify-content: flex-end; }
+/* A postage stamp: its perforation is a dotted border in the card's own paper color. */
+.stamp {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  width: 128px;
+  padding: 14px 10px 10px;
+  border: 6px dotted var(--bg);
+  outline: 2px solid var(--coral);
+  outline-offset: -8px;
+  background: var(--coral);
+  color: var(--bg);
+  font: 700 11px var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transform: rotate(3deg);
+}
+.stamp:hover { text-decoration: none; }
+.stamp .heart { --cell: 6px; color: var(--bg); margin: 0; }
+.stamp b { font-size: 20px; letter-spacing: 0; }
+.postmark {
+  position: absolute;
+  top: 46px;
+  right: 92px;
+  display: grid;
+  place-content: center;
+  width: 92px;
+  height: 92px;
+  border: 2px solid var(--dim);
+  border-radius: 50%;
+  color: var(--dim);
+  text-align: center;
+  font: 700 10px/1.4 var(--mono);
+  letter-spacing: 0.08em;
+  transform: rotate(-14deg);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+/* Room above the shell for the cartridge's rise, at most its design units at full size. */
+.console-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; padding-top: 6px; }
+/* Cream plastic: one color in every scheme, as a real device keeps. */
+.console {
+  --shell: #dcd6c8;
+  --shell-line: #8c877b;
+  --bezel: #4d5363;
+  --bezel-line: #343947;
+  --pill: #9b968a;
+  --print: #3b4479;
+  --face-ab: #e5672e;
+  --face-xy: #14a38d;
+  --face-text: #fff;
+  --grill: #a9a395;
+  /* The boot: the cart goes in, the power lights, the logo drops, then the app's screen. */
+  --boot-cart: 0.6s;
+  --boot-led: 0.7s;
+  --boot-logo: 0.8s;
+  --boot-drop: 1s;
+  --boot-screen: 2.1s;
+  --grid-w: 400;
+  --grid-h: 506;
+  position: relative;
+  width: min(calc(var(--grid-w) * 1px), 100%);
+  outline: none;
+}
+/* Height from width at the design grid's ratio; Servo ignores aspect-ratio on a box of only
+   positioned parts. */
+.console::before { content: ""; display: block; padding-top: calc(var(--grid-h) / var(--grid-w) * 100%); }
+/* The cover's handheld, laid out on a design grid of --grid-w by --grid-h units: each part sets
+   --x, --y, --w, --h. */
+.console > * {
+  position: absolute;
+  box-sizing: border-box;
+  left: calc(var(--x) * 100% / var(--grid-w));
+  top: calc(var(--y) * 100% / var(--grid-h));
+  width: calc(var(--w) * 100% / var(--grid-w));
+  height: calc(var(--h) * 100% / var(--grid-h));
+}
+/* Decoration: a click on the shell under a shoulder reaches that shoulder. */
+.console .shell, .console .bezel, .console .led, .console .pill-label { pointer-events: none; }
+.console button {
+  padding: 0;
+  font: 700 13px var(--mono);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.console .shoulder {
+  border: 3px solid var(--shell-line);
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  background: var(--shell);
+  color: var(--print);
+  font-size: 10px;
+}
+.console .shoulder span { position: absolute; top: 1px; left: 0; right: 0; line-height: 11px; }
+.console .shell {
+  border: 3px solid var(--shell-line);
+  border-radius: 22px 22px 90px 22px;
+  background: var(--shell);
+  box-shadow: 10px 10px 0 var(--drop);
+}
+.console .bezel { border-radius: 10px 10px 36px 10px; background: var(--bezel); border: 3px solid var(--bezel-line); }
+.console .screen { overflow: hidden; background: #000; }
+.console .screen img { display: block; width: 100%; height: 100%; transition: transform 0.15s steps(3); }
+.console .led {
+  border-radius: 50%;
+  background: var(--coral);
+  box-shadow: 0 0 6px var(--coral);
+}
+/* Its hard shadow takes the page's drop color through currentColor, as the buttons' does. */
+.console .dpad { pointer-events: none; overflow: visible; color: var(--drop); }
+.console .arrow { background: none; border: 0; border-radius: 3px; z-index: 1; }
+.console .arrow.pressed { background: rgba(255, 255, 255, 0.14); }
+.console .face {
+  border-radius: 50%;
+  border: 3px solid var(--shell-line);
+  color: var(--face-text);
+  font-size: 16px;
+  box-shadow: 3px 3px 0 var(--drop);
+}
+.console .face.ab { background: var(--face-ab); }
+.console .face.xy { background: var(--face-xy); }
+.console .pill {
+  border-radius: 8px;
+  border: 3px solid var(--shell-line);
+  background: var(--pill);
+  transform: rotate(-24deg);
+}
+.console .pill-label { font: 10px/1 var(--mono); color: var(--print); text-align: center; letter-spacing: 0.08em; }
+.console .grill { pointer-events: none; }
+.console .grill i {
+  position: absolute;
+  top: 0;
+  width: 8px;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--grill);
+  transform: rotate(-24deg);
+}
+.console .pressed:not(.arrow) { transform: translate(3px, 3px); box-shadow: none; }
+.console .pill.pressed { transform: rotate(-24deg) translate(2px, 2px); }
+.console .shoulder.pressed { transform: translateY(4px); }
+
+/* The cartridge in the slot, seen from the front as a real one is: only its ridged top edge
+   stands over the shell between the shoulders, its label facing the back. */
+.console .slot-cart {
+  border: 3px solid var(--gray-plastic-line);
+  border-bottom: 0;
+  border-radius: 4px 4px 0 0;
+  background: repeating-linear-gradient(var(--gray-plastic) 0 3px, var(--gray-groove) 3px 5px);
+  pointer-events: none;
+}
+
+/* The power-on screen: the logo drops in from the top, as a handheld's boot shows its maker. */
+.console .boot { position: absolute; inset: 0; display: none; place-items: center; background: #0d191e; }
+.console .boot-logo { display: flex; align-items: center; gap: 8px; color: #f3efe6; font: 700 20px var(--mono); }
+.console .boot-logo img { width: 34px; height: 34px; }
+.console .boot-logo b { color: #20ccb1; }
+.console.booting .slot-cart { animation: cart-in var(--boot-cart) steps(6) both; }
+.console.booting .led { animation: led-on 0.01s var(--boot-led) both; }
+.console.booting .boot { display: grid; animation: boot-out 0.25s var(--boot-screen) steps(2) both; }
+.console.booting .boot-logo { animation: logo-drop var(--boot-drop) var(--boot-logo) steps(12) both; }
+@keyframes cart-in { from { transform: translateY(-120%); opacity: 0; } }
+@keyframes led-on { from { background: #5b4a3e; box-shadow: none; } }
+@keyframes logo-drop { from { transform: translateY(-400%); } }
+@keyframes boot-out { to { opacity: 0; visibility: hidden; } }
+
+/* The app's pad cursor: a white ring between dark hairlines, a press shrinks it. Sized by its
+   content, so the width and the padding that sets its height match. */
+.console .cursor {
+  --ring: 4%;
+  --band: 2px;
+  position: absolute;
+  box-sizing: content-box;
+  width: var(--ring);
+  height: 0;
+  padding-top: var(--ring);
+  margin: calc(var(--ring) / -2 - var(--band)) 0 0 calc(var(--ring) / -2 - var(--band));
+  border-radius: 50%;
+  border: var(--band) solid #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(0, 0, 0, 0.6), 0 1px 3px rgba(0, 0, 0, 0.5);
+  background: rgba(0, 0, 0, 0.12);
+  transition: left 0.1s steps(2), top 0.1s steps(2), opacity 0.3s, transform 0.1s;
+  opacity: 0;
+}
+.console .cursor.on { opacity: 1; }
+.console .cursor.press { transform: scale(0.75); }
+
+/* The app's Toast: a button and what it did, over the bottom of the screen and never wider. */
+.console .toast {
+  position: absolute;
+  left: 50%;
+  bottom: 6%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  max-width: 92%;
+  padding: 5px 10px;
+  background: rgba(13, 25, 30, 0.92);
+  border: 1px solid var(--teal);
+  color: #eee;
+  font: 12px/1.2 var(--mono);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.console .toast.on { opacity: 1; }
+.console .toast .btn { padding: 0 5px; background: var(--teal); color: var(--bg); font: 700 12px/18px var(--mono); }
+.console-hint { margin: 0; max-width: 100%; color: var(--dim); font: 13px var(--mono); text-align: center; }
+
+html[data-look="retro"] .console .shell { border-radius: 0 0 64px 0; }
+html[data-look="retro"] .console .bezel { border-radius: 0 0 28px 0; }
+html[data-look="retro"] .console .shoulder { border-radius: 0; }
+
+/* The pad's parts numbered on a line drawing, a legend of what each does beside it. */
+.pad-parts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+/* Drawn by attributes, as Servo paints inline SVG without the page's styles; the fills take
+   the paper's color through currentColor. */
+.pad-diagram { display: block; width: 100%; height: auto; overflow: visible; color: var(--bg); }
+.legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; font-size: 15px; }
+.legend li { display: flex; align-items: baseline; gap: 8px; }
+.legend .no {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--bg);
+  font: 700 12px/22px var(--mono);
+  text-align: center;
+  align-self: center;
+}
+.legend .part { flex: none; font: 700 14px var(--mono); }
+.legend .dots { flex: 1; min-width: 12px; border-bottom: 2px dotted var(--line); transform: translateY(-4px); }
+/* Never shrinks: Servo shrinks a shrinkable item beside a growing one to nothing. */
+.legend .act { flex: none; color: var(--dim); text-align: right; }
+.legend .act small { margin-left: 8px; font-size: 12px; }
+html[data-look="retro"] .legend .no { border-radius: 0; }
+
+/* On a wide screen the page draws smaller, so a box face or a spread fits on one laptop screen.
+   The horizon keeps its own scale: a browser animating its waves off the main thread may slide
+   them by unzoomed lengths over a zoomed tile, so they jumped back each cycle. */
+@media (min-width: 1024px) {
+  html { --page-zoom: 0.85; zoom: var(--page-zoom); }
+  .horizon { zoom: calc(1 / var(--page-zoom)); }
+  /* Out of the zoom, the horizon reaches the cover's edges by the zoomed padding. */
+  .box-art .horizon { margin-left: calc(0px - var(--art-pad) * var(--page-zoom)); margin-right: calc(0px - var(--art-pad) * var(--page-zoom)); }
+}
+/* A taller screen draws it larger, up to unzoomed: each step's min-height holds the box
+   scene, down to the shelf's price tag, at that step's zoom. */
+@media (min-width: 1024px) and (min-height: 880px) { html { --page-zoom: 0.9; } }
+@media (min-width: 1024px) and (min-height: 920px) { html { --page-zoom: 0.95; } }
+@media (min-width: 1024px) and (min-height: 960px) { html { --page-zoom: 1; } }
+
+/* No header bar: the page opens on the box, and the nav hangs from the screen's top edge. */
+:root { --header-h: 0px; }
+.top { background: none; border-bottom: 0; }
+/* The nav as the booklet's index tabs: paper sticking out of the screen's right edge, each
+   name set along its tab, the section in view sticking out further with a teal band. */
+@media (min-width: 681px) {
+  .top nav {
+    position: fixed;
+    top: 50%;
+    right: 0;
+    z-index: 20;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    transform: translateY(-50%);
+  }
+  /* Each tab as long as its name: --len letters of the monospace face, plus the margins. */
+  .top nav a {
+    --tab: 30px;
+    position: relative;
+    width: var(--tab);
+    height: calc(var(--len) * 1ch + 28px);
+    margin: 0;
+    border: 0;
+    border-radius: 6px 0 0 6px;
+    background: var(--paper-grain), var(--sand-bg);
+    color: var(--sand-dim);
+    font-size: 14px;
+    box-shadow: -2px 2px 0 rgba(0, 0, 0, 0.2);
+    transition: width 0.1s steps(2);
+  }
+  .top nav a span { position: absolute; top: 50%; left: 50%; white-space: nowrap; transform: translate(-50%, -50%) rotate(90deg); }
+  .top nav a:hover { --tab: 34px; color: var(--sand-ink); }
+  .top nav a.current { --tab: 40px; color: var(--sand-ink); box-shadow: inset 4px 0 0 var(--sand-teal), -2px 2px 0 rgba(0, 0, 0, 0.2); }
+}
+/* On a narrow screen the menu's toggle floats in the top corner, as the theme dock does below. */
+@media (max-width: 680px) {
+  .top .tabs-menu { position: fixed; top: 12px; right: 16px; }
+  .top .tabs-menu .menu-toggle { background: var(--surface); box-shadow: 4px 4px 0 var(--drop); }
+}
+
+/* On a handheld's screen the dock shrinks to its swatch, sparing the text under it. */
+@media (max-width: 680px) {
+  .dock .theme-name { display: none; }
+  .dock-toggle { padding: 7px; }
+}
+
+@media (max-width: 860px) {
+  .back-grid, .spread, .regcard { grid-template-columns: minmax(0, 1fr); }
+  .box.front { grid-template-columns: 30px minmax(0, 1fr); }
+  .box-spine img { width: 20px; height: 20px; margin-left: -10px; }
+  .box-spine span { font-size: 11px; }
+  .spread::before, .spread::after { display: none; }
+  #manual .booklet { display: block; }
+  /* On a line of its own, so a row stays within a phone's width. */
+  .legend .act small { display: block; margin-left: 0; }
+  .page.left, .page.right { background: var(--grain), var(--bg); }
+  .page.right { border-top: 2px dashed var(--line); }
+  .page { padding: 22px 20px 54px; }
+  .page-no { left: 20px; }
+  .page.right .page-no { right: 20px; }
+  .notes-lines { position: static; height: 256px; }
+  .specs { grid-template-columns: minmax(0, 1fr); }
+  .specs-title { border-right: 0; border-bottom: 2px solid var(--line); }
+  .specs dl { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .specs dl div { border-bottom: 2px solid var(--line); }
+  .specs dl div:nth-child(even) { border-right: 0; }
+  .runs-on { width: 100%; }
+  .systems { min-width: 0; }
+  html[data-look="retro"] .box-art h1 { font-size: 32px; }
+  .regcard { padding: 24px 20px 24px 44px; }
+  .reg-side { align-items: flex-start; text-align: left; }
+  .reg-side .support-actions { justify-content: flex-start; }
+  .postmark { top: 0; right: 0; }
+}
