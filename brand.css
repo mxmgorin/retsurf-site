@@ -112,6 +112,7 @@
 :root,
 [data-theme="night"] {
   color-scheme: dark;
+  --scheme: night;
   --bg: #0d191e;
   --surface: #162227;
   --line: #222f35;
@@ -154,6 +155,7 @@
 /* The app's `dusk` theme. */
 [data-theme="dusk"] {
   color-scheme: dark;
+  --scheme: dusk;
   --bg: #171524;
   --surface: #201e2d;
   --line: #2d2b3b;
@@ -196,6 +198,7 @@
 /* The app's `sand` theme. */
 [data-theme="sand"] {
   color-scheme: light;
+  --scheme: sand;
   --bg: #e6dccb;
   --surface: #f1eadf;
   --line: #cfc2ab;
@@ -237,6 +240,7 @@
 @media (prefers-color-scheme: light) {
   :root:not([data-theme]) {
     color-scheme: light;
+    --scheme: sand;
     --bg: #e6dccb;
     --surface: #f1eadf;
     --line: #cfc2ab;
@@ -280,6 +284,7 @@
 /* The app's `woodgrain` theme. */
 [data-theme="woodgrain"] {
   color-scheme: dark;
+  --scheme: woodgrain;
   --bg: #1f1610;
   --surface: #271e18;
   --line: #342b24;
@@ -322,6 +327,7 @@
 /* The app's `surf` theme. */
 [data-theme="surf"] {
   color-scheme: dark;
+  --scheme: surf;
   --bg: #0d191e;
   --surface: #162227;
   --line: #015b57;
@@ -366,6 +372,7 @@
 /* The app's `dos` theme. */
 [data-theme="dos"] {
   color-scheme: dark;
+  --scheme: dos;
   --bg: #0000aa;
   --surface: #0000aa;
   --line: #00aaaa;
@@ -410,6 +417,7 @@
 /* The app's `amber` theme. */
 [data-theme="amber"] {
   color-scheme: dark;
+  --scheme: amber;
   --bg: #140c00;
   --surface: #261800;
   --line: #664600;
@@ -454,6 +462,7 @@
 /* The app's `green` theme. */
 [data-theme="green"] {
   color-scheme: dark;
+  --scheme: green;
   --bg: #031203;
   --surface: #062406;
   --line: #1a661a;

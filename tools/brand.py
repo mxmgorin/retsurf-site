@@ -605,7 +605,7 @@ def main():
         hover = mix(shared["teal"], (255, 255, 255), HOVER_LIGHTEN)
         # The alternating band: halfway from the page to its surfaces.
         band = tuple((a + b) // 2 for a, b in zip(p["background"], p["surface"]))
-        props = [f"color-scheme: {'light' if p['light'] else 'dark'}"]
+        props = [f"color-scheme: {'light' if p['light'] else 'dark'}", f"--scheme: {theme_id}"]
         props += [f"--{prop}: {hex_color(rgb)}" for prop, rgb in shared.items()]
         props += [f"--{prop}-rgb: {', '.join(map(str, shared[prop]))}" for prop in TRANSLUCENT]
         props += [f"--teal-hover: {hex_color(hover)}", f"--band: {hex_color(band)}", f"--sand: {hex_color(band_color)}"]

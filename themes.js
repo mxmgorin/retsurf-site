@@ -9,6 +9,7 @@ const menu = document.querySelector(".theme-menu");
 const label = menu.querySelector(".theme-name");
 const picks = [...menu.querySelectorAll("[data-theme-pick]")];
 const themeColor = document.querySelector('meta[name="theme-color"]');
+const shots = [...document.querySelectorAll('img[src*="images/shots/"]')];
 
 const show = () => {
   const current = root.dataset.theme ?? "";
@@ -18,7 +19,14 @@ const show = () => {
     pick.setAttribute("aria-checked", on);
     if (on) label.textContent = pick.textContent;
   }
-  if (themeColor) themeColor.content = getComputedStyle(root).getPropertyValue("--bg").trim();
+  const style = getComputedStyle(root);
+  if (themeColor) themeColor.content = style.getPropertyValue("--bg").trim();
+  // The app's screenshots in the scheme in force, the system's choice included.
+  const scheme = style.getPropertyValue("--scheme").trim();
+  for (const img of shots) {
+    const src = img.getAttribute("src").replace(/shots\/[^/]+\//, `shots/${scheme}/`);
+    if (scheme && src !== img.getAttribute("src")) img.setAttribute("src", src);
+  }
 };
 
 const remember = (key, value) => {
