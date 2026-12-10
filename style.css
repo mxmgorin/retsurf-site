@@ -86,6 +86,8 @@ h1 .accent { white-space: nowrap; }
 h2 { font-size: clamp(26px, 3.5vw, 36px); font-weight: 700; margin-bottom: 28px; }
 /* A shell prompt before each section title. */
 section h2::before { content: "> "; color: var(--teal); }
+/* A section's topic over its title. */
+.section-label { margin: 0 0 14px; }
 h3 { font-size: 22px; font-weight: 700; }
 
 .accent { color: var(--teal); }
@@ -460,7 +462,7 @@ figcaption { color: var(--dim); font: 13px/1.6 var(--mono); margin-top: 10px; }
   gap: 10px;
   margin-top: 24px;
 }
-.scheme-group { color: var(--dim); font: 12px var(--mono); text-transform: uppercase; letter-spacing: 0.08em; }
+.scheme-group, .section-label { color: var(--dim); font: 12px var(--mono); text-transform: uppercase; letter-spacing: 0.08em; }
 .scheme {
   display: flex;
   align-items: center;
