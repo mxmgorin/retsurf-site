@@ -319,15 +319,11 @@ h3 { font-size: 22px; font-weight: 700; }
   font-weight: 600;
 }
 
-/* The app's hint bar: key or button and action, dot-separated. */
-.hint-bar { color: var(--dim); font-size: 14px; margin: 12px 0 0; }
-.hint-bar span + span::before { content: "\00B7"; margin: 0 12px; }
-.hint-bar kbd { margin-right: 6px; }
 /* Each label is both a key and a pad button: the input in use shows its own, and a touch
    screen neither until a key or a button is pressed. */
 html[data-input="pad"] kbd.key, html:not([data-input="pad"]) kbd.pad { display: none; }
 @media (pointer: coarse) {
-  html:not([data-input]) kbd.key, html:not([data-input]) .hint-bar { display: none; }
+  html:not([data-input]) kbd.key { display: none; }
 }
 
 /* Link hints, drawn like the app's. */
