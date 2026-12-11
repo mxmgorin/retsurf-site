@@ -519,11 +519,12 @@
     <p>Built with <a href="https://servo.org/">Servo</a> and <a href="https://libsdl.org/">SDL2</a></p>
   </footer>
   <aside class="menu theme-menu dock" aria-label="Theme" hidden>
-    <button type="button" class="menu-toggle dock-toggle" aria-haspopup="true" aria-expanded="false"><span class="dock-swatch" aria-hidden="true"></span><span class="theme-name">Theme</span></button>
-    <div class="dock-panel">
+    <button type="button" class="menu-toggle dock-toggle" aria-haspopup="true" aria-expanded="false"><span class="dock-swatch" aria-hidden="true"></span><span class="dock-label" style="--len:5"><span>Theme</span></span></button>
+    <div class="dock-panel booklet">
+      <div class="page-head"><span>Color schemes</span><span class="theme-name">Theme</span></div>
       <div class="dock-row"><span class="scheme-group">Modern</span><button type="button" class="scheme" data-theme="night" data-theme-pick="night">Night</button><button type="button" class="scheme" data-theme="dusk" data-theme-pick="dusk">Dusk</button><button type="button" class="scheme" data-theme="sand" data-theme-pick="sand">Sand</button><button type="button" class="scheme" data-theme="woodgrain" data-theme-pick="woodgrain">Woodgrain</button></div>
       <div class="dock-row"><span class="scheme-group">Retro</span><button type="button" class="scheme" data-theme="surf" data-look="retro" data-theme-pick="surf">Surf</button><button type="button" class="scheme" data-theme="dos" data-look="retro" data-theme-pick="dos">DOS</button><button type="button" class="scheme" data-theme="amber" data-look="retro" data-theme-pick="amber">Amber</button><button type="button" class="scheme" data-theme="green" data-look="retro" data-theme-pick="green">Green</button></div>
-      <button type="button" class="dock-auto" data-theme-pick="">Auto</button>
+      <div class="dock-foot"><button type="button" class="dock-auto" data-theme-pick="">Auto</button><a class="dock-page" href="#themes">13</a></div>
     </div>
   </aside>
 </body>

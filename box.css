@@ -380,6 +380,7 @@ html[data-look="retro"] .console .boot-logo { font-size: 32px; }
 }
 .dock-toggle:hover, .dock-toggle[aria-expanded="true"] { border-color: var(--teal); }
 .dock-swatch { width: 14px; height: 14px; background: linear-gradient(var(--coral) 55%, var(--teal) 55%); }
+/* The schemes on a page of the booklet: running head, a row per look, Auto by the folio. */
 .dock-panel {
   position: absolute;
   left: 0;
@@ -388,16 +389,18 @@ html[data-look="retro"] .console .boot-logo { font-size: 32px; }
   gap: 10px;
   width: max-content;
   max-width: calc(100vw - 32px);
-  padding: 14px;
-  background: var(--surface);
-  border: 2px solid var(--line);
+  padding: 14px 18px;
+  background: var(--grain), var(--bg);
   box-shadow: 5px 5px 0 var(--drop);
 }
 .dock .menu-toggle[aria-expanded="false"] + .dock-panel { display: none; }
+.dock-panel .page-head { margin-bottom: 4px; }
 .dock-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .dock-row .scheme-group { width: 64px; }
+.dock-foot { display: flex; justify-content: space-between; align-items: baseline; margin-top: 4px; }
 .dock-auto { justify-self: start; padding: 0; border: 0; background: none; color: var(--dim); font: 12px var(--mono); cursor: pointer; }
 .dock-auto:hover, .dock-auto[aria-pressed="true"] { color: var(--teal); }
+.dock-page { color: var(--ink); font: 700 13px var(--mono); }
 
 /* The registration card: paper, punched along its left edge, a stamp in its corner. */
 #club { --hole: var(--bg); }
@@ -734,6 +737,29 @@ html[data-look="retro"] .legend .no { border-radius: 0; }
   .top nav a:hover { --tab: 34px; color: var(--sand-ink); }
   .top nav a.current { --tab: 40px; color: var(--sand-ink); box-shadow: inset 4px 0 0 var(--sand-teal), -2px 2px 0 rgba(0, 0, 0, 0.2); }
 }
+/* The theme dock as one more index tab, mirrored onto the left edge, its page opening beside
+   it. The swatch leads the name as both turn to read upward. */
+@media (min-width: 681px) {
+  .dock { left: 0; bottom: auto; top: 50%; transform: translateY(-50%); }
+  .dock-toggle {
+    --tab: 30px;
+    flex-direction: column-reverse;
+    width: var(--tab);
+    padding: 14px 0;
+    border: 0;
+    border-radius: 0 6px 6px 0;
+    background: var(--paper-grain), var(--sand-bg);
+    color: var(--sand-dim);
+    font: 14px var(--mono);
+    box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.2);
+    transition: width 0.1s steps(2);
+  }
+  .dock-label { position: relative; height: calc(var(--len) * 1ch); }
+  .dock-label span { position: absolute; top: 50%; left: 50%; white-space: nowrap; transform: translate(-50%, -50%) rotate(-90deg); }
+  .dock-toggle:hover { --tab: 34px; color: var(--sand-ink); }
+  .dock-toggle[aria-expanded="true"] { --tab: 40px; color: var(--sand-ink); box-shadow: inset -4px 0 0 var(--sand-teal), 2px 2px 0 rgba(0, 0, 0, 0.2); }
+  .dock-panel { left: 100%; bottom: auto; top: 50%; transform: translateY(-50%); }
+}
 /* On a narrow screen the menu's toggle floats in the top corner, as the theme dock does below. */
 @media (max-width: 680px) {
   .top .tabs-menu { position: fixed; top: 12px; right: 16px; }
@@ -742,7 +768,7 @@ html[data-look="retro"] .legend .no { border-radius: 0; }
 
 /* On a handheld's screen the dock shrinks to its swatch, sparing the text under it. */
 @media (max-width: 680px) {
-  .dock .theme-name { display: none; }
+  .dock-label { display: none; }
   .dock-toggle { padding: 7px; }
 }
 

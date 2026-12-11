@@ -7,8 +7,8 @@ deploys it. The page is laid out as a game's box, styled by `box.css` over `styl
 front with a handheld that plays the app (`console.js`), the back, the instruction booklet, the
 cartridges to download and a registration card. `tools/brand.py` redraws the hero's horizon, the
 shorelines and the section seam, with `brand.css`, from the app's banner in `../retsurf`;
-`brand.css` also carries the app's color schemes from its theme files, which the theme dock in
-the corner switches: Modern's Night, Dusk, Sand and Woodgrain, and Retro's Surf (the default),
+`brand.css` also carries the app's color schemes from its theme files, which the theme tab on the
+left edge switches: Modern's Night, Dusk, Sand and Woodgrain, and Retro's Surf (the default),
 DOS, Amber and Green, which bring the VGA face, box frames and the block logo over pixel waves.
 `images/shots/<scheme>/` holds the app's screenshots in each of those schemes, which the page
 swaps with the theme. `images/retsurf-og.png`, the link preview, is a 1200x630 screenshot of
