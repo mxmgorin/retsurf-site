@@ -25,6 +25,8 @@
   --card-line: #63666d;
   --pin-gold: #d9a93f;
 }
+/* A starburst sticker's outline, as a shop prints one. */
+:root { --starburst: polygon(50% 0, 61% 14%, 79% 9%, 81% 27%, 98% 33%, 89% 50%, 98% 67%, 81% 73%, 79% 91%, 61% 86%, 50% 100%, 39% 86%, 21% 91%, 19% 73%, 2% 67%, 11% 50%, 2% 33%, 19% 27%, 21% 9%, 39% 14%); }
 /* Everything past the store lies on the scheme's table; a Modern one shows its grain. */
 body { background: var(--art-table), var(--bg); }
 html:not([data-look="retro"]) body { background: var(--paper-grain), var(--art-table), var(--bg); }
@@ -309,7 +311,7 @@ html[data-look="retro"] .systems li { padding: 0 4px; letter-spacing: 0; }
   text-align: center;
   font: 700 12px/1.1 var(--mono);
   transform: rotate(12deg);
-  clip-path: polygon(50% 0, 61% 14%, 79% 9%, 81% 27%, 98% 33%, 89% 50%, 98% 67%, 81% 73%, 79% 91%, 61% 86%, 50% 100%, 39% 86%, 21% 91%, 19% 73%, 2% 67%, 11% 50%, 2% 33%, 19% 27%, 21% 9%, 39% 14%);
+  clip-path: var(--starburst);
 }
 .sticker:hover, .sticker:focus-visible { text-decoration: none; background: var(--teal); }
 .sticker b { display: block; font-size: 15px; }
@@ -603,6 +605,28 @@ html[data-look="retro"] .seascape > * { display: block; }
 .copy:nth-child(5n + 2) { --tilt: -7deg; --dx: -16px; }
 .copy:nth-child(7n + 4) { --tilt: 2deg; --dx: 22px; --dy: -16px; }
 .copy:hover, .copy:focus-within { z-index: 1; transform: translate(var(--dx, 0px), calc(var(--dy, 0px) - 8px)); }
+/* The copy for the visitor's system lies straight, over the rest, a sticker on its corner. */
+.copy.yours { z-index: 1; --tilt: 0deg; }
+.copy.yours::after {
+  content: "Your\A system";
+  position: absolute;
+  top: -28px;
+  right: -18px;
+  display: grid;
+  place-content: center;
+  width: 84px;
+  height: 84px;
+  background: var(--coral);
+  color: var(--bg);
+  text-align: center;
+  text-transform: uppercase;
+  white-space: pre;
+  font: 700 12px/1.1 var(--mono);
+  transform: rotate(12deg);
+  clip-path: var(--starburst);
+}
+/* The VGA face keeps its single cell. */
+html[data-look="retro"] .copy.yours::after { font-size: 16px; }
 
 /* A strip of masking tape on the table, a section's name written on it, torn at both ends. */
 .tape {
@@ -1228,10 +1252,11 @@ html[data-look="retro"] .legend .no { border-radius: 0; }
   .back-shots figcaption { position: relative; bottom: auto; max-width: none; margin-top: -10px; }
 }
 /* Where the page at its zoom leaves no margin past the gutter, the copies keep within it: no
-   sideways offset and half the tilt. Follows the zoom steps above. */
+   sideways offset, half the tilt, the sticker tucked in. Follows the zoom steps above. */
 @media (max-width: 1023px), (max-width: 1113px) and (min-height: 920px) {
   .copy { transform: translateY(var(--dy, 0px)) rotate(calc(var(--tilt, 0deg) / 2)); }
   .copy:hover, .copy:focus-within { transform: translateY(calc(var(--dy, 0px) - 8px)); }
+  .copy.yours::after { right: -8px; }
 }
 /* In a single column the copies keep to it: no sideways offset, half the tilt and drop. */
 @media (max-width: 560px) {
