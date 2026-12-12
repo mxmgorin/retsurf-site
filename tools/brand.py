@@ -168,6 +168,9 @@ TEXT_CONTRAST, CONTROL_CONTRAST = 4.5, 3.0
 WARN_DARK, WARN_LIGHT = (0xe8, 0x73, 0x5a), (0xb4, 0x43, 0x2a)
 BUTTON_STEP, HOVER_STEP = (0.20, 0.04), (0.05, 0.06)
 SEA_TINT, SUN_TOP_LIFT = 0.3, 0.08
+# A light theme's mascot in cream plastic: shell, line, screen and face.
+PLASTIC_SHELL, PLASTIC_LINE = (0xdc, 0xd6, 0xc8), (0x8c, 0x87, 0x7b)
+PLASTIC_SCREEN, PLASTIC_FACE = (0x4d, 0x53, 0x63), (0x5c, 0xe1, 0xcc)
 LIGHT_FROM = 0.6
 LIFT_STEP = 0.01
 
@@ -213,7 +216,15 @@ ROLES = [
     ("brand.sea", lambda r, light: tint(r["surface"], r["accent"], SEA_TINT), None),
     ("brand.sun_top", lambda r, light: lighten(r["brand.warm"], SUN_TOP_LIFT), None),
     ("brand.sun_bottom", "accent", None),
+    ("brand.mascot", lambda r, light: PLASTIC_SHELL if light else r["ink"], None),
+    ("brand.mascot_line", lambda r, light: PLASTIC_LINE if light else r["brand.mascot"], None),
+    ("brand.mascot_screen", lambda r, light: PLASTIC_SCREEN if light else r["background"], None),
+    ("brand.mascot_face", lambda r, light: PLASTIC_FACE if light else r["accent"], None),
 ]
+# The banner draws its mascot apart from the colors in RECOLORED, in a light theme's
+# plastic, as the app's own drawn colors do; each is swapped for the theme's role.
+MASCOT_DRAWN = {"brand.mascot": PLASTIC_SHELL, "brand.mascot_line": PLASTIC_LINE,
+                "brand.mascot_screen": PLASTIC_SCREEN, "brand.mascot_face": PLASTIC_FACE}
 
 
 def linear(c):
@@ -598,6 +609,7 @@ def main():
         swaps = {hex_color(night[f]): hex_color(p[f]) for f in RECOLORED}
         swaps[SAND] = hex_color(band_color)
         sun, sun_top, sun_h = sun_svg(p["sun_drop"], (hex_color(night["brand.sun_bottom"]), CORAL, hex_color(night["brand.sun_top"])))
+        swaps.update({hex_color(drawn): hex_color(p[role]) for role, drawn in MASCOT_DRAWN.items()})
         for key, svg in {**art, "sun": sun}.items():
             write(os.path.join(ART, folder, f"{key}.svg"), recolor(svg, swaps))
 
