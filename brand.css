@@ -467,50 +467,50 @@
   --art-pixel-sea: url("images/brand/amber/pixel-sea.svg");
 }
 
-/* The app's `green` theme. */
-[data-theme="green"] {
-  color-scheme: dark;
-  --scheme: green;
-  --bg: #031203;
-  --surface: #062406;
-  --line: #1a661a;
-  --keycap: #1a661a;
-  --ink: #b3ffb3;
-  --dim: #1f991f;
-  --teal: #33ff33;
-  --coral: #b3ffb3;
-  --frame: #33ff33;
-  --heading: #b3ffb3;
-  --on-accent: #031203;
-  --bg-rgb: 3, 18, 3;
-  --teal-rgb: 51, 255, 51;
-  --coral-rgb: 179, 255, 179;
-  --teal-hover: #4bff4b;
-  --band: #041b04;
-  --sand: #e1e0c9;
-  --sand-bg: #ebecdb;
-  --sand-surface: #d9d6bd;
-  --sand-line: #ccc8ac;
-  --sand-ink: #16171a;
-  --sand-dim: #5c5f66;
-  --sand-teal: #056a5d;
-  --sand-coral: #d06217;
-  --sun-y: 110.4px;
-  --sun-top: 16.65px;
-  --sun-h: 119.5px;
+/* The app's `dmg` theme. */
+[data-theme="dmg"] {
+  color-scheme: light;
+  --scheme: dmg;
+  --bg: #9bbc0f;
+  --surface: #8bac0f;
+  --line: #306230;
+  --keycap: #306230;
+  --ink: #0f380f;
+  --dim: #306230;
+  --teal: #306230;
+  --coral: #0f380f;
+  --frame: #0f380f;
+  --heading: #306230;
+  --on-accent: #9bbc0f;
+  --bg-rgb: 155, 188, 15;
+  --teal-rgb: 48, 98, 48;
+  --coral-rgb: 15, 56, 15;
+  --teal-hover: #497549;
+  --band: #93b40f;
+  --sand: #8bac0f;
+  --sand-bg: #8bac0f;
+  --sand-surface: #8bac0f;
+  --sand-line: #306230;
+  --sand-ink: #0f380f;
+  --sand-dim: #306230;
+  --sand-teal: #306230;
+  --sand-coral: #0f380f;
+  --sun-y: 96px;
+  --sun-top: 2.25px;
+  --sun-h: 133.9px;
   --sun-room: 0.00px;
-  --art-sun: url("images/brand/green/sun.svg");
-  --art-seam: url("images/brand/green/seam.svg");
-  --art-shore-top: url("images/brand/green/shore-top.svg");
-  --art-shore-bottom: url("images/brand/green/shore-bottom.svg");
-  --art-sea-back: url("images/brand/green/sea-back.svg");
-  --art-sea-mid: url("images/brand/green/sea-mid.svg");
-  --art-sea-front: url("images/brand/green/sea-front.svg");
-  --art-surfer: url("images/brand/green/surfer.svg");
-  --art-board: url("images/brand/green/board.svg");
-  --art-legs: url("images/brand/green/legs.svg");
-  --art-logo: url("images/brand/green/logo.svg");
-  --art-pixel-sea: url("images/brand/green/pixel-sea.svg");
+  --art-sun: url("images/brand/dmg/sun.svg");
+  --art-seam: url("images/brand/dmg/seam.svg");
+  --art-shore-top: url("images/brand/dmg/shore-top.svg");
+  --art-shore-bottom: url("images/brand/dmg/shore-bottom.svg");
+  --art-sea-back: url("images/brand/dmg/sea-back.svg");
+  --art-sea-mid: url("images/brand/dmg/sea-mid.svg");
+  --art-sea-front: url("images/brand/dmg/sea-front.svg");
+  --art-surfer: url("images/brand/dmg/surfer.svg");
+  --art-board: url("images/brand/dmg/board.svg");
+  --art-legs: url("images/brand/dmg/legs.svg");
+  --art-logo: url("images/brand/dmg/logo.svg");
+  --art-pixel-sea: url("images/brand/dmg/pixel-sea.svg");
 }
 
 /* Retro: the app's block logo over its pixel waves, which step a period per cycle. */

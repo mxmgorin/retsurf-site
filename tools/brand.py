@@ -39,7 +39,7 @@ CSS = os.path.join(SITE, "brand.css")
 # The site's themes: the app's color schemes, as the theme file and scheme id the app
 # spells in its config.
 THEMES = {"night": "modern", "dusk": "modern", "sand": "modern", "woodgrain": "modern",
-          "surf": "retro", "dos": "retro", "amber": "retro", "green": "retro"}
+          "surf": "retro", "dos": "retro", "amber": "retro", "dmg": "retro"}
 # The theme whose schemes wear the block logo.
 RETRO = "retro"
 BLOCK_LOGO = os.path.join("src", "ui", "brand", "block_logo.rs")
