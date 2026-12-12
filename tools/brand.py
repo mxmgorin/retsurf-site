@@ -42,7 +42,7 @@ THEMES = {"night": "modern", "dusk": "modern", "sand": "modern", "woodgrain": "m
           "surf": "retro", "dos": "retro", "amber": "retro", "green": "retro"}
 # The theme whose schemes wear the block logo.
 RETRO = "retro"
-BLOCK_LOGO = os.path.join("src", "ui", "block_logo.rs")
+BLOCK_LOGO = os.path.join("src", "ui", "brand", "block_logo.rs")
 # The art is drawn in SOURCE's colors and lives at images/brand/ itself, as the app's
 # brand SVGs are drawn in Night's; DEFAULT is the page without a picked theme.
 SOURCE, DEFAULT, AUTO_LIGHT = "night", "night", "sand"
@@ -611,6 +611,8 @@ def main():
         props += [f"--teal-hover: {hex_color(hover)}", f"--band: {hex_color(band)}", f"--sand: {hex_color(band_color)}"]
         props += [f"--sand-{prop}: {hex_color(rgb)}" for prop, rgb in band_colors.items()]
         props += [f"--sun-y: {SUN_Y + p['sun_drop'] * 2 * R:g}px", f"--sun-top: {sun_top:.2f}px", f"--sun-h: {sun_h:.1f}px"]
+        # A sun risen past the strip's top needs that much room above it.
+        props.append(f"--sun-room: {max(0.0, -sun_top):.2f}px")
         props += [f'--art-{key}: url("images/brand/{folder}{key}.svg")' for key in ["sun", *art]]
         if THEMES[name] == RETRO:
             logo, logo_size, sea_top = logo_svg(blocks, p)

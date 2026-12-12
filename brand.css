@@ -140,6 +140,7 @@
   --sun-y: 96px;
   --sun-top: 2.25px;
   --sun-h: 133.9px;
+  --sun-room: 0.00px;
   --art-sun: url("images/brand/sun.svg");
   --art-seam: url("images/brand/seam.svg");
   --art-shore-top: url("images/brand/shore-top.svg");
@@ -183,6 +184,7 @@
   --sun-y: 110.4px;
   --sun-top: 16.65px;
   --sun-h: 119.5px;
+  --sun-room: 0.00px;
   --art-sun: url("images/brand/dusk/sun.svg");
   --art-seam: url("images/brand/dusk/seam.svg");
   --art-shore-top: url("images/brand/dusk/shore-top.svg");
@@ -226,6 +228,7 @@
   --sun-y: 42px;
   --sun-top: -51.75px;
   --sun-h: 187.5px;
+  --sun-room: 51.75px;
   --art-sun: url("images/brand/sand/sun.svg");
   --art-seam: url("images/brand/sand/seam.svg");
   --art-shore-top: url("images/brand/sand/shore-top.svg");
@@ -268,6 +271,7 @@
     --sun-y: 42px;
     --sun-top: -51.75px;
     --sun-h: 187.5px;
+    --sun-room: 51.75px;
     --art-sun: url("images/brand/sand/sun.svg");
     --art-seam: url("images/brand/sand/seam.svg");
     --art-shore-top: url("images/brand/sand/shore-top.svg");
@@ -312,6 +316,7 @@
   --sun-y: 96px;
   --sun-top: 2.25px;
   --sun-h: 133.9px;
+  --sun-room: 0.00px;
   --art-sun: url("images/brand/woodgrain/sun.svg");
   --art-seam: url("images/brand/woodgrain/seam.svg");
   --art-shore-top: url("images/brand/woodgrain/shore-top.svg");
@@ -355,6 +360,7 @@
   --sun-y: 96px;
   --sun-top: 2.25px;
   --sun-h: 133.9px;
+  --sun-room: 0.00px;
   --art-sun: url("images/brand/surf/sun.svg");
   --art-seam: url("images/brand/surf/seam.svg");
   --art-shore-top: url("images/brand/surf/shore-top.svg");
@@ -400,6 +406,7 @@
   --sun-y: 96px;
   --sun-top: 2.25px;
   --sun-h: 133.9px;
+  --sun-room: 0.00px;
   --art-sun: url("images/brand/dos/sun.svg");
   --art-seam: url("images/brand/dos/seam.svg");
   --art-shore-top: url("images/brand/dos/shore-top.svg");
@@ -445,6 +452,7 @@
   --sun-y: 110.4px;
   --sun-top: 16.65px;
   --sun-h: 119.5px;
+  --sun-room: 0.00px;
   --art-sun: url("images/brand/amber/sun.svg");
   --art-seam: url("images/brand/amber/seam.svg");
   --art-shore-top: url("images/brand/amber/shore-top.svg");
@@ -490,6 +498,7 @@
   --sun-y: 110.4px;
   --sun-top: 16.65px;
   --sun-h: 119.5px;
+  --sun-room: 0.00px;
   --art-sun: url("images/brand/green/sun.svg");
   --art-seam: url("images/brand/green/seam.svg");
   --art-shore-top: url("images/brand/green/shore-top.svg");

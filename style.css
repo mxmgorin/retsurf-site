@@ -229,11 +229,13 @@ h3 { font-size: 22px; font-weight: 700; }
 .horizon {
   position: relative;
   overflow: hidden;
-  height: var(--horizon-h);
-  margin-top: 24px;
+  /* Room for a risen sun, grown upward over the gap so the layout holds. */
+  height: calc(var(--horizon-h) + var(--sun-room));
+  margin-top: calc(24px - var(--sun-room));
   background: linear-gradient(transparent 55%, var(--bg));
+  pointer-events: none;
 }
-.horizon > * { position: absolute; }
+.horizon > * { position: absolute; margin-top: var(--sun-room); }
 .sun { left: calc(50% + var(--sun-dx)); }
 .sea { top: 0; bottom: 0; right: 0; }
 .surfer { left: calc(50% + var(--surfer-dx)); }
