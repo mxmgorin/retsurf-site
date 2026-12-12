@@ -541,8 +541,8 @@ html[data-look="retro"] .console .boot-logo { font-size: 32px; }
 .page .also li::before { left: 0; }
 .page .also li + li { border-top-style: dotted; }
 /* Balanced spreads: three shots lead with a wide one, two stack. */
-.page .shots:not(.two) figure:first-child, .page .clips figure:first-child { grid-column: 1 / -1; }
-.page .shots.two { grid-template-columns: minmax(0, 1fr); }
+.page .shots:not(.two) figure:first-child { grid-column: 1 / -1; }
+.page .shots.two, .page .clips { grid-template-columns: minmax(0, 1fr); }
 /* The blank page at the back, ruled down to its folio for the owner's notes. */
 .notes-lines {
   position: absolute;
