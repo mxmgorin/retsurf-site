@@ -59,7 +59,7 @@
         <div class="box front">
           <div class="box-spine" aria-hidden="true"><img src="retsurf.svg" alt="" width="30" height="30"><span>retsurf &middot; gamepad-first web browser</span></div>
           <div class="box-face">
-          <div class="box-band"><span>Gamepad-first web browser</span><span>Handhelds &middot; phones &middot; e-readers &middot; desktops</span></div>
+          <div class="box-band"><span>Gamepad-first web browser</span><span class="dot-list"><span>Handhelds</span> <span>phones</span> <span>e-readers</span> <span>desktops</span></span></div>
           <div class="hero box-art">
       <div class="wrap hero-grid">
         <div class="hero-text">
@@ -154,10 +154,10 @@
                 <li>Blocks ads and trackers<span>And sends no telemetry.</span></li>
               </ul>
               <ul class="platforms">
-        <li><span class="device handheld" aria-hidden="true"></span><span><strong>Handhelds</strong><small>PortMaster &middot; OnionOS &middot; more</small></span></li>
-        <li><span class="device phone" aria-hidden="true"></span><span><strong>Android</strong><small>APK &middot; arm64</small></span></li>
-        <li><span class="device reader" aria-hidden="true"></span><span><strong>Kindle</strong><small>jailbroken &middot; KUAL</small></span></li>
-        <li><span class="device desktop" aria-hidden="true"></span><span><strong>Desktop</strong><small>Linux &middot; Windows &middot; macOS</small></span></li>
+        <li><span class="device handheld" aria-hidden="true"></span><span><strong>Handhelds</strong><small class="dot-list"><span>PortMaster</span> <span>OnionOS</span> <span>more</span></small></span></li>
+        <li><span class="device phone" aria-hidden="true"></span><span><strong>Android</strong><small class="dot-list"><span>APK</span> <span>arm64</span></small></span></li>
+        <li><span class="device reader" aria-hidden="true"></span><span><strong>Kindle</strong><small class="dot-list"><span>jailbroken</span> <span>KUAL</span></small></span></li>
+        <li><span class="device desktop" aria-hidden="true"></span><span><strong>Desktop</strong><small class="dot-list"><span>Linux</span> <span>Windows</span> <span>macOS</span></small></span></li>
       </ul>
             </div>
           </div>
@@ -306,7 +306,7 @@
             <li><span class="no">13</span><span class="part">R2</span><span class="dots"></span><span class="act">Zoom in</span></li>
           </ol>
         </div>
-        <p class="note">Select + L1 / R1 switch tabs &middot; Start + L1 / R1 close or open a tab &middot; L2 + R2 reset zoom &middot; Select + Start quit. Every button can be rebound.</p>
+        <p class="note">Select + L1 / R1 switch tabs&nbsp;&middot; Start + L1 / R1 close or open a tab&nbsp;&middot; L2 + R2 reset zoom&nbsp;&middot; Select + Start quit. Every button can be rebound.</p>
             <span class="page-no">5</span>
           </article>
           <article class="page right" id="input">
@@ -427,15 +427,19 @@
             <p>Pick a scheme:</p>
             <div class="schemes" role="group" aria-label="Color scheme">
               <span class="scheme-group">Modern</span>
-              <button type="button" class="scheme" data-theme="night" data-theme-pick="night">Night</button>
-              <button type="button" class="scheme" data-theme="dusk" data-theme-pick="dusk">Dusk</button>
-              <button type="button" class="scheme" data-theme="sand" data-theme-pick="sand">Sand</button>
-              <button type="button" class="scheme" data-theme="woodgrain" data-theme-pick="woodgrain">Woodgrain</button>
+              <div class="scheme-row">
+                <button type="button" class="scheme" data-theme="night" data-theme-pick="night">Night</button>
+                <button type="button" class="scheme" data-theme="dusk" data-theme-pick="dusk">Dusk</button>
+                <button type="button" class="scheme" data-theme="sand" data-theme-pick="sand">Sand</button>
+                <button type="button" class="scheme" data-theme="woodgrain" data-theme-pick="woodgrain">Woodgrain</button>
+              </div>
               <span class="scheme-group">Retro</span>
-              <button type="button" class="scheme" data-theme="surf" data-look="retro" data-theme-pick="surf">Surf</button>
-              <button type="button" class="scheme" data-theme="dos" data-look="retro" data-theme-pick="dos">DOS</button>
-              <button type="button" class="scheme" data-theme="amber" data-look="retro" data-theme-pick="amber">Amber</button>
-              <button type="button" class="scheme" data-theme="dmg" data-look="retro" data-theme-pick="dmg">DMG</button>
+              <div class="scheme-row">
+                <button type="button" class="scheme" data-theme="surf" data-look="retro" data-theme-pick="surf">Surf</button>
+                <button type="button" class="scheme" data-theme="dos" data-look="retro" data-theme-pick="dos">DOS</button>
+                <button type="button" class="scheme" data-theme="amber" data-look="retro" data-theme-pick="amber">Amber</button>
+                <button type="button" class="scheme" data-theme="dmg" data-look="retro" data-theme-pick="dmg">DMG</button>
+              </div>
             </div>
           </div>
           <img class="spot-media" src="images/shots/night/start-page.png" alt="The start page in the color scheme picked" width="640" height="480">
@@ -537,7 +541,7 @@
 
   <footer class="wrap">
     <div class="slip">
-      <p>&copy; 2025-2026 <a href="https://github.com/mxmgorin">Maxim Gorin</a> &middot; retsurf is free software under <a href="https://github.com/mxmgorin/retsurf/blob/main/NOTICE">GPL-3.0-or-later</a> &middot; <a href="https://github.com/mxmgorin/retsurf/blob/main/TRADEMARKS.md">Trademarks</a> &middot; <a href="https://github.com/mxmgorin/retsurf/security/policy">Security</a></p>
+      <p>&copy; 2025-2026 <a href="https://github.com/mxmgorin">Maxim Gorin</a>&nbsp;&middot; retsurf is free software under <a href="https://github.com/mxmgorin/retsurf/blob/main/NOTICE">GPL-3.0-or-later</a>&nbsp;&middot; <a href="https://github.com/mxmgorin/retsurf/blob/main/TRADEMARKS.md">Trademarks</a>&nbsp;&middot; <a href="https://github.com/mxmgorin/retsurf/security/policy">Security</a></p>
       <p>Built with <a href="https://servo.org/">Servo</a> and <a href="https://libsdl.org/">SDL2</a></p>
     </div>
   </footer>

@@ -103,6 +103,17 @@ h3 { font-size: 22px; font-weight: 700; }
   }
 }
 
+/* A list run in a line, a middle dot between items: each item carries the dot before it, and
+   the dot a line starts with falls in a clipped strip. Its face must be monospace, and
+   --tracking must hold its letter-spacing. */
+.dot-list {
+  --dot-w: calc(2 * (1ch + var(--tracking, 0px)));
+  margin-left: calc(0px - var(--dot-w));
+  clip-path: inset(-1em -1em -1em var(--dot-w));
+}
+.dot-list > * { display: inline-block; }
+.dot-list > *::before { content: "\00b7\00a0"; }
+
 /* Header */
 
 /* Sticky, so its tabs can mark the section in view. */
@@ -558,11 +569,13 @@ figcaption { color: var(--dim); font: 13px/1.6 var(--mono); margin-top: 10px; }
    underlined in its accent, as the app marks a tab. */
 .schemes {
   display: grid;
-  grid-template-columns: max-content repeat(4, max-content);
+  grid-template-columns: max-content minmax(0, 1fr);
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   margin-top: 24px;
 }
+/* A look's schemes beside its name, wrapping within their column. */
+.scheme-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .scheme-group, .section-label { color: var(--dim); font: 12px var(--mono); text-transform: uppercase; letter-spacing: 0.08em; }
 .scheme {
   display: flex;
@@ -619,7 +632,8 @@ section.wrap + section.wrap { background: var(--art-seam) top center repeat-x; }
   transform: rotate(-45deg);
 }
 .also strong { color: var(--ink); font-weight: 500; }
-.also span { grid-column: 1; color: var(--dim); font-size: 14px; }
+/* Under the name and its value both: only the name's row shares its width with the value. */
+.also span { grid-column: 1 / -1; color: var(--dim); font-size: 14px; }
 .also code {
   grid-column: 2;
   grid-row: 1;
@@ -707,8 +721,6 @@ footer p { margin: 0 0 6px; }
   .hero { --sun-dx: var(--sun-narrow); --surfer-dx: var(--surfer-narrow); }
   .spot { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .spot:nth-of-type(even) .spot-media { order: 0; }
-  .schemes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .scheme-group { grid-column: 1 / -1; }
   .shots, .clips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .platforms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .platforms li:nth-child(odd) { padding-left: 0; border-left: 0; }
@@ -782,7 +794,8 @@ html[data-look="retro"] body::after {
     radial-gradient(ellipse at center, transparent 60%, rgba(0, 0, 0, 0.14));
 }
 /* The face has one weight, and blurs between its cell's multiples. */
-html[data-look="retro"] body * { font-size: 16px; font-weight: 400; }
+/* SVG text keeps its drawing's sizes; :where adds no specificity for the sizes below to beat. */
+html[data-look="retro"] body :where(:not(svg *)) { font-size: 16px; font-weight: 400; }
 html[data-look="retro"] h1, html[data-look="retro"] .lost .code { font-size: 48px; }
 html[data-look="retro"] h2, html[data-look="retro"] .brand { font-size: 32px; }
 html[data-look="retro"] h3, html[data-look="retro"] .more strong { color: var(--heading); }
