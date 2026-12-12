@@ -311,7 +311,7 @@ html[data-look="retro"] .systems li { padding: 0 4px; letter-spacing: 0; }
   transform: rotate(12deg);
   clip-path: polygon(50% 0, 61% 14%, 79% 9%, 81% 27%, 98% 33%, 89% 50%, 98% 67%, 81% 73%, 79% 91%, 61% 86%, 50% 100%, 39% 86%, 21% 91%, 19% 73%, 2% 67%, 11% 50%, 2% 33%, 19% 27%, 21% 9%, 39% 14%);
 }
-.sticker:hover { text-decoration: none; background: var(--teal); }
+.sticker:hover, .sticker:focus-visible { text-decoration: none; background: var(--teal); }
 .sticker b { display: block; font-size: 15px; }
 
 /* The back: framed shots tagged with callouts, the selling points, then specs and fine print. */
@@ -523,7 +523,7 @@ html[data-look="retro"] .console .boot-logo { font-size: 32px; }
 .cover-page .cover-band { position: absolute; left: 0; right: 0; bottom: 0; height: 18px; background: var(--teal); }
 .toc { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; font-size: 15px; }
 .toc a { display: flex; align-items: baseline; gap: 8px; color: var(--ink); }
-.toc a:hover { text-decoration: none; color: var(--teal); }
+.toc a:hover, .toc a:focus-visible { text-decoration: none; color: var(--teal); }
 .toc .dots { flex: 1; border-bottom: 2px dotted var(--line); transform: translateY(-4px); }
 .toc b { font-family: var(--mono); }
 /* A block set at the foot of its page, over the folio. The page turns flex to push it down,
@@ -780,7 +780,7 @@ footer { padding-bottom: 56px; }
   box-shadow: 4px 4px 0 var(--drop);
   cursor: pointer;
 }
-.dock-toggle:hover, .dock-toggle[aria-expanded="true"] { border-color: var(--teal); }
+.dock-toggle:hover, .dock-toggle:focus-visible, .dock-toggle[aria-expanded="true"] { border-color: var(--teal); }
 .dock-swatch { width: 14px; height: 14px; background: linear-gradient(var(--coral) 55%, var(--teal) 55%); }
 /* The schemes on a page of the booklet: running head, a row per look, Auto by the folio. */
 .dock-panel {
@@ -801,7 +801,7 @@ footer { padding-bottom: 56px; }
 .dock-row .scheme-group { width: 64px; }
 .dock-foot { display: flex; justify-content: space-between; align-items: baseline; margin-top: 4px; }
 .dock-auto { justify-self: start; padding: 0; border: 0; background: none; color: var(--dim); font: 12px var(--mono); cursor: pointer; }
-.dock-auto:hover, .dock-auto[aria-pressed="true"] { color: var(--teal); }
+.dock-auto:hover, .dock-auto:focus-visible, .dock-auto[aria-pressed="true"] { color: var(--teal); }
 .dock-page { color: var(--ink); font: 700 13px var(--mono); }
 
 /* The registration card: paper, punched along its left edge, a stamp in its corner. */
@@ -837,9 +837,9 @@ footer { padding-bottom: 56px; }
 .reg-sub { margin: 4px 0 20px; color: var(--dim); font: 12px var(--mono); text-transform: uppercase; letter-spacing: 0.12em; }
 .reg-boxes { margin: 0 0 22px; padding: 0; list-style: none; display: grid; gap: 12px; }
 .reg-boxes a { display: flex; align-items: baseline; gap: 12px; color: var(--ink); }
-.reg-boxes a:hover { text-decoration: none; }
+.reg-boxes a:hover, .reg-boxes a:focus-visible { text-decoration: none; }
 .reg-boxes .tick { flex: none; width: 18px; height: 18px; border: 2px solid var(--ink); transform: translateY(3px); }
-.reg-boxes a:hover .tick { background: linear-gradient(45deg, transparent 42%, var(--teal) 42% 58%, transparent 58%), linear-gradient(-45deg, transparent 42%, var(--teal) 42% 58%, transparent 58%); }
+.reg-boxes a:hover .tick, .reg-boxes a:focus-visible .tick { background: linear-gradient(45deg, transparent 42%, var(--teal) 42% 58%, transparent 58%), linear-gradient(-45deg, transparent 42%, var(--teal) 42% 58%, transparent 58%); }
 .reg-boxes b { font-family: var(--mono); }
 .reg-boxes span { color: var(--dim); }
 .reg-fields { display: grid; grid-template-columns: auto 1fr; gap: 14px 10px; align-items: end; color: var(--dim); font: 12px var(--mono); text-transform: uppercase; letter-spacing: 0.1em; }
@@ -847,7 +847,7 @@ footer { padding-bottom: 56px; }
 .reg-side { position: relative; display: flex; flex-direction: column; align-items: flex-end; gap: 14px; }
 .reg-side p { margin: 0; color: var(--dim); font-size: 14px; max-width: 26em; }
 .regcard .button { background: none; border-color: var(--ink); color: var(--ink); box-shadow: 4px 4px 0 var(--line); }
-.regcard .button:hover { background: rgba(0, 0, 0, 0.06); }
+.regcard .button:hover, .regcard .button:focus-visible { background: rgba(0, 0, 0, 0.06); }
 .reg-side .support-actions { flex-direction: row; flex-wrap: wrap; justify-content: flex-end; }
 /* A postage stamp: its perforation is a dotted border in the card's own paper color. */
 .stamp {
@@ -866,7 +866,7 @@ footer { padding-bottom: 56px; }
   text-transform: uppercase;
   transform: rotate(3deg);
 }
-.stamp:hover { text-decoration: none; }
+.stamp:hover, .stamp:focus-visible { text-decoration: none; }
 .stamp .heart { --cell: 6px; color: var(--bg); margin: 0; }
 .stamp b { font-size: 20px; letter-spacing: 0; }
 .postmark {
@@ -914,6 +914,8 @@ footer { padding-bottom: 56px; }
   width: min(calc(var(--grid-w) * 1px), 100%);
   outline: none;
 }
+/* Keyboard focus rings it all the same. */
+.console:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; }
 /* Height from width at the design grid's ratio; Servo ignores aspect-ratio on a box of only
    positioned parts. */
 .console::before { content: ""; display: block; padding-top: calc(var(--grid-h) / var(--grid-w) * 100%); }
@@ -1136,7 +1138,7 @@ html[data-look="retro"] .legend .no { border-radius: 0; }
     transition: width 0.1s steps(2);
   }
   .top nav a span { position: absolute; top: 50%; left: 50%; white-space: nowrap; transform: translate(-50%, -50%) rotate(90deg); }
-  .top nav a:hover { --tab: 34px; color: var(--sand-ink); }
+  .top nav a:hover, .top nav a:focus-visible { --tab: 34px; color: var(--sand-ink); }
   .top nav a.current { --tab: 40px; color: var(--sand-ink); box-shadow: inset 4px 0 0 var(--sand-teal), -2px 2px 0 rgba(0, 0, 0, 0.2); }
 }
 /* The theme dock as one more index tab, mirrored onto the left edge, its page opening beside
@@ -1158,7 +1160,7 @@ html[data-look="retro"] .legend .no { border-radius: 0; }
   }
   .dock-label { position: relative; height: calc(var(--len) * 1ch); }
   .dock-label span { position: absolute; top: 50%; left: 50%; white-space: nowrap; transform: translate(-50%, -50%) rotate(-90deg); }
-  .dock-toggle:hover { --tab: 34px; color: var(--sand-ink); }
+  .dock-toggle:hover, .dock-toggle:focus-visible { --tab: 34px; color: var(--sand-ink); }
   .dock-toggle[aria-expanded="true"] { --tab: 40px; color: var(--sand-ink); box-shadow: inset -4px 0 0 var(--sand-teal), 2px 2px 0 rgba(0, 0, 0, 0.2); }
   .dock-panel { left: 100%; bottom: auto; top: 50%; transform: translateY(-50%); }
 }

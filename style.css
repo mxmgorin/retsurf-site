@@ -56,7 +56,10 @@ body {
 }
 
 a { color: var(--teal); text-decoration: none; }
-a:hover { text-decoration: underline; }
+a:hover, a:focus-visible { text-decoration: underline; }
+/* Keyboard and gamepad focus: a square ring in the accent. Every hover state lists
+   :focus-visible beside :hover, so focus shows it too. */
+:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
 
 img { max-width: 100%; height: auto; display: block; }
 
@@ -146,7 +149,7 @@ h3 { font-size: 22px; font-weight: 700; }
   border-bottom: 2px solid transparent;
   color: var(--dim);
 }
-.top nav a:hover, .top nav a.current { color: var(--ink); border-bottom-color: var(--teal); text-decoration: none; }
+.top nav a:hover, .top nav a:focus-visible, .top nav a.current { color: var(--ink); border-bottom-color: var(--teal); text-decoration: none; }
 
 /* Header menus: a toggle over a list, which shows while the toggle is expanded. */
 .menu { position: relative; align-self: center; }
@@ -161,7 +164,7 @@ h3 { font-size: 22px; font-weight: 700; }
   font: 14px var(--mono);
   cursor: pointer;
 }
-.menu-toggle:hover, .menu-toggle[aria-expanded="true"] { color: var(--ink); border-color: var(--teal); }
+.menu-toggle:hover, .menu-toggle:focus-visible, .menu-toggle[aria-expanded="true"] { color: var(--ink); border-color: var(--teal); }
 
 /* The tabs' menu holds them on the header's full height; its toggle is for narrow screens. */
 .tabs-menu { display: flex; align-self: stretch; }
@@ -295,9 +298,9 @@ h3 { font-size: 22px; font-weight: 700; }
   background: rgba(var(--bg-rgb), 0.6);
 }
 /* The app's selection: a teal wash ringed by solid teal. */
-.button:hover { text-decoration: none; border-color: var(--teal); background: rgba(var(--teal-rgb), 0.18); }
+.button:hover, .button:focus-visible { text-decoration: none; border-color: var(--teal); background: rgba(var(--teal-rgb), 0.18); }
 .button.primary { background: var(--teal); border-color: var(--teal); color: var(--bg); box-shadow: 4px 4px 0 rgba(var(--coral-rgb), 0.65); }
-.button.primary:hover { background: var(--teal-hover); }
+.button.primary:hover, .button.primary:focus-visible { background: var(--teal-hover); }
 .button:active { transform: translate(4px, 4px); box-shadow: none; }
 /* The key or pad button that presses it, labelled as the app labels its actions. */
 .button kbd { margin-right: 10px; }
@@ -330,7 +333,7 @@ h3 { font-size: 22px; font-weight: 700; }
   padding-left: 7px;
 }
 .badge.filled { display: inline-flex; }
-.badge:hover { text-decoration: none; border-color: var(--teal); }
+.badge:hover, .badge:focus-visible { text-decoration: none; border-color: var(--teal); }
 .badge b {
   padding: 0 7px;
   background: var(--teal);
@@ -497,7 +500,7 @@ button.button { cursor: pointer; line-height: inherit; }
   box-shadow: 5px 5px 0 var(--drop);
   color: var(--ink);
 }
-.more:hover { text-decoration: none; border-color: var(--teal); }
+.more:hover, .more:focus-visible { text-decoration: none; border-color: var(--teal); }
 .more strong { font-family: var(--display); font-size: 24px; }
 .more span { color: var(--dim); }
 .more .go { color: var(--teal); font-weight: 600; }
@@ -591,7 +594,7 @@ figcaption { color: var(--dim); font: 13px/1.6 var(--mono); margin-top: 10px; }
 }
 /* The sun over the sea, in the scheme's warm and accent. */
 .scheme::before { content: ""; width: 12px; height: 12px; background: linear-gradient(var(--coral) 55%, var(--teal) 55%); }
-.scheme:hover { border-color: var(--teal); }
+.scheme:hover, .scheme:focus-visible { border-color: var(--teal); }
 .scheme:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .scheme[aria-pressed="true"] { border-color: var(--teal); box-shadow: inset 0 -3px 0 var(--teal), 3px 3px 0 var(--drop); }
 .scheme[data-look="retro"] { font: 16px "PxPlus IBM VGA 8x16", ui-monospace, monospace; }
@@ -691,14 +694,13 @@ section.wrap + section.wrap { background: var(--art-seam) top center repeat-x; }
   font: 10px/34px var(--mono);
   text-align: center;
 }
-.compare:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
 
 .note { color: var(--dim); font-size: 15px; margin: 20px 0 0; }
 .note strong { color: var(--ink); }
 
 /* Cards lift on hover. */
 .more { transition: transform 0.08s steps(2), box-shadow 0.08s steps(2); }
-.more:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--drop); }
+.more:hover, .more:focus-visible { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--drop); }
 
 /* Footer */
 
@@ -754,7 +756,7 @@ footer p { margin: 0 0 6px; }
     border: 1px solid transparent;
     color: var(--ink);
   }
-  .top nav a:hover { background: rgba(var(--teal-rgb), 0.12); border-color: transparent; }
+  .top nav a:hover, .top nav a:focus-visible { background: rgba(var(--teal-rgb), 0.12); border-color: transparent; }
   .top nav a.current { background: rgba(var(--teal-rgb), 0.18); border-color: var(--teal); }
 }
 
@@ -811,7 +813,10 @@ html[data-look="retro"] .clips video { border-color: var(--frame); }
 
 html[data-look="retro"] .themes button:hover,
 html[data-look="retro"] .themes button.current,
-html[data-look="retro"] .button:hover { background: var(--teal); border-color: var(--teal); color: var(--on-accent); }
+html[data-look="retro"] .button:hover,
+html[data-look="retro"] .button:focus-visible { background: var(--teal); border-color: var(--teal); color: var(--on-accent); }
+/* A focused link in text, a contents row or a copy's label: the selection's solid bar. */
+html[data-look="retro"] :is(p, .toc, .copy-label) a:focus-visible { outline-offset: 0; background: var(--teal); color: var(--bg); text-decoration: none; }
 html[data-look="retro"] .theme-group-name { color: var(--heading); }
 html[data-look="retro"] .button.primary { box-shadow: 4px 4px 0 var(--drop); }
 
