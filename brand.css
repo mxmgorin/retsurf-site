@@ -13,7 +13,7 @@
 .sand::before { background: var(--art-shore-top) 0 100% repeat-x; }
 .sand::after { background: var(--art-shore-bottom) 0 0 repeat-x; }
 
-.hero {
+.hero, .seascape {
   --horizon-h: 208px;
   --sun-wide: -420px;
   --sun-narrow: -110px;

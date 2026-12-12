@@ -495,7 +495,7 @@ html[data-look="retro"] .receipt { text-shadow: none; }
 .page.right .page-head { flex-direction: row-reverse; }
 .page-no { position: absolute; bottom: 20px; left: 34px; color: var(--ink); font: 700 13px var(--mono); }
 .page.right .page-no { left: auto; right: 34px; }
-.page h2 { font-size: clamp(20px, 2.4vw, 26px); margin-bottom: 14px; }
+.page h2 { font-size: clamp(20px, 2.4vw, 26px); margin: 0 0 14px; }
 .page h2::before { content: none; }
 .page p { color: var(--dim); }
 .page p.section-lead { margin-top: 0; }
@@ -524,6 +524,28 @@ html[data-look="retro"] .console .boot-logo { font-size: 32px; }
 .toc a:hover { text-decoration: none; color: var(--teal); }
 .toc .dots { flex: 1; border-bottom: 2px dotted var(--line); transform: translateY(-4px); }
 .toc b { font-family: var(--mono); }
+/* A block set at the foot of its page, over the folio. The page turns flex to push it down,
+   so its blocks' margins must not rely on collapsing. */
+.page:has(> .foot) { display: flex; flex-direction: column; }
+.page > :has(+ .foot) { margin-bottom: 18px; }
+.page > .foot { margin-top: auto; }
+/* A tip, boxed as a game's booklet prints one. */
+.hint { padding: 10px 14px; border: 2px dashed var(--teal); color: var(--ink); font-size: 14px; }
+.hint b {
+  padding: 1px 6px;
+  background: var(--teal);
+  color: var(--bg);
+  font: 700 12px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+/* The hero's horizon in miniature: its sun, sea and surfer, standing still. */
+.seascape { position: relative; height: calc(var(--horizon-h) + var(--sun-room)); overflow: hidden; }
+.seascape > * { position: absolute; margin-top: var(--sun-room); animation: none; }
+.seascape .sun { left: calc(50% + var(--sun-narrow)); }
+.seascape .surfer { left: calc(50% + var(--surfer-narrow)); }
+/* Printed on the paper in every look: Retro swaps only the hero's sea. */
+html[data-look="retro"] .seascape > * { display: block; }
 /* A booklet's warning page: the caution box it opens with. */
 .caution {
   margin: 0 0 18px;
@@ -1159,6 +1181,8 @@ html[data-look="retro"] .legend .no { border-radius: 0; }
   #manual .booklet { display: block; }
   /* On a line of its own, so a row stays within a phone's width. */
   .legend .act small { display: block; margin-left: 0; }
+  /* Fills the page height a spread imposes, which one column does not. */
+  .seascape { display: none; }
   .page.left, .page.right { background: var(--grain), var(--bg); }
   .page.right { border-top: 2px dashed var(--line); }
   .page { padding: 22px 20px 54px; }

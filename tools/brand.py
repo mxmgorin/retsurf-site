@@ -770,7 +770,7 @@ def main():
 .sand::before {{ background: var(--art-shore-top) 0 100% repeat-x; }}
 .sand::after {{ background: var(--art-shore-bottom) 0 0 repeat-x; }}
 
-.hero {{
+.hero, .seascape {{
   --horizon-h: {HEIGHT}px;
   --sun-wide: {SUN_WIDE}px;
   --sun-narrow: {SUN_NARROW}px;
