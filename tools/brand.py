@@ -16,6 +16,10 @@ worked out by the same rules the app uses.
 A Retro theme also gets the app's block logo and its pixel waves, drawn from the app's
 patterns in each scheme's own colors, for the hero to show in place of the sea.
 
+Each theme also gets two tiles the page repeats: the store's pegboard in its surface, and
+the table the rest of the page lies on, a surface of its own drawn in its colors. Their
+random strokes come from fixed seeds, so a rerun draws them the same.
+
 Each sea layer is one tile wide and scrolls right by exactly one tile per cycle, so it
 loops without a seam. The surfer stays put and rides the front wave: its keyframes sample
 that wave's height and slope under it over one cycle. Tiles are anchored to the page
@@ -25,6 +29,7 @@ offset is the wide one less a whole tile, so one set of keyframes serves both.
 
 import math
 import os
+import random
 import re
 import sys
 import tomllib
@@ -384,8 +389,9 @@ def runs(cells):
     return out
 
 
-def rect(x, y, w, h, color):
-    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{color}"/>'
+def rect(x, y, w, h, color, opacity=None):
+    alpha = "" if opacity is None else f' fill-opacity="{opacity}"'
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{color}"{alpha}/>'
 
 
 def logo_svg(b, p):
@@ -478,6 +484,243 @@ def hex_color(rgb):
 def mix(rgb, toward, share):
     """`rgb` moved `share` of the way to `toward`, channel by channel."""
     return tuple(round(c + (t - c) * share) for c, t in zip(rgb, toward))
+
+
+BLACK, WHITE = (0, 0, 0), (255, 255, 255)
+SHADOW, GLINT = hex_color(BLACK), hex_color(WHITE)
+
+# The store's pegboard: holes HOLE_PITCH apart, HOLE_R in radius; a Modern one sits in a lit
+# rim HOLE_RIM wide. The shares of black and white the hole and the rim mix in.
+HOLE_PITCH, HOLE_R, HOLE_RIM = 26, 3, 1
+HOLE_DARK, RIM_LIGHT = 0.45, 0.06
+
+# A Retro table draws in squares this many CSS px wide, half the hero's pixel.
+TABLE_PIXEL = PIXEL // 2
+
+# Wood: a tile WOOD_W wide, planks WOOD_PLANK tall, each plank's tone and its end joint (as
+# a share of the width) in turn; grain lines per plank, sampled every WOOD_STEP.
+WOOD_W, WOOD_PLANK, WOOD_STEP = 960, 120, 8
+WOOD_TONES = [(WHITE, 0.04), (BLACK, 0.12), (WHITE, 0.015), (BLACK, 0.06)]
+WOOD_JOINTS = [0.0, 0.43, 0.75, 0.19]
+WOOD_GRAIN = 9
+# A plank's seam and end joint in black, the seam lit below in white, at these opacities.
+SEAM_DARK, SEAM_LIGHT = 0.4, 0.06
+
+# Kraft paper: its tan, the background's share toward the hairline then toward the warm;
+# fibers in a tile, spread around the horizontal by KRAFT_SPREAD radians.
+KRAFT_TILE, KRAFT_FIBERS, KRAFT_SPREAD = 320, 360, 0.35
+KRAFT_HAIRLINE, KRAFT_WARM = 0.55, 0.1
+
+# Cutting mat: a fine grid MAT_MINOR apart and a coarse one a tile apart, at their opacities,
+# with a cross of arm MAT_ARM in each cell's middle.
+MAT_TILE, MAT_MINOR, MAT_ARM = 200, 40, 5
+MAT_FINE, MAT_COARSE = 0.5, 0.35
+
+# Rug: diamonds a tile across, every other one filled RUG_INSET in from the lattice; knots
+# RUG_KNOT in radius at its crossings, crosses of arm RUG_ARM, the lattice's opacity.
+RUG_TILE, RUG_INSET, RUG_KNOT, RUG_ARM = 96, 10, 2.5, 7
+RUG_LATTICE = 0.16
+
+# Arcade carpet: a tile ARCADE_CELLS shapes square, each in a cell of its own, at TABLE_PIXEL
+# twice over; shapes are bitmaps, turned a random quarter.
+ARCADE_CELLS, ARCADE_CELL, ARCADE_OPACITY = 5, 14, 0.45
+ARCADE_SHAPES = [
+    ["#...#...#", ".#.#.#.#.", "..#...#.."],
+    ["....#....", "...#.#...", "..#...#..", ".#.....#.", "#########"],
+    ["..###..", ".#...#.", "#.....#", "#.....#", "#.....#", ".#...#.", "..###.."],
+    ["..#..", "..#..", "#####", "..#..", "..#.."],
+    ["...##", "..##.", ".####", ".##..", "##..."],
+    ["##", "##"],
+]
+ARCADE_INKS = ["accent", "brand.warm", "heading", "brand.mid_wave"]
+
+# The VGA face's light shade glyph: rows of one lit pixel in four, offset in turn.
+SHADE_GLYPH = ["..#...#.", "#...#..."]
+SHADE_OPACITY = 0.45
+
+# Fanfold paper: bands FANFOLD_BAND tall, every other one FANFOLD_BAR toward the surface,
+# FANFOLD_PAIRS pairs to a page; each page's top a perforated fold over a shade.
+FANFOLD_BAND, FANFOLD_PAIRS, FANFOLD_DASH, FANFOLD_GAP = 48, 6, 6, 4
+FANFOLD_BAR, FOLD_SHADE = 0.55, 0.5
+
+# A handheld RPG's floor tile: two boards split by a joint, a gap under each and a nail at
+# each end; '.' is the background, '-' the surface and '#' the border.
+FLOOR_TILE = [
+    "...........-....",
+    "...........-....",
+    ".#.........-.#..",
+    "...........-....",
+    "...........-....",
+    "...........-....",
+    "...........-....",
+    "----------------",
+    "...-............",
+    "...-............",
+    "...-.#.......#..",
+    "...-............",
+    "...-............",
+    "...-............",
+    "...-............",
+    "----------------",
+]
+FLOOR_ROLES = {".": "background", "-": "surface", "#": "border"}
+
+
+def tile_svg(w, h, shapes, crisp=False):
+    """An SVG tile `w` by `h` of `shapes`, with crisp edges for pixel art; returns the SVG."""
+    edges = ' shape-rendering="crispEdges"' if crisp else ""
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}"{edges}>'
+            f'{"".join(shapes)}</svg>\n')
+
+
+def pixels(cells, unit):
+    """`cells`, a color by (x, y), as rects `unit` px square, a row's runs merged."""
+    return [rect(x * unit, y * unit, w * unit, h * unit, c) for x, y, w, h, c in runs(cells)]
+
+
+def wall_svg(p, retro):
+    """One cell of the store's pegboard in palette `p`'s surface: a round hole in a lit rim,
+    or a square one in a Retro scheme's darkest role apart from the surface; returns the SVG."""
+    c, surface = HOLE_PITCH / 2, p["surface"]
+    shapes = [rect(0, 0, HOLE_PITCH, HOLE_PITCH, hex_color(surface))]
+    if retro:
+        hole = p["field"] if p["field"] != surface else p["border"]
+        shapes.append(rect(c - HOLE_R, c - HOLE_R, 2 * HOLE_R, 2 * HOLE_R, hex_color(hole)))
+    else:
+        shapes.append(f'<circle cx="{c}" cy="{c}" r="{HOLE_R + HOLE_RIM}" fill="{hex_color(mix(surface, WHITE, RIM_LIGHT))}"/>')
+        shapes.append(f'<circle cx="{c}" cy="{c}" r="{HOLE_R}" fill="{hex_color(mix(surface, BLACK, HOLE_DARK))}"/>')
+    return tile_svg(HOLE_PITCH, HOLE_PITCH, shapes, crisp=retro)
+
+
+def wood_svg(p):
+    """Planks in palette `p`'s background, each a shade apart, with grain, a knot and end
+    joints staggered from plank to plank; returns the SVG."""
+    rnd = random.Random("wood")
+    shapes = []
+    for i, ((toward, share), joint) in enumerate(zip(WOOD_TONES, WOOD_JOINTS)):
+        top = i * WOOD_PLANK
+        shapes.append(rect(0, top, WOOD_W, WOOD_PLANK, hex_color(mix(p["background"], toward, share))))
+        for _ in range(WOOD_GRAIN):
+            y, amp = top + rnd.uniform(4, WOOD_PLANK - 6), rnd.uniform(0.5, 2.5)
+            k, ph = rnd.randint(1, 3), rnd.uniform(0, 2 * math.pi)
+            d = polyline(lambda x: y + amp * math.sin(2 * math.pi * k * x / WOOD_W + ph), 0, WOOD_W, WOOD_STEP)
+            ink, alpha = (SHADOW, rnd.uniform(0.08, 0.18)) if rnd.random() < 0.7 else (GLINT, rnd.uniform(0.03, 0.06))
+            shapes.append(f'<path d="{d}" fill="none" stroke="{ink}" stroke-opacity="{alpha:.3f}" stroke-width="{rnd.choice([1, 1, 2])}"/>')
+        shapes.append(rect(round(joint * WOOD_W), top, 3, WOOD_PLANK, SHADOW, SEAM_DARK))
+        shapes.append(rect(0, top + WOOD_PLANK - 3, WOOD_W, 2, SHADOW, SEAM_DARK))
+        shapes.append(rect(0, top + WOOD_PLANK - 1, WOOD_W, 1, GLINT, SEAM_LIGHT))
+    cx, cy = rnd.uniform(WOOD_PLANK, WOOD_W - WOOD_PLANK), WOOD_PLANK * 1.5
+    shapes += [f'<ellipse cx="{cx:.1f}" cy="{cy}" rx="{6 * r}" ry="{2 * r}" fill="none" stroke="{SHADOW}" stroke-opacity="0.2"/>'
+               for r in (1, 2, 3)]
+    return tile_svg(WOOD_W, WOOD_PLANK * len(WOOD_TONES), shapes)
+
+
+def kraft_svg(p):
+    """Kraft paper in a tan from palette `p`, with fibers light and dark; returns the SVG."""
+    rnd = random.Random("kraft")
+    s = KRAFT_TILE
+    tan = mix(mix(p["background"], p["hairline"], KRAFT_HAIRLINE), p["brand.warm"], KRAFT_WARM)
+    shapes = [rect(0, 0, s, s, hex_color(tan))]
+    for _ in range(KRAFT_FIBERS):
+        x, y, a, length = rnd.uniform(0, s), rnd.uniform(0, s), rnd.gauss(0, KRAFT_SPREAD), rnd.uniform(6, 22)
+        dx, dy = length * math.cos(a), length * math.sin(a)
+        ink, alpha = (SHADOW, rnd.uniform(0.06, 0.14)) if rnd.random() < 0.6 else (GLINT, rnd.uniform(0.12, 0.25))
+        width = rnd.uniform(0.6, 1.2)
+        # A fiber over an edge is drawn again from the opposite one, so the tile wraps.
+        for ox in [0] + ([-s] if x + dx > s else []):
+            for oy in [0] + ([-s] if y + dy > s else [s] if y + dy < 0 else []):
+                shapes.append(f'<line x1="{x + ox:.1f}" y1="{y + oy:.1f}" x2="{x + ox + dx:.1f}" y2="{y + oy + dy:.1f}" '
+                              f'stroke="{ink}" stroke-opacity="{alpha:.2f}" stroke-width="{width:.1f}"/>')
+    return tile_svg(s, s, shapes)
+
+
+def mat_svg(p):
+    """A cutting mat in palette `p`'s background: a fine grid in its border, a coarse one in
+    its hairline with a cross in each cell; returns the SVG."""
+    s, fine, coarse = MAT_TILE, hex_color(p["border"]), hex_color(p["hairline"])
+    shapes = [rect(0, 0, s, s, hex_color(p["background"]))]
+    for at in range(MAT_MINOR, s, MAT_MINOR):
+        shapes += [rect(at, 0, 1, s, fine, MAT_FINE), rect(0, at, s, 1, fine, MAT_FINE)]
+    shapes += [rect(0, 0, 1, s, coarse, MAT_COARSE), rect(0, 0, s, 1, coarse, MAT_COARSE)]
+    c = s // 2
+    shapes += [rect(c - MAT_ARM, c, 2 * MAT_ARM + 1, 1, coarse), rect(c, c - MAT_ARM, 1, 2 * MAT_ARM + 1, coarse)]
+    return tile_svg(s, s, shapes)
+
+
+def rug_svg(p):
+    """A rug's diamond lattice in palette `p`: every other diamond filled in its surface, the
+    lattice in its accent, a knot at each crossing in its warm; returns the SVG."""
+    s, c, i = RUG_TILE, RUG_TILE // 2, RUG_INSET
+    accent, warm = hex_color(p["accent"]), hex_color(p["brand.warm"])
+    shapes = [rect(0, 0, s, s, hex_color(p["background"])),
+              f'<polygon points="{c},{i} {s - i},{c} {c},{s - i} {i},{c}" fill="{hex_color(p["surface"])}"/>',
+              f'<polygon points="{c},0 {s},{c} {c},{s} 0,{c}" fill="none" stroke="{accent}" stroke-opacity="{RUG_LATTICE}" stroke-width="2"/>']
+    # The open diamonds center on the tile's corners: each corner draws its share of a cross.
+    for x, y in [(0, 0), (s, 0), (0, s), (s, s)]:
+        shapes.append(f'<path d="M{x - RUG_ARM} {y} H{x + RUG_ARM} M{x} {y - RUG_ARM} V{y + RUG_ARM}" '
+                      f'stroke="{accent}" stroke-opacity="{RUG_LATTICE}" stroke-width="2"/>')
+    shapes += [f'<circle cx="{x}" cy="{y}" r="{RUG_KNOT}" fill="{warm}" fill-opacity="0.5"/>'
+               for x, y in [(c, 0), (s, c), (c, s), (0, c)]]
+    return tile_svg(s, s, shapes)
+
+
+def turned(bitmap, quarters):
+    """`bitmap`, rows of '#' and '.', turned clockwise by `quarters` right angles."""
+    for _ in range(quarters):
+        bitmap = ["".join(row[x] for row in reversed(bitmap)) for x in range(len(bitmap[0]))]
+    return bitmap
+
+
+def arcade_svg(p):
+    """An arcade carpet in palette `p`: pixel zigzags, triangles, rings, crosses, bolts and
+    dots in its bright roles over its background; returns the SVG."""
+    rnd = random.Random("arcade")
+    unit, span = 2 * TABLE_PIXEL, ARCADE_CELLS * ARCADE_CELL
+    cells = {}
+    for row in range(ARCADE_CELLS):
+        for col in range(ARCADE_CELLS):
+            shape = turned(rnd.choice(ARCADE_SHAPES), rnd.randrange(4))
+            ink = hex_color(p[rnd.choice(ARCADE_INKS)])
+            left = col * ARCADE_CELL + rnd.randint(0, ARCADE_CELL - len(shape[0]))
+            top = row * ARCADE_CELL + rnd.randint(0, ARCADE_CELL - len(shape))
+            cells.update({(left + x, top + y): ink for y, line in enumerate(shape) for x, ch in enumerate(line) if ch == "#"})
+    size = span * unit
+    shapes = [rect(0, 0, size, size, hex_color(p["background"])), f'<g opacity="{ARCADE_OPACITY}">', *pixels(cells, unit), "</g>"]
+    return tile_svg(size, size, shapes, crisp=True)
+
+
+def shade_svg(p):
+    """The text mode's light shade glyph in palette `p`'s border over its background, as a
+    DOS desktop is filled; returns the SVG."""
+    ink = hex_color(p["border"])
+    cells = {(x, y): ink for y, row in enumerate(SHADE_GLYPH) for x, ch in enumerate(row) if ch == "#"}
+    w, h = len(SHADE_GLYPH[0]) * TABLE_PIXEL, len(SHADE_GLYPH) * TABLE_PIXEL
+    shapes = [rect(0, 0, w, h, hex_color(p["background"])), f'<g opacity="{SHADE_OPACITY}">', *pixels(cells, TABLE_PIXEL), "</g>"]
+    return tile_svg(w, h, shapes, crisp=True)
+
+
+def fanfold_svg(p):
+    """Fanfold printer paper in palette `p`: bands of its background and a step toward its
+    surface, each page's top a perforated fold in its border; returns the SVG."""
+    w, h = FANFOLD_DASH + FANFOLD_GAP, 2 * FANFOLD_BAND * FANFOLD_PAIRS
+    bar = hex_color(mix(p["background"], p["surface"], FANFOLD_BAR))
+    shapes = [rect(0, 0, w, h, hex_color(p["background"]))]
+    shapes += [rect(0, (2 * i + 1) * FANFOLD_BAND, w, FANFOLD_BAND, bar) for i in range(FANFOLD_PAIRS)]
+    shapes += [rect(0, 0, FANFOLD_DASH, 1, hex_color(p["border"])), rect(0, 1, w, 1, SHADOW, FOLD_SHADE)]
+    return tile_svg(w, h, shapes, crisp=True)
+
+
+def floor_svg(p):
+    """A handheld RPG's floorboards in palette `p`'s shades; returns the SVG."""
+    cells = {(x, y): hex_color(p[FLOOR_ROLES[ch]]) for y, row in enumerate(FLOOR_TILE) for x, ch in enumerate(row)}
+    w, h = len(FLOOR_TILE[0]) * TABLE_PIXEL, len(FLOOR_TILE) * TABLE_PIXEL
+    return tile_svg(w, h, pixels(cells, TABLE_PIXEL), crisp=True)
+
+
+# Each theme's table, the surface everything past the store lies on. Exhaustive: a new
+# theme names its own.
+TABLES = {"night": mat_svg, "dusk": rug_svg, "sand": kraft_svg, "woodgrain": wood_svg,
+          "surf": arcade_svg, "dos": shade_svg, "amber": fanfold_svg, "dmg": floor_svg}
 
 
 def write(name, text):
@@ -626,6 +869,9 @@ def main():
         # A sun risen past the strip's top needs that much room above it.
         props.append(f"--sun-room: {max(0.0, -sun_top):.2f}px")
         props += [f'--art-{key}: url("images/brand/{folder}{key}.svg")' for key in ["sun", *art]]
+        write(os.path.join(ART, folder, "wall.svg"), wall_svg(p, THEMES[name] == RETRO))
+        write(os.path.join(ART, folder, "table.svg"), TABLES[name](p))
+        props += [f'--art-{key}: url("images/brand/{folder}{key}.svg")' for key in ["wall", "table"]]
         if THEMES[name] == RETRO:
             logo, logo_size, sea_top = logo_svg(blocks, p)
             sea, sea_size = pixel_sea_svg(blocks, p)

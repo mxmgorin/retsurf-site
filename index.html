@@ -128,6 +128,7 @@
           </div>
         </div>
       </div>
+      <div class="shelf" aria-hidden="true"><div class="wrap"><span class="price-tag"><span>Staff pick</span><b class="star"></b><i></i></span><span class="shelf-label">Web browsers</span></div></div>
     </section>
     <section id="back" class="box-sec">
       <div class="wrap">
@@ -172,11 +173,23 @@
           </div>
         </div>
       </div>
+      <div class="shelf" aria-hidden="true"><div class="wrap"><span class="price-tag"><span>Staff pick</span><b class="star"></b><i></i></span><span class="shelf-label">Web browsers</span></div></div>
     </section>
     <section id="manual" class="band">
       <div class="wrap">
-        <p class="section-label">Inside the box</p>
-        <h2>Instruction booklet</h2>
+        <div class="tape"><p class="section-label">Inside the box</p><h2>Instruction booklet</h2></div>
+        <div class="receipt" aria-hidden="true">
+          <p class="rc-head">retsurf.app<small>Gamepad-first web browser</small></p>
+          <hr>
+          <p class="rc-row"><span>1 x retsurf</span><span>0.00</span></p>
+          <p class="rc-sub">Box, booklet, copies</p>
+          <hr>
+          <p class="rc-row rc-total"><span>Total</span><span>0.00</span></p>
+          <p class="rc-row"><span>Paid</span><span><b class="star"></b>on GitHub</span></p>
+          <hr>
+          <p class="rc-foot">No ads &middot; no telemetry<br>Thank you, come again</p>
+          <i class="rc-code"></i>
+        </div>
         <div class="booklet">
         <div class="spread">
           <article class="page left cover-page">
@@ -466,10 +479,9 @@
       </div>
     </section>
     <section id="install" class="wrap">
-      <p class="section-label">Download</p>
-      <h2>Pick your copy</h2>
+      <div class="tape"><p class="section-label">Download</p><h2>Pick your copy</h2></div>
 
-        <p>Pick the package for your system. All builds, including nightlies, are on <a href="https://github.com/mxmgorin/retsurf/releases">GitHub Releases</a> and only there; <code>gh attestation verify FILE --repo mxmgorin/retsurf</code> confirms a file came from there.</p>
+        <p class="slip">Pick the package for your system. All builds, including nightlies, are on <a href="https://github.com/mxmgorin/retsurf/releases">GitHub Releases</a> and only there; <code>gh attestation verify FILE --repo mxmgorin/retsurf</code> confirms a file came from there.</p>
         
       <ul class="copies">
           <li class="copy cart"><div class="cart-shell"><div class="cart-body"><div class="copy-label"><strong>PortMaster</strong><div class="copy-info"><span class="sub">ArkOS, dArkOS, EmuELEC, Knulli, muOS, ROCKNIX</span><span class="dl"><a href="https://github.com/mxmgorin/retsurf/releases/latest/download/retsurf-portmaster.zip">retsurf-portmaster.zip</a></span><span class="where">ports folder, e.g. <code>/roms/ports/</code></span></div></div><div class="cart-ridges"></div><i class="cart-arrow"></i></div></div></li>
@@ -484,11 +496,10 @@
           <li class="copy floppy"><div class="floppy-body"><div class="floppy-shutter"></div><div class="copy-label"><strong>Windows</strong><div class="copy-info"><span class="dl"><a href="https://github.com/mxmgorin/retsurf/releases/latest/download/retsurf-windows-x86_64.zip">retsurf-windows-x86_64.zip</a></span><span class="where">unpack and run</span></div></div></div></li>
           <li class="copy floppy"><div class="floppy-body"><div class="floppy-shutter"></div><div class="copy-label"><strong>macOS</strong><div class="copy-info"><span class="dl"><a href="https://github.com/mxmgorin/retsurf/releases/latest/download/retsurf-macos-aarch64.dmg">retsurf-macos-aarch64.dmg</a></span><span class="where">open it and run <code>Retsurf.app</code></span></div></div></div></li>
       </ul>
-      <p class="note"><strong>Early days.</strong> retsurf is in early development: expect bugs and sites that do not render yet; see <a href="#limitations">Limitations</a>. Not sure about your device? See how it runs for others in <a href="https://github.com/mxmgorin/retsurf/discussions/78">Tested devices</a>.</p>
+      <p class="note slip"><strong>Early days.</strong> retsurf is in early development: expect bugs and sites that do not render yet; see <a href="#limitations">Limitations</a>. Not sure about your device? See how it runs for others in <a href="https://github.com/mxmgorin/retsurf/discussions/78">Tested devices</a>.</p>
     </section>
     <section id="club" class="wrap">
-      <p class="section-label">Community</p>
-      <h2>Registration card</h2>
+      <div class="tape"><p class="section-label">Community</p><h2>Registration card</h2></div>
       <div class="regcard">
         <div class="reg-main">
           <p class="reg-title">Owner's registration card</p>
@@ -515,8 +526,10 @@
   </main>
 
   <footer class="wrap">
-    <p>&copy; 2025-2026 <a href="https://github.com/mxmgorin">Maxim Gorin</a> &middot; retsurf is free software under <a href="https://github.com/mxmgorin/retsurf/blob/main/NOTICE">GPL-3.0-or-later</a> &middot; <a href="https://github.com/mxmgorin/retsurf/blob/main/TRADEMARKS.md">Trademarks</a> &middot; <a href="https://github.com/mxmgorin/retsurf/security/policy">Security</a></p>
-    <p>Built with <a href="https://servo.org/">Servo</a> and <a href="https://libsdl.org/">SDL2</a></p>
+    <div class="slip">
+      <p>&copy; 2025-2026 <a href="https://github.com/mxmgorin">Maxim Gorin</a> &middot; retsurf is free software under <a href="https://github.com/mxmgorin/retsurf/blob/main/NOTICE">GPL-3.0-or-later</a> &middot; <a href="https://github.com/mxmgorin/retsurf/blob/main/TRADEMARKS.md">Trademarks</a> &middot; <a href="https://github.com/mxmgorin/retsurf/security/policy">Security</a></p>
+      <p>Built with <a href="https://servo.org/">Servo</a> and <a href="https://libsdl.org/">SDL2</a></p>
+    </div>
   </footer>
   <aside class="menu theme-menu dock" aria-label="Theme" hidden>
     <button type="button" class="menu-toggle dock-toggle" aria-haspopup="true" aria-expanded="false"><span class="dock-swatch" aria-hidden="true"></span><span class="dock-label" style="--len:5"><span>Theme</span></span></button>

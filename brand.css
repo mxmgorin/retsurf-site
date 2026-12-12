@@ -151,6 +151,8 @@
   --art-surfer: url("images/brand/surfer.svg");
   --art-board: url("images/brand/board.svg");
   --art-legs: url("images/brand/legs.svg");
+  --art-wall: url("images/brand/wall.svg");
+  --art-table: url("images/brand/table.svg");
 }
 
 /* The app's `dusk` theme. */
@@ -195,6 +197,8 @@
   --art-surfer: url("images/brand/dusk/surfer.svg");
   --art-board: url("images/brand/dusk/board.svg");
   --art-legs: url("images/brand/dusk/legs.svg");
+  --art-wall: url("images/brand/dusk/wall.svg");
+  --art-table: url("images/brand/dusk/table.svg");
 }
 
 /* The app's `sand` theme. */
@@ -239,6 +243,8 @@
   --art-surfer: url("images/brand/sand/surfer.svg");
   --art-board: url("images/brand/sand/board.svg");
   --art-legs: url("images/brand/sand/legs.svg");
+  --art-wall: url("images/brand/sand/wall.svg");
+  --art-table: url("images/brand/sand/table.svg");
 }
 @media (prefers-color-scheme: light) {
   :root:not([data-theme]) {
@@ -282,6 +288,8 @@
     --art-surfer: url("images/brand/sand/surfer.svg");
     --art-board: url("images/brand/sand/board.svg");
     --art-legs: url("images/brand/sand/legs.svg");
+    --art-wall: url("images/brand/sand/wall.svg");
+    --art-table: url("images/brand/sand/table.svg");
   }
 }
 
@@ -327,6 +335,8 @@
   --art-surfer: url("images/brand/woodgrain/surfer.svg");
   --art-board: url("images/brand/woodgrain/board.svg");
   --art-legs: url("images/brand/woodgrain/legs.svg");
+  --art-wall: url("images/brand/woodgrain/wall.svg");
+  --art-table: url("images/brand/woodgrain/table.svg");
 }
 
 /* The app's `surf` theme. */
@@ -371,6 +381,8 @@
   --art-surfer: url("images/brand/surf/surfer.svg");
   --art-board: url("images/brand/surf/board.svg");
   --art-legs: url("images/brand/surf/legs.svg");
+  --art-wall: url("images/brand/surf/wall.svg");
+  --art-table: url("images/brand/surf/table.svg");
   --art-logo: url("images/brand/surf/logo.svg");
   --art-pixel-sea: url("images/brand/surf/pixel-sea.svg");
 }
@@ -417,6 +429,8 @@
   --art-surfer: url("images/brand/dos/surfer.svg");
   --art-board: url("images/brand/dos/board.svg");
   --art-legs: url("images/brand/dos/legs.svg");
+  --art-wall: url("images/brand/dos/wall.svg");
+  --art-table: url("images/brand/dos/table.svg");
   --art-logo: url("images/brand/dos/logo.svg");
   --art-pixel-sea: url("images/brand/dos/pixel-sea.svg");
 }
@@ -463,6 +477,8 @@
   --art-surfer: url("images/brand/amber/surfer.svg");
   --art-board: url("images/brand/amber/board.svg");
   --art-legs: url("images/brand/amber/legs.svg");
+  --art-wall: url("images/brand/amber/wall.svg");
+  --art-table: url("images/brand/amber/table.svg");
   --art-logo: url("images/brand/amber/logo.svg");
   --art-pixel-sea: url("images/brand/amber/pixel-sea.svg");
 }
@@ -509,6 +525,8 @@
   --art-surfer: url("images/brand/dmg/surfer.svg");
   --art-board: url("images/brand/dmg/board.svg");
   --art-legs: url("images/brand/dmg/legs.svg");
+  --art-wall: url("images/brand/dmg/wall.svg");
+  --art-table: url("images/brand/dmg/table.svg");
   --art-logo: url("images/brand/dmg/logo.svg");
   --art-pixel-sea: url("images/brand/dmg/pixel-sea.svg");
 }

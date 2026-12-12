@@ -25,33 +25,192 @@
   --card-line: #63666d;
   --pin-gold: #d9a93f;
 }
-.box-sec { padding: 40px 0; }
-/* A printed cardboard box: its right and bottom faces slant back from the front, shaded as
-   by a light from the top left. */
+/* Everything past the store lies on the scheme's table; a Modern one shows its grain. */
+body { background: var(--art-table), var(--bg); }
+html:not([data-look="retro"]) body { background: var(--paper-grain), var(--art-table), var(--bg); }
+/* Tractor-feed holes down both edges of the fanfold paper. */
+[data-theme="amber"] body {
+  --feed: radial-gradient(circle, var(--line) 0 4px, transparent 4.5px) 0 0 / 24px 24px repeat-y;
+  background: var(--feed), var(--feed), var(--art-table), var(--bg);
+  background-position: left 2px top 0, right 2px top 0, 0 0, 0 0;
+}
+/* The table needs no seams between the sections on it. */
+.band, section.wrap + section.wrap, footer { background: none; }
+
+/* The store: a pegboard wall lit from above, a shelf under each box. */
+.box-sec {
+  --shelf-top: 16px;
+  --shelf-edge: 30px;
+  --shelf-gap: 44px;
+  position: relative;
+  z-index: 0;
+  overflow: hidden;
+  padding: 48px 0 calc(var(--shelf-edge) + var(--shelf-gap));
+  background: linear-gradient(rgba(255, 255, 255, 0.02), rgba(0, 0, 0, 0.12)), var(--art-wall), var(--surface);
+}
+/* Where the wall meets the table, a shadow along its back edge. */
+.box-sec + section:not(.box-sec) { box-shadow: inset 0 6px 0 rgba(0, 0, 0, 0.28); }
+.box-sec > .wrap { position: relative; }
+/* A printed cardboard box standing on a shelf seen from a little above: its right and top
+   faces slant back from the front, shaded as by a light from the top left. */
 .box {
   --depth: 10px;
   --rim: 3px;
   position: relative;
+  z-index: 1;
   margin-right: var(--depth);
   border: var(--rim) solid var(--line);
   background: var(--bg);
 }
-.box::before, .box::after { content: ""; position: absolute; transform-origin: left top; pointer-events: none; }
+.box::before, .box::after { content: ""; position: absolute; pointer-events: none; }
 .box::before {
   top: calc(0px - var(--rim));
   right: calc(0px - var(--rim) - var(--depth));
   width: var(--depth);
   height: calc(100% + 2 * var(--rim));
   background: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), var(--line);
-  transform: skewY(45deg);
+  transform-origin: left top;
+  transform: skewY(-45deg);
 }
 .box::after {
+  top: calc(0px - var(--rim) - var(--depth));
   left: calc(0px - var(--rim));
-  bottom: calc(0px - var(--rim) - var(--depth));
   width: calc(100% + 2 * var(--rim));
   height: var(--depth);
-  background: linear-gradient(rgba(0, 0, 0, 0.38), rgba(0, 0, 0, 0.38)), var(--line);
-  transform: skewX(45deg);
+  background: linear-gradient(rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.14)), var(--line);
+  transform-origin: left bottom;
+  transform: skewX(-45deg);
+}
+
+/* The shelf's front edge, its top receding behind the boxes and its shadow on the wall. */
+.shelf {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--shelf-gap);
+  height: var(--shelf-edge);
+  background: linear-gradient(rgba(255, 255, 255, 0.18) 0 3px, transparent 3px calc(100% - 4px), rgba(0, 0, 0, 0.3) calc(100% - 4px)), var(--keycap);
+}
+.shelf::before, .shelf::after { content: ""; position: absolute; left: 0; right: 0; }
+.shelf::before { bottom: 100%; height: var(--shelf-top); background: linear-gradient(rgba(0, 0, 0, 0.18), rgba(255, 255, 255, 0.1)), var(--keycap); }
+.shelf::after { top: 100%; height: 28px; background: linear-gradient(rgba(0, 0, 0, 0.4), transparent); }
+html[data-look="retro"] .shelf::after { height: 12px; background: rgba(0, 0, 0, 0.35); }
+.shelf .wrap { position: relative; height: 100%; }
+/* The price channel along the edge, the shelf's section printed at its far end. */
+.shelf .wrap::before { content: ""; position: absolute; left: -100vw; right: -100vw; top: 5px; bottom: 6px; background: var(--bg); opacity: 0.85; }
+.shelf-label {
+  position: absolute;
+  top: 5px;
+  bottom: 6px;
+  right: calc(var(--gutter) + 20px);
+  display: flex;
+  align-items: center;
+  color: var(--dim);
+  font: 700 11px var(--mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+/* A star, drawn: none of the page's faces has the glyph. */
+.star {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  background: currentColor;
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+/* A price tag clipped into the channel, hanging over the shelf's shadow, printed on the
+   booklet's paper. */
+.price-tag {
+  position: absolute;
+  z-index: 1;
+  top: 3px;
+  left: calc(var(--gutter) + 72px);
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  gap: 2px 18px;
+  padding: 5px 12px 6px 14px;
+  border-left: 6px solid var(--teal);
+  background: var(--sand-bg);
+  color: var(--sand-ink);
+  font: 700 11px/1.2 var(--mono);
+  text-transform: uppercase;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.3);
+}
+.price-tag .star { grid-row: span 2; font-size: 20px; }
+.price-tag i {
+  height: 9px;
+  background: repeating-linear-gradient(90deg, var(--sand-ink) 0 1px, transparent 1px 3px, var(--sand-ink) 3px 5px, transparent 5px 6px, var(--sand-ink) 6px 7px, transparent 7px 10px, var(--sand-ink) 10px 13px, transparent 13px 14px);
+}
+html[data-look="retro"] .price-tag { gap: 0 16px; padding: 2px 10px 4px 12px; text-shadow: none; }
+/* The neighbors on the shelf, spines out, dimmed. Each spine is a strip capped by bands, a
+   logo plate and a title stripe, darker along its right edge. */
+.box-sec > .wrap::before, .box-sec > .wrap::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  z-index: 1;
+  height: 100%;
+  filter: brightness(0.72) saturate(0.6);
+  pointer-events: none;
+}
+.box-sec > .wrap::before {
+  right: calc(100% - var(--gutter));
+  width: 524px;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)) right 34px bottom 0 / 4px 90% no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6)) right 64px top calc(10% + 44px) / 18px 18px no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.22)) right 69px top calc(10% + 78px) / 8px 38% no-repeat,
+    linear-gradient(var(--coral) 0 30px, var(--keycap) 30px calc(100% - 46px), var(--coral) calc(100% - 46px)) right 34px bottom 0 / 78px 90% no-repeat,
+    linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)) right 118px bottom 0 / 4px 82% no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6)) right 141px top calc(18% + 44px) / 18px 18px no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.22)) right 146px top calc(18% + 78px) / 8px 34% no-repeat,
+    linear-gradient(var(--teal) 0 30px, var(--surface) 30px calc(100% - 46px), var(--teal) calc(100% - 46px)) right 118px bottom 0 / 64px 82% no-repeat,
+    linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)) right 188px bottom 0 / 4px 96% no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6)) right 225px top calc(4% + 44px) / 18px 18px no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.22)) right 230px top calc(4% + 78px) / 8px 40% no-repeat,
+    linear-gradient(var(--line) 0 30px, var(--teal) 30px calc(100% - 46px), var(--line) calc(100% - 46px)) right 188px bottom 0 / 92px 96% no-repeat,
+    linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)) right 286px bottom 0 / 4px 78% no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6)) right 312px top calc(22% + 44px) / 18px 18px no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.22)) right 317px top calc(22% + 78px) / 8px 33% no-repeat,
+    linear-gradient(var(--keycap) 0 30px, var(--coral) 30px calc(100% - 46px), var(--keycap) calc(100% - 46px)) right 286px bottom 0 / 70px 78% no-repeat,
+    linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)) right 362px bottom 0 / 4px 88% no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6)) right 395px top calc(12% + 44px) / 18px 18px no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.22)) right 400px top calc(12% + 78px) / 8px 37% no-repeat,
+    linear-gradient(var(--heading) 0 30px, var(--line) 30px calc(100% - 46px), var(--heading) calc(100% - 46px)) right 362px bottom 0 / 84px 88% no-repeat,
+    linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)) right 452px bottom 0 / 4px 84% no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6)) right 476px top calc(16% + 44px) / 18px 18px no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.22)) right 481px top calc(16% + 78px) / 8px 35% no-repeat,
+    linear-gradient(var(--surface) 0 30px, var(--dim) 30px calc(100% - 46px), var(--surface) calc(100% - 46px)) right 452px bottom 0 / 66px 84% no-repeat;
+}
+.box-sec > .wrap::after {
+  left: calc(100% - var(--gutter));
+  width: 536px;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)) left 100px bottom 0 / 4px 86% no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6)) left 60px top calc(14% + 44px) / 18px 18px no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.22)) left 65px top calc(14% + 78px) / 8px 36% no-repeat,
+    linear-gradient(var(--coral) 0 30px, var(--surface) 30px calc(100% - 46px), var(--coral) calc(100% - 46px)) left 34px bottom 0 / 70px 86% no-repeat,
+    linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)) left 196px bottom 0 / 4px 94% no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6)) left 146px top calc(6% + 44px) / 18px 18px no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.22)) left 151px top calc(6% + 78px) / 8px 39% no-repeat,
+    linear-gradient(var(--line) 0 30px, var(--coral) 30px calc(100% - 46px), var(--line) calc(100% - 46px)) left 110px bottom 0 / 90px 94% no-repeat,
+    linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)) left 266px bottom 0 / 4px 80% no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6)) left 229px top calc(20% + 44px) / 18px 18px no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.22)) left 234px top calc(20% + 78px) / 8px 34% no-repeat,
+    linear-gradient(var(--teal) 0 30px, var(--keycap) 30px calc(100% - 46px), var(--teal) calc(100% - 46px)) left 206px bottom 0 / 64px 80% no-repeat,
+    linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)) left 354px bottom 0 / 4px 90% no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6)) left 308px top calc(10% + 44px) / 18px 18px no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.22)) left 313px top calc(10% + 78px) / 8px 38% no-repeat,
+    linear-gradient(var(--surface) 0 30px, var(--teal) 30px calc(100% - 46px), var(--surface) calc(100% - 46px)) left 276px bottom 0 / 82px 90% no-repeat,
+    linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)) left 432px bottom 0 / 4px 76% no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6)) left 391px top calc(24% + 44px) / 18px 18px no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.22)) left 396px top calc(24% + 78px) / 8px 32% no-repeat,
+    linear-gradient(var(--coral) 0 30px, var(--line) 30px calc(100% - 46px), var(--coral) calc(100% - 46px)) left 364px bottom 0 / 72px 76% no-repeat,
+    linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)) left 526px bottom 0 / 4px 92% no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6)) left 477px top calc(8% + 44px) / 18px 18px no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.22)) left 482px top calc(8% + 78px) / 8px 39% no-repeat,
+    linear-gradient(var(--teal) 0 30px, var(--dim) 30px calc(100% - 46px), var(--teal) calc(100% - 46px)) left 442px bottom 0 / 88px 92% no-repeat;
 }
 /* The gloss of the print, a sheen across the face. */
 .box-face { position: relative; min-width: 0; }
@@ -206,8 +365,60 @@ html[data-look="retro"] .systems li { padding: 0 4px; letter-spacing: 0; }
 .specs dd { margin: 2px 0 0; color: var(--ink); font: 700 14px var(--mono); }
 .fine-print { margin: 0; padding: 10px 24px 14px; color: var(--dim); font-size: 12px; }
 
+/* The till receipt, on the booklet's paper, slipped under the booklet across the edge of the
+   table: its section paints over the store, the booklet over the receipt. */
+#manual { position: relative; z-index: 1; }
+#manual > .wrap, #manual .booklet { position: relative; }
+#manual .booklet { z-index: 1; }
+.receipt {
+  --paper: var(--sand-bg);
+  position: absolute;
+  top: -84px;
+  right: calc(var(--gutter) + 56px);
+  width: 31ch;
+  padding: 16px 16px 20px;
+  background: var(--paper);
+  color: var(--sand-ink);
+  font: 12px/1.5 var(--mono);
+  text-transform: uppercase;
+  transform: rotate(4deg);
+  filter: drop-shadow(5px 5px 0 var(--drop));
+}
+/* The torn ends: a row of teeth, each two triangles of paper meeting at its tip. */
+.receipt::before, .receipt::after { content: ""; position: absolute; left: 0; right: 0; height: 6px; }
+.receipt::before {
+  bottom: 100%;
+  background: linear-gradient(135deg, transparent 50%, var(--paper) 50%) 0 0 / 12px 12px repeat-x, linear-gradient(225deg, transparent 50%, var(--paper) 50%) 0 0 / 12px 12px repeat-x;
+}
+.receipt::after {
+  top: 100%;
+  background: linear-gradient(45deg, transparent 50%, var(--paper) 50%) 0 100% / 12px 12px repeat-x, linear-gradient(315deg, transparent 50%, var(--paper) 50%) 0 100% / 12px 12px repeat-x;
+}
+.receipt p { margin: 0; }
+.receipt hr { margin: 8px 0; border: 0; border-top: 1px dashed var(--sand-dim); }
+.rc-head { text-align: center; font-weight: 700; }
+.rc-head small { display: block; font-size: inherit; font-weight: 400; }
+.rc-row { display: flex; justify-content: space-between; gap: 12px; }
+.rc-sub { padding-left: 4ch; color: var(--sand-dim); }
+.rc-total { font-size: 15px; font-weight: 700; }
+.rc-foot { text-align: center; }
+.rc-row .star {
+  font-size: 1.5em;
+  /* Out of the line box, so the row keeps its height. */
+  margin: -0.25em 0.4em -0.25em 0;
+  vertical-align: middle;
+}
+.rc-code {
+  display: block;
+  height: 34px;
+  margin: 10px 8px 0;
+  background: repeating-linear-gradient(90deg, var(--sand-ink) 0 2px, transparent 2px 4px, var(--sand-ink) 4px 5px, transparent 5px 8px, var(--sand-ink) 8px 11px, transparent 11px 12px, var(--sand-ink) 12px 13px, transparent 13px 17px);
+}
+html[data-look="retro"] .receipt { text-shadow: none; }
+
 /* The booklet: printed on paper in every scheme, so it takes the sand palette. */
-.booklet {
+/* So do the tape and the slips on the table. */
+.booklet, .tape, .slip {
   --bg: var(--sand-bg);
   --surface: var(--sand-surface);
   --line: var(--sand-line);
@@ -342,7 +553,53 @@ html[data-look="retro"] .console .boot-logo { font-size: 32px; }
   filter: drop-shadow(6px 6px 0 var(--drop));
   transition: transform 0.12s steps(3);
 }
-.copy:hover { transform: translateY(-8px); }
+/* Tipped out of the box: each copy lies at its own angle and offset, from overlapping
+   cycles; the one under the pointer or focus straightens and lifts over the rest. */
+.copy { transform: translate(var(--dx, 0px), var(--dy, 0px)) rotate(var(--tilt, 0deg)); }
+.copy:nth-child(3n + 1) { --tilt: -4deg; }
+.copy:nth-child(3n + 2) { --tilt: 3deg; --dy: 18px; }
+.copy:nth-child(3n) { --tilt: -1.5deg; --dx: 14px; --dy: -10px; }
+.copy:nth-child(4n) { --tilt: 6deg; --dy: 28px; }
+.copy:nth-child(5n + 2) { --tilt: -7deg; --dx: -16px; }
+.copy:nth-child(7n + 4) { --tilt: 2deg; --dx: 22px; --dy: -16px; }
+.copy:hover, .copy:focus-within { z-index: 1; transform: translate(var(--dx, 0px), calc(var(--dy, 0px) - 8px)); }
+
+/* A strip of masking tape on the table, a section's name written on it, torn at both ends. */
+.tape {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 28px;
+  padding: 10px 28px 12px;
+  background: var(--grain), var(--surface);
+  clip-path: polygon(7px 0, calc(100% - 5px) 0, 100% 16%, calc(100% - 6px) 34%, 100% 52%, calc(100% - 4px) 70%, 100% 86%, calc(100% - 7px) 100%, 5px 100%, 0 82%, 6px 64%, 0 46%, 5px 30%, 0 14%);
+}
+.tape .section-label { margin: 0 0 4px; }
+.tape h2 { margin: 0; }
+/* A printed slip on the table, held by a scrap of the same tape. */
+.slip {
+  position: relative;
+  width: fit-content;
+  max-width: 46em;
+  padding: 16px 20px;
+  background: var(--grain), var(--bg);
+  box-shadow: 5px 5px 0 var(--drop);
+}
+.slip::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 84px;
+  height: 22px;
+  margin-left: -42px;
+  background: var(--surface);
+  opacity: 0.9;
+  transform: rotate(-3deg);
+  clip-path: polygon(4px 0, 100% 0, calc(100% - 4px) 50%, 100% 100%, 0 100%, 4px 50%, 0 0);
+}
+.slip p { margin: 0; }
+.slip p + p { margin-top: 6px; }
+footer { padding-bottom: 56px; }
 .copy-label { flex: 1; border: 2px solid var(--paper-line); border-radius: 3px; background: var(--paper); color: var(--paper-ink); }
 .copy-label a { color: var(--paper-link); }
 .copy-label code { background: rgba(0, 0, 0, 0.07); color: var(--paper-ink); }
@@ -904,4 +1161,21 @@ html[data-look="retro"] .legend .no { border-radius: 0; }
   .reg-side { align-items: flex-start; text-align: left; }
   .reg-side .support-actions { justify-content: flex-start; }
   .postmark { top: 0; right: 0; }
+  .price-tag { left: calc(var(--gutter) + 40px); }
+  .shelf-label { display: none; }
+}
+/* On a handheld's screen the receipt sits under the title, its foot under the booklet. */
+@media (max-width: 680px) {
+  .receipt { position: relative; top: auto; right: auto; margin: 0 auto -110px; transform: rotate(-3deg); }
+}
+/* Where the page at its zoom leaves no margin past the gutter, the copies keep within it: no
+   sideways offset and half the tilt. Follows the zoom steps above. */
+@media (max-width: 1023px), (max-width: 1113px) and (min-height: 920px) {
+  .copy { transform: translateY(var(--dy, 0px)) rotate(calc(var(--tilt, 0deg) / 2)); }
+  .copy:hover, .copy:focus-within { transform: translateY(calc(var(--dy, 0px) - 8px)); }
+}
+/* In a single column the copies keep to it: no sideways offset, half the tilt and drop. */
+@media (max-width: 560px) {
+  .copy { transform: translateY(calc(var(--dy, 0px) / 2)) rotate(calc(var(--tilt, 0deg) / 2)); }
+  .copy:hover, .copy:focus-within { transform: translateY(calc(var(--dy, 0px) / 2 - 8px)); }
 }
