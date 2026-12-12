@@ -19,6 +19,10 @@
   --sun-narrow: -110px;
   --surfer-wide: 330px;
   --surfer-narrow: 115px;
+  --sun-r: 60px;
+  --sun-boxed: -300px;
+  --mark-foot: 124.2px;
+  --mark-gap: 36px;
 }
 
 .sun {

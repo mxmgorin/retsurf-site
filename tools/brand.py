@@ -123,6 +123,11 @@ HEIGHT = math.ceil(WAVES[-1][1] + sum(a for a, _, _ in WAVES[-1][6]) + WAVES[-1]
 SUN_WIDE, SUN_NARROW = -420, -110
 SURFER_WIDE = 330
 SURFER_NARROW = SURFER_WIDE - WAVES[-1][4]
+# The box's hero: the sun, and the centered wordmark's foot over the back wave; narrow,
+# the wordmark heads the scene this far over the sun's disc.
+SUN_BOXED = -300
+MARK_FOOT = HORIZON - 0.2 * R
+MARK_GAP = 0.6 * R
 
 # Surfer: its scale over the banner's, the board's sink into the wave, the share of the
 # wave's slope it leans with, and the keyframes per cycle.
@@ -771,6 +776,10 @@ def main():
   --sun-narrow: {SUN_NARROW}px;
   --surfer-wide: {SURFER_WIDE}px;
   --surfer-narrow: {SURFER_NARROW}px;
+  --sun-r: {R}px;
+  --sun-boxed: {SUN_BOXED}px;
+  --mark-foot: {MARK_FOOT:g}px;
+  --mark-gap: {MARK_GAP:g}px;
 }}
 
 .sun {{

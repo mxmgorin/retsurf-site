@@ -256,6 +256,22 @@ html[data-look="retro"] .price-tag { gap: 0 16px; padding: 2px 10px 4px 12px; te
 .box-art { --art-pad: 28px; padding: 36px var(--art-pad) 0; }
 .box-art h1 { font-size: clamp(30px, 4vw, 44px); }
 .box-art .horizon { margin-left: calc(0px - var(--art-pad)); margin-right: calc(0px - var(--art-pad)); }
+/* The name over the sea beside the sun, as on the app's banner; Retro's block logo carries its own.
+   Narrow, it heads the scene: the scene moves down until the sun's disc clears it by --mark-gap. */
+.box-art { --sun-dx: var(--sun-boxed); --mark-size: 84px; --mark-room: 0px; }
+.box-art .horizon { height: calc(var(--horizon-h) + var(--sun-room) + var(--mark-room)); }
+.box-art .horizon > * { margin-top: calc(var(--sun-room) + var(--mark-room)); }
+.wordmark {
+  left: 50%;
+  top: calc(var(--mark-foot) - var(--mark-size));
+  transform: translateX(-50%);
+  color: var(--ink);
+  font: 400 var(--mark-size)/1 var(--mono);
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+html[data-look="retro"] .wordmark { display: none; }
+html[data-look="retro"] .box-art { --mark-room: 0px; }
 .box-foot {
   display: flex;
   flex-wrap: wrap;
@@ -1157,6 +1173,12 @@ html[data-look="retro"] .legend .no { border-radius: 0; }
   .runs-on { width: 100%; }
   .systems { min-width: 0; }
   html[data-look="retro"] .box-art h1 { font-size: 32px; }
+  .box-art {
+    --sun-dx: var(--sun-narrow);
+    --mark-size: 56px;
+    --mark-room: calc(var(--mark-size) + var(--mark-gap) + var(--sun-r) - var(--sun-y));
+  }
+  .box-art .horizon > .wordmark { top: 0; margin-top: var(--sun-room); }
   .regcard { padding: 24px 20px 24px 44px; }
   .reg-side { align-items: flex-start; text-align: left; }
   .reg-side .support-actions { justify-content: flex-start; }
@@ -1176,6 +1198,7 @@ html[data-look="retro"] .legend .no { border-radius: 0; }
 }
 /* In a single column the copies keep to it: no sideways offset, half the tilt and drop. */
 @media (max-width: 560px) {
+  .box-art { --mark-size: 36px; }
   .copy { transform: translateY(calc(var(--dy, 0px) / 2)) rotate(calc(var(--tilt, 0deg) / 2)); }
   .copy:hover, .copy:focus-within { transform: translateY(calc(var(--dy, 0px) / 2 - 8px)); }
 }
