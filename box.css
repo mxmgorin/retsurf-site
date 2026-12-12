@@ -142,7 +142,7 @@ html[data-look="retro"] .shelf::after { height: 12px; background: rgba(0, 0, 0, 
   height: 9px;
   background: repeating-linear-gradient(90deg, var(--sand-ink) 0 1px, transparent 1px 3px, var(--sand-ink) 3px 5px, transparent 5px 6px, var(--sand-ink) 6px 7px, transparent 7px 10px, var(--sand-ink) 10px 13px, transparent 13px 14px);
 }
-html[data-look="retro"] .price-tag { gap: 0 16px; padding: 2px 10px 4px 12px; text-shadow: none; }
+html[data-look="retro"] .price-tag { gap: 0 16px; padding: 2px 10px 4px 12px; }
 /* The neighbors on the shelf, spines out, dimmed. Each spine is a strip capped by bands, a
    logo plate and a title stripe, darker along its right edge. */
 .box-sec > .wrap::before, .box-sec > .wrap::after {
@@ -431,7 +431,6 @@ html[data-look="retro"] .systems li { padding: 0 4px; letter-spacing: 0; }
   margin: 10px 8px 0;
   background: repeating-linear-gradient(90deg, var(--sand-ink) 0 2px, transparent 2px 4px, var(--sand-ink) 4px 5px, transparent 5px 8px, var(--sand-ink) 8px 11px, transparent 11px 12px, var(--sand-ink) 12px 13px, transparent 13px 17px);
 }
-html[data-look="retro"] .receipt { text-shadow: none; }
 
 /* The booklet: printed on paper in every scheme, so it takes the sand palette. */
 /* So do the tape and the slips on the table. */
@@ -446,6 +445,8 @@ html[data-look="retro"] .receipt { text-shadow: none; }
   --grain: var(--paper-grain);
   color: var(--ink);
 }
+/* Dark ink on light paper: a glow there smudges it. */
+html[data-look="retro"] :is(.booklet, .tape, .slip, .regcard, .copy, .receipt, .price-tag) { text-shadow: none; }
 /* Two pages on a spine: each darkens toward it, two staples hold them, the sheets under
    them show along the bottom edge. */
 .spread {
@@ -843,7 +844,7 @@ footer { padding-bottom: 56px; }
 .reg-boxes span { color: var(--dim); }
 .reg-fields { display: grid; grid-template-columns: auto 1fr; gap: 14px 10px; align-items: end; color: var(--dim); font: 12px var(--mono); text-transform: uppercase; letter-spacing: 0.1em; }
 .reg-fields i { height: 1px; border-bottom: 1px solid var(--line); }
-.reg-side { position: relative; display: flex; flex-direction: column; align-items: flex-end; gap: 14px; text-align: right; }
+.reg-side { position: relative; display: flex; flex-direction: column; align-items: flex-end; gap: 14px; }
 .reg-side p { margin: 0; color: var(--dim); font-size: 14px; max-width: 26em; }
 .regcard .button { background: none; border-color: var(--ink); color: var(--ink); box-shadow: 4px 4px 0 var(--line); }
 .regcard .button:hover { background: rgba(0, 0, 0, 0.06); }
@@ -1205,7 +1206,7 @@ html[data-look="retro"] .legend .no { border-radius: 0; }
   }
   .box-art .horizon > .wordmark { top: 0; margin-top: var(--sun-room); }
   .regcard { padding: 24px 20px 24px 44px; }
-  .reg-side { align-items: flex-start; text-align: left; }
+  .reg-side { align-items: flex-start; }
   .reg-side .support-actions { justify-content: flex-start; }
   .postmark { top: 0; right: 0; }
   .price-tag { left: calc(var(--gutter) + 40px); }
@@ -1214,6 +1215,15 @@ html[data-look="retro"] .legend .no { border-radius: 0; }
 /* On a handheld's screen the receipt sits under the title, its foot under the booklet. */
 @media (max-width: 680px) {
   .receipt { position: relative; top: auto; right: auto; margin: 0 auto -110px; transform: rotate(-3deg); }
+}
+@media (max-width: 560px) {
+  /* The cover's padding alone keeps the text off its edges: the hero's wrap adds none. */
+  .box-art { --art-pad: var(--gutter); }
+  .box-art .hero-grid { padding-left: 0; padding-right: 0; }
+  /* Shrinks with the screen, so the title's first line stays whole on a phone's cover. */
+  .box-art h1 { font-size: clamp(24px, 7.5vw, 30px); }
+  /* Under its shot, over the edge only: a shot this small has no corner to spare. */
+  .back-shots figcaption { position: relative; bottom: auto; max-width: none; margin-top: -10px; }
 }
 /* Where the page at its zoom leaves no margin past the gutter, the copies keep within it: no
    sideways offset and half the tilt. Follows the zoom steps above. */
