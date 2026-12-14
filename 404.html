@@ -9,11 +9,12 @@
   <!-- Pixel art drawn on each size's own grid, so the sun keeps its stripes. -->
   <link rel="icon" href="/images/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="/images/favicon-16.png" type="image/png" sizes="16x16">
-  <link rel="preload" href="/fonts/IBMPlexSans-Regular-Latin1.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/hack-bold.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Before the styles: a theme picked on an earlier visit, or Retro's Surf on a first one,
        paints from the first frame. -->
   <script>try { const picked = localStorage.getItem("theme"), theme = picked ?? "surf", look = picked === null ? "retro" : localStorage.getItem("look"); if (theme) document.documentElement.dataset.theme = theme; if (theme && look) document.documentElement.dataset.look = look; } catch {}</script>
+  <!-- Preloads the faces the look paints first: Retro's VGA one, else Modern's text and
+       heading ones. -->
+  <script>{ const faces = document.documentElement.dataset.look === "retro" ? ["PxPlus_IBM_VGA_8x16-Latin1"] : ["IBMPlexSans-Regular-Latin1", "hack-bold"]; document.head.insertAdjacentHTML("beforeend", faces.map((face) => `<link rel="preload" href="/fonts/${face}.woff2" as="font" type="font/woff2" crossorigin>`).join("")); }</script>
   <link rel="stylesheet" href="/brand.css">
   <link rel="stylesheet" href="/style.css">
   <script type="module" src="/hints.js"></script>
