@@ -1095,6 +1095,10 @@ html[data-look="retro"] .console .shoulder { border-radius: 0; }
 /* Drawn by attributes, as Servo paints inline SVG without the page's styles; the fills take
    the paper's color through currentColor. */
 .pad-diagram { display: block; width: 100%; height: auto; overflow: visible; color: var(--bg); }
+/* Labels take the look's face over the drawing's own, so Retro sets them in VGA. */
+.pad-diagram text { font-family: var(--mono); }
+/* The VGA face needs more than the drawing's smallest size to stay legible. */
+html[data-look="retro"] .pad-diagram text[font-size="9"] { font-size: 12px; }
 .legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; font-size: 15px; }
 .legend li { display: flex; align-items: baseline; gap: 8px; }
 .legend .no {
