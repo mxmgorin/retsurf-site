@@ -3,6 +3,9 @@ name: pages
 on:
   push:
     branches: [main]
+  # Refreshes the badges' numbers, which are filled in at deploy.
+  schedule:
+    - cron: "41 */6 * * *"
   workflow_dispatch:
 
 permissions:
@@ -26,6 +29,10 @@ jobs:
           path: site
       - name: Assemble
         run: rsync -a --exclude=.git --exclude=.github --exclude=README.md --exclude=tools site/ _site/
+      - name: Fill badges
+        run: python3 site/tools/badges.py _site/index.html
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

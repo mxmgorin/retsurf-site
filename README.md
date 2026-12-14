@@ -16,6 +16,8 @@ Dusk, Sand and Woodgrain, and Retro's Surf (the default), DOS, Amber and DMG, wh
 VGA face, box frames and the block logo over pixel waves. `images/shots/<scheme>/` holds the
 app's screenshots in each of those schemes, which the page swaps with the theme.
 `images/retsurf-og.png`, the link preview, is a 1200x630 screenshot of `tools/og.html`.
+`tools/badges.py` fills the hero's badges from the GitHub API at each deploy; the deploy also
+reruns every six hours.
 
 Copyright (C) 2025-2026 Maxim Gorin. All rights reserved. The retsurf app is licensed
 separately under GPL-3.0-or-later.

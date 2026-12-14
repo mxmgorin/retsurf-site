@@ -15,6 +15,6 @@ const layout = () => {
 };
 
 addEventListener("resize", layout);
-// Badges change width as their values arrive and as faces load or switch with the theme.
+// Badges change width as faces load or switch with the theme.
 const observer = new ResizeObserver(layout);
 for (const value of trust.querySelectorAll(".badge b")) observer.observe(value);
