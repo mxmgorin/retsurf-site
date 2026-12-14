@@ -279,6 +279,7 @@ h3 { font-size: 22px; font-weight: 700; }
 }
 @keyframes caret { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .hero h1::after { animation: none; } }
+html[data-spare-frames] .hero h1::after { animation: none; }
 
 .lead { color: var(--dim); font-size: 19px; margin: 0 0 30px; max-width: 34em; }
 .lead strong { color: var(--ink); }
