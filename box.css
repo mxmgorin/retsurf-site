@@ -790,27 +790,15 @@ footer { padding-bottom: 56px; }
 /* The window in the shutter, where the disk shows through. */
 .floppy-shutter::before { content: ""; position: absolute; top: 12px; bottom: 12px; right: 16%; width: 22%; background: var(--floppy-line); }
 
-/* The theme dock: the current scheme in a corner, opening onto every scheme as a chip. */
-.dock { position: fixed; left: 16px; bottom: 16px; z-index: 25; }
-.dock-toggle {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 12px;
-  border: 2px solid var(--line);
-  background: var(--surface);
-  color: var(--ink);
-  font: 700 13px var(--mono);
-  box-shadow: 4px 4px 0 var(--drop);
-  cursor: pointer;
-}
-.dock-toggle:hover, .dock-toggle:focus-visible, .dock-toggle[aria-expanded="true"] { border-color: var(--teal); }
+/* The theme dock: an index tab with the current scheme's swatch, opening onto every scheme as
+   a chip. Each screen width places the tab on its edge. */
+.dock { position: fixed; z-index: 25; }
+.dock-toggle { display: flex; align-items: center; gap: 8px; cursor: pointer; }
 .dock-swatch { width: 14px; height: 14px; background: linear-gradient(var(--coral) 55%, var(--teal) 55%); }
 /* The schemes on a page of the booklet: running head, a row per look, Auto by the folio. */
 .dock-panel {
   position: absolute;
   left: 0;
-  bottom: calc(100% + 10px);
   display: grid;
   gap: 10px;
   width: max-content;
@@ -1192,16 +1180,45 @@ html[data-look="retro"] .legend .no { border-radius: 0; }
   .dock-toggle[aria-expanded="true"] { --tab: 40px; color: var(--sand-ink); box-shadow: inset -4px 0 0 var(--sand-teal), 2px 2px 0 rgba(0, 0, 0, 0.2); }
   .dock-panel { left: 100%; bottom: auto; top: 50%; transform: translateY(-50%); }
 }
-/* On a narrow screen the menu's toggle floats in the top corner, as the theme dock does below. */
+/* On a narrow screen the tabs hang from the top edge, the sections' on the right and the dock's
+   on the left. The header keeps room for them above the box and over a jump's target. */
 @media (max-width: 680px) {
-  .top .tabs-menu { position: fixed; top: 12px; right: 16px; }
-  .top .tabs-menu .menu-toggle { background: var(--surface); box-shadow: 4px 4px 0 var(--drop); }
+  :root { --tab-rest: 30px; --tab-out: 40px; --header-h: calc(var(--tab-out) + 4px); }
+  /* In the flow and scrolled away with the page: sticky, its room would cover the content. */
+  .top { position: static; }
+  .top nav { position: fixed; top: 0; right: 10px; z-index: 20; align-items: flex-start; gap: 4px; }
+  /* A tab grows at its foot, so its name stays level with its neighbours'. */
+  .top nav a, .dock-toggle {
+    --tab: var(--tab-rest);
+    height: var(--tab);
+    margin: 0;
+    padding: 0 9px calc(var(--tab) - var(--tab-rest));
+    border: 0;
+    border-radius: 0 0 6px 6px;
+    background: var(--paper-grain), var(--sand-bg);
+    color: var(--sand-dim);
+    font: 13px var(--mono);
+    box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.2);
+    transition: height 0.1s steps(2), padding 0.1s steps(2);
+  }
+  .top nav a:hover, .top nav a:focus-visible, .dock-toggle:hover, .dock-toggle:focus-visible { --tab: 34px; color: var(--sand-ink); }
+  .top nav a.current, .dock-toggle[aria-expanded="true"] {
+    --tab: var(--tab-out);
+    color: var(--sand-ink);
+    box-shadow: inset 0 -4px 0 var(--sand-teal), 2px 2px 0 rgba(0, 0, 0, 0.2);
+  }
+  .dock { left: 10px; top: 0; }
+  .dock-toggle { gap: 6px; }
+  .dock-panel { top: 100%; }
 }
-
-/* On a handheld's screen the dock shrinks to its swatch, sparing the text under it. */
-@media (max-width: 680px) {
+/* Narrower, the tabs close up; on the narrowest, the dock's tab keeps only its swatch. */
+@media (max-width: 400px) {
+  .top nav { right: 6px; gap: 2px; }
+  .dock { left: 6px; }
+  .top nav a, .dock-toggle { padding-left: 6px; padding-right: 6px; }
+}
+@media (max-width: 340px) {
   .dock-label { display: none; }
-  .dock-toggle { padding: 7px; }
 }
 
 @media (max-width: 860px) {

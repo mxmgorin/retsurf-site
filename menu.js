@@ -1,5 +1,5 @@
 // Header menus: a toggle opens and closes its list, and any other click, or Escape, closes it.
-// The stylesheet shows a list while its toggle is expanded; a hidden toggle is shown once wired.
+// The stylesheet shows a list while its toggle is expanded.
 
 for (const menu of document.querySelectorAll(".menu")) {
   const toggle = menu.querySelector(".menu-toggle");
@@ -12,5 +12,4 @@ for (const menu of document.querySelectorAll(".menu")) {
   addEventListener("keydown", (ev) => {
     if (ev.key === "Escape") open(false);
   });
-  toggle.hidden = false;
 }

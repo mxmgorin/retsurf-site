@@ -18,7 +18,7 @@ const show = () => {
   for (const pick of picks) {
     const on = pick.dataset.themePick === current;
     pick.classList.toggle("current", on);
-    pick.setAttribute(pick.getAttribute("role") === "menuitemradio" ? "aria-checked" : "aria-pressed", on);
+    pick.setAttribute("aria-pressed", on);
     if (on) label.textContent = pick.textContent;
   }
   const style = getComputedStyle(root);
@@ -41,7 +41,7 @@ const remember = (key, value) => {
 for (const pick of picks) {
   pick.addEventListener("click", () => {
     const theme = pick.dataset.themePick;
-    const look = pick.dataset.look ?? pick.closest(".theme-group")?.dataset.look;
+    const look = pick.dataset.look;
     // Auto is kept as an empty pick, apart from none at all, which opens the default.
     try {
       localStorage.setItem(KEY, theme);
