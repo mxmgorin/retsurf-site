@@ -22,6 +22,9 @@
   <script type="module" src="/pad.js"></script>
   <script type="module" src="/menu.js"></script>
   <script type="module" src="/themes.js"></script>
+  <!-- Modules reached only through imports, fetched up front. -->
+  <link rel="modulepreload" href="/engine.js">
+  <link rel="modulepreload" href="/input.js">
 </head>
 <body>
   <header class="top">

@@ -39,6 +39,9 @@
   <script type="module" src="themes.js"></script>
   <script type="module" src="share.js"></script>
   <script type="module" src="copies.js"></script>
+  <!-- Modules reached only through imports, fetched up front. -->
+  <link rel="modulepreload" href="engine.js">
+  <link rel="modulepreload" href="input.js">
 </head>
 <body>
   <header class="top">
