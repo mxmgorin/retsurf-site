@@ -1228,6 +1228,12 @@ html[data-look="retro"] .legend .no { border-radius: 0; }
   .box-spine span { font-size: 11px; }
   .spread::before, .spread::after { display: none; }
   #manual .booklet { display: block; }
+  /* Only stacked: in the wide booklet each spread takes the tallest one's height. */
+  /* Laid out only near the view, at about their phone height till then: a jump across one
+     lands off its target. */
+  #back, .spread, #install, #club { content-visibility: auto; contain-intrinsic-block-size: auto var(--height-guess, 1700px); }
+  #install { --height-guess: 3200px; }
+  #club { --height-guess: 1000px; }
   /* On a line of its own, so a row stays within a phone's width. */
   .legend .act small { display: block; margin-left: 0; }
   /* Fills the page height a spread imposes, which one column does not. */
