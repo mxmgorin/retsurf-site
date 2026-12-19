@@ -5,7 +5,7 @@ Source of [retsurf.app](https://retsurf.app/), the landing page for [retsurf](ht
 The site is self-contained: images, videos, fonts and the logo live here, and a push to `main`
 deploys it. The page is laid out as a game's box, styled by `box.css` over `style.css`: the front
 with a handheld that plays the app (`console.js`) and the back, each on a store shelf, then a
-till receipt, the instruction booklet, the copies to download as cartridges, a book, a memory
+till receipt, a flyer, the instruction booklet, the copies to download as cartridges, a book, a memory
 card and floppy disks, and a registration card, all lying on a table.
 `tools/brand.py` redraws the hero's horizon, the shorelines and the section seam, with
 `brand.css`, from the app's banner in `../retsurf`, and draws each scheme's pegboard and table:
