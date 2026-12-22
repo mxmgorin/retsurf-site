@@ -440,7 +440,8 @@ html[data-look="retro"] .systems li { padding: 0 4px; letter-spacing: 0; }
   /* Clear of the receipt: in the receipt's face, so its width in ch matches. */
   max-width: calc(100% - var(--receipt-w) - var(--receipt-inset) - 40px);
   margin: 0 0 44px;
-  background: var(--grain), var(--bg);
+  /* The middle third's shade runs the whole sheet, head included. */
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.09), rgba(0, 0, 0, 0.02)) center / calc(100% / 3) 100% no-repeat, var(--grain), var(--bg);
   font: 12px/1.5 var(--mono);
   transform: rotate(-1.5deg);
   box-shadow: 5px 5px 0 var(--drop);
@@ -448,9 +449,8 @@ html[data-look="retro"] .systems li { padding: 0 4px; letter-spacing: 0; }
 .flyer-head { display: flex; align-items: center; gap: 12px; padding: 16px 20px 12px; border-bottom: 2px solid var(--ink); }
 .flyer h2 { margin: 0; font-size: clamp(22px, 2.6vw, 28px); }
 .flyer h2::before { content: none; }
-.folds { --fold: 90deg; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; counter-reset: fold; }
+.folds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; counter-reset: fold; }
 .folds li { padding: 12px 20px 20px; counter-increment: fold; }
-.folds li:nth-child(2) { background: linear-gradient(var(--fold), rgba(0, 0, 0, 0.09), rgba(0, 0, 0, 0.02)); }
 .folds li::before { content: counter(fold, decimal-leading-zero); display: block; color: var(--sand-coral); font: 700 22px var(--display); }
 /* The VGA face keeps its single cell. */
 html[data-look="retro"] .folds li::before { font-size: 16px; }
@@ -1247,7 +1247,9 @@ html[data-look="retro"] .legend .no { border-radius: 0; }
 
 /* Beside the receipt there is room for one panel across: the flyer's folds run down it. */
 @media (max-width: 1023px) {
-  .folds { --fold: 180deg; grid-template-columns: minmax(0, 1fr); }
+  .flyer { background: var(--grain), var(--bg); }
+  .folds { grid-template-columns: minmax(0, 1fr); }
+  .folds li:nth-child(2) { background: linear-gradient(180deg, rgba(0, 0, 0, 0.09), rgba(0, 0, 0, 0.02)); }
 }
 @media (max-width: 860px) {
   .back-grid, .spread, .regcard { grid-template-columns: minmax(0, 1fr); }
